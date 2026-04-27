@@ -1,0 +1,71 @@
+import { useState } from "react";
+import { createTask } from "../api/api";
+
+export default function TaskForm({ onTaskCreated }) {
+  const [formData, setFormData] = useState({ title: "", description: "", requiredSkills: "", priority: "Low", dueDate: "" });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      setLoading(true);
+      
+      // Map priority string to integer
+      const priorityMap = { "Low": 1, "Medium": 3, "High": 5 };
+      const taskData = {
+        ...formData,
+        priority: priorityMap[formData.priority] || 1
+      };
+
+      await createTask(taskData);
+      onTaskCreated();
+      setFormData({ title: "", description: "", requiredSkills: "", priority: "Low", dueDate: "" });
+    } catch (err) { setError(err.message); }
+    finally { setLoading(false); }
+  };
+
+  return (
+    <div className="task-form-card">
+      <div className="form-header">
+        <span>📋</span> Task Details
+      </div>
+
+      <form onSubmit={handleSubmit}>
+        <label>Task Name</label>
+        <input name="title" value={formData.title} onChange={handleChange} placeholder="e.g. Weekly Server Migration" />
+
+        <label>Description</label>
+        <textarea name="description" value={formData.description} onChange={handleChange} placeholder="Enter task objectives..." style={{ height: '100px', resize: 'none' }} />
+
+        <label>Automation Stack (Required)</label>
+        <input name="requiredSkills" value={formData.requiredSkills} onChange={handleChange} placeholder="e.g. Java, Python, AI" />
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+          <div>
+            <label>Priority</label>
+            <select name="priority" value={formData.priority} onChange={handleChange}>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+          </div>
+          <div>
+            <label>Due Date</label>
+            <input type="date" name="dueDate" value={formData.dueDate} onChange={handleChange} />
+          </div>
+        </div>
+
+        <button type="submit" className="btn-primary" style={{ background: '#161616', marginTop: '16px' }}>
+           <span>💾</span> Save Task
+        </button>
+      </form>
+      {error && <p style={{ color: '#da1e28', marginTop: '12px', fontSize: '12px' }}>{error}</p>}
+    </div>
+  );
+}

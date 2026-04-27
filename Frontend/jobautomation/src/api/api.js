@@ -1,0 +1,106 @@
+const BASE_URL = "http://localhost:8080";
+
+const getHeaders = () => {
+  const token = localStorage.getItem("token");
+  return {
+    "Content-Type": "application/json",
+    ...(token ? { "Authorization": `Bearer ${token}` } : {}),
+  };
+};
+
+export const loginUser = async (credentials) => {
+  const res = await fetch(`${BASE_URL}/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(credentials),
+  });
+  if (!res.ok) throw new Error("Invalid username or password");
+  return res.text(); // Backend returns JWT as plain string
+};
+
+export const signupUser = async (userData) => {
+  const res = await fetch(`${BASE_URL}/auth/signup`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(userData),
+  });
+  if (!res.ok) throw new Error("Signup failed: User may already exist");
+  return res.text();
+};
+
+export const createTask = async (task) => {
+  const res = await fetch(`${BASE_URL}/api/tasks`, {
+    method: "POST",
+    headers: getHeaders(),
+    body: JSON.stringify(task),
+  });
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.message || `Server responded with ${res.status}`);
+  }
+  return res.json();
+};
+
+export const getTasks = async () => {
+  const res = await fetch(`${BASE_URL}/api/tasks`, {
+    headers: getHeaders(),
+  });
+  if (!res.ok) throw new Error(`Failed to fetch tasks: ${res.status}`);
+  return res.json();
+};
+
+export const deleteTask = async (id) => {
+  const res = await fetch(`${BASE_URL}/api/tasks/${id}`, {
+    method: "DELETE",
+    headers: getHeaders(),
+  });
+  if (!res.ok) throw new Error(`Failed to delete task: ${res.status}`);
+  return true;
+};
+
+export const getTaskStats = async () => {
+  const res = await fetch(`${BASE_URL}/api/tasks/stats`, {
+    headers: getHeaders(),
+  });
+  if (!res.ok) throw new Error(`Failed to fetch stats: ${res.status}`);
+  return res.json();
+};
+
+export const getActivities = async () => {
+  const res = await fetch(`${BASE_URL}/api/tasks/activities`, {
+    headers: getHeaders(),
+  });
+  if (!res.ok) throw new Error(`Failed to fetch activities: ${res.status}`);
+  return res.json();
+};
+
+export const getUserProfile = async () => {
+  const res = await fetch(`${BASE_URL}/api/users/me`, {
+    headers: getHeaders(),
+  });
+  if (!res.ok) throw new Error(`Failed to fetch profile: ${res.status}`);
+  return res.json();
+};
+
+export const updateProfile = async (profileData) => {
+  const res = await fetch(`${BASE_URL}/api/users/profile`, {
+    method: "PUT",
+    headers: getHeaders(),
+    body: JSON.stringify(profileData),
+  });
+  if (!res.ok) throw new Error(`Failed to update profile: ${res.status}`);
+  return res.text();
+};
+
+export const updatePassword = async (passwordData) => {
+  const res = await fetch(`${BASE_URL}/api/users/password`, {
+    method: "PUT",
+    headers: getHeaders(),
+    body: JSON.stringify(passwordData),
+  });
+  if (!res.ok) {
+    const errorText = await res.text();
+    throw new Error(errorText || `Failed to update password: ${res.status}`);
+  }
+  return res.text();
+};
