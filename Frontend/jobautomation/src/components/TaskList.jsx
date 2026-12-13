@@ -1,18 +1,23 @@
 import { useEffect, useState } from "react";
-import { getTasks, deleteTask } from "../api/api";
+import { assignTask, getTaskRecommendations, getTasks, deleteTask } from "../api/api";
 import TaskCard from "./TaskCard";
 
 export default function TaskList({ refresh, onTasksUpdated }) {
   const [tasks, setTasks] = useState([]);
   const [currentTab, setCurrentTab] = useState("All Tasks");
+  const [recommendations, setRecommendations] = useState({});
+  const [recommendationErrors, setRecommendationErrors] = useState({});
+  const [loadingRecommendation, setLoadingRecommendation] = useState(null);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => { loadTasks(); }, [refresh]);
 
   const loadTasks = async () => {
     try {
+      setLoadError("");
       const data = await getTasks();
       setTasks(data.sort((a, b) => b.id - a.id));
-    } catch (e) { console.error(e); }
+    } catch (e) { setLoadError(e.message); }
   };
 
   const filteredTasks = tasks.filter(t => {
@@ -21,33 +26,61 @@ export default function TaskList({ refresh, onTasksUpdated }) {
     return true;
   });
 
+  const loadRecommendations = async (taskId) => {
+    setLoadingRecommendation(taskId);
+    setRecommendationErrors(current => ({ ...current, [taskId]: "" }));
+    try {
+      const data = await getTaskRecommendations(taskId);
+      setRecommendations(current => ({ ...current, [taskId]: data }));
+    } catch (error) {
+      setRecommendationErrors(current => ({ ...current, [taskId]: error.message }));
+    } finally {
+      setLoadingRecommendation(null);
+    }
+  };
+
+  const approveAssignment = async (taskId, userId) => {
+    try {
+      await assignTask(taskId, userId);
+      setRecommendations(current => ({ ...current, [taskId]: null }));
+      onTasksUpdated();
+    } catch (error) {
+      setRecommendationErrors(current => ({ ...current, [taskId]: error.message }));
+      await loadRecommendations(taskId);
+    }
+  };
+
   return (
     <div className="task-list-wrapper">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-        <div className="task-tabs">
+        <div className="task-tabs" role="tablist" aria-label="Task status filter">
           {["All Tasks", "In Progress", "Completed"].map(tab => (
-            <div key={tab} className={`tab ${currentTab === tab ? 'active' : ''}`} onClick={() => setCurrentTab(tab)}>
+            <button type="button" role="tab" aria-selected={currentTab === tab} key={tab} className={`tab ${currentTab === tab ? 'active' : ''}`} onClick={() => setCurrentTab(tab)}>
               {tab}
-            </div>
+            </button>
           ))}
-        </div>
-        <div style={{ fontSize: '13px', color: '#0f62fe', cursor: 'pointer' }}>
-          <span>▽</span> Filter
         </div>
       </div>
 
       <div>
-        {filteredTasks.slice(0, 3).map(task => (
-          <TaskCard key={task.id} task={task} onDelete={() => deleteTask(task.id).then(onTasksUpdated)} />
+        {loadError && <p role="alert" style={{ color: '#da1e28' }}>{loadError}</p>}
+        {!loadError && filteredTasks.length === 0 && <p>No tasks in this view yet.</p>}
+        {filteredTasks.map(task => (
+          <TaskCard
+            key={task.id}
+            task={task}
+            onDelete={() => deleteTask(task.id).then(onTasksUpdated)}
+            onRecommend={() => loadRecommendations(task.id)}
+            onAssign={(userId) => approveAssignment(task.id, userId)}
+            recommendations={recommendations[task.id]}
+            recommendationError={recommendationErrors[task.id]}
+            loadingRecommendation={loadingRecommendation === task.id}
+          />
         ))}
       </div>
 
       <div className="flex justify-between items-center" style={{ marginTop: '24px', fontSize: '13px', color: '#525252' }}>
-         <span>Showing 3 of {tasks.length} tasks</span>
-         <div className="flex gap-02">
-            <button style={{ background: '#fff', border: '1px solid #e0e0e0', padding: '4px 12px', cursor: 'pointer' }}>{"<"}</button>
-            <button style={{ background: '#fff', border: '1px solid #e0e0e0', padding: '4px 12px', cursor: 'pointer' }}>{">"}</button>
-         </div>
+         <span>Showing {filteredTasks.length} task(s)</span>
       </div>
     </div>
   );

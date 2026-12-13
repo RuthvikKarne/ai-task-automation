@@ -4,7 +4,7 @@ import { signupUser } from "../api/api";
 
 export default function Signup() {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({ username: "", password: "", role: "TEAM_MEMBER" });
+  const [formData, setFormData] = useState({ username: "", password: "", skills: "", fullName: "", designation: "", managerInviteToken: "" });
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -28,7 +28,7 @@ export default function Signup() {
     <div className="flex items-center justify-center" style={{ minHeight: '100vh', background: '#f4f4f4' }}>
       <div style={{ background: '#ffffff', padding: '32px', width: '100%', maxWidth: '400px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}>
         <h1 style={{ fontSize: '28px', marginBottom: '8px' }}>Register</h1>
-        <p style={{ color: '#525252', marginBottom: '32px' }}>Create your operator profile</p>
+        <p style={{ color: '#525252', marginBottom: '32px' }}>Create a team member profile. Manager access requires an invitation.</p>
         
         <form onSubmit={handleSubmit} className="flex flex-col">
           <div style={{ marginBottom: '24px' }}>
@@ -43,25 +43,60 @@ export default function Signup() {
           </div>
 
           <div style={{ marginBottom: '24px' }}>
+            <label>Full name</label>
+            <input
+              type="text"
+              value={formData.fullName}
+              onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+              placeholder="Your name"
+              maxLength={120}
+            />
+          </div>
+
+          <div style={{ marginBottom: '24px' }}>
+            <label>Skills (comma separated)</label>
+            <input
+              type="text"
+              value={formData.skills}
+              onChange={(e) => setFormData({ ...formData, skills: e.target.value })}
+              placeholder="Java, Spring Boot, PostgreSQL"
+              maxLength={1000}
+            />
+          </div>
+
+          <div style={{ marginBottom: '24px' }}>
+            <label>Designation</label>
+            <input
+              type="text"
+              value={formData.designation}
+              onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
+              placeholder="Software Engineer"
+              maxLength={120}
+            />
+          </div>
+
+          <div style={{ marginBottom: '24px' }}>
             <label>Security Key</label>
             <input
               type="password"
               required
               value={formData.password}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              placeholder="••••••••"
+              placeholder="At least 8 characters"
+              minLength={8}
+              maxLength={72}
             />
           </div>
 
           <div style={{ marginBottom: '32px' }}>
-            <label>Access Role</label>
-            <select 
-              value={formData.role}
-              onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-            >
-              <option value="TEAM_MEMBER">Team Member</option>
-              <option value="TEAM_LEAD">Team Lead</option>
-            </select>
+            <label>Manager invitation (optional)</label>
+            <input
+              type="password"
+              autoComplete="off"
+              value={formData.managerInviteToken}
+              onChange={(e) => setFormData({ ...formData, managerInviteToken: e.target.value })}
+              placeholder="Invitation token"
+            />
           </div>
 
           <button 

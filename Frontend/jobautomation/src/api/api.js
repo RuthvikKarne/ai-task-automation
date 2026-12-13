@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:8080";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
 const getHeaders = () => {
   const token = localStorage.getItem("token");
@@ -36,7 +36,38 @@ export const createTask = async (task) => {
   });
   if (!res.ok) {
     const errorData = await res.json().catch(() => ({}));
-    throw new Error(errorData.message || `Server responded with ${res.status}`);
+    throw new Error(errorData.error || errorData.message || `Server responded with ${res.status}`);
+  }
+  return res.json();
+};
+
+export const getTaskRecommendations = async (id) => {
+  const res = await fetch(`${BASE_URL}/api/tasks/${id}/recommendations`, { headers: getHeaders() });
+  if (!res.ok) throw new Error(`Could not load recommendations: ${res.status}`);
+  return res.json();
+};
+
+export const assignTask = async (id, userId) => {
+  const res = await fetch(`${BASE_URL}/api/tasks/${id}/assignment`, {
+    method: "POST",
+    headers: getHeaders(),
+    body: JSON.stringify({ userId }),
+  });
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || `Could not assign task: ${res.status}`);
+  }
+  return res.json();
+};
+
+export const completeTask = async (id) => {
+  const res = await fetch(`${BASE_URL}/api/tasks/${id}/completion`, {
+    method: "POST",
+    headers: getHeaders(),
+  });
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || `Could not complete task: ${res.status}`);
   }
   return res.json();
 };
@@ -79,6 +110,12 @@ export const getUserProfile = async () => {
     headers: getHeaders(),
   });
   if (!res.ok) throw new Error(`Failed to fetch profile: ${res.status}`);
+  return res.json();
+};
+
+export const getTeam = async () => {
+  const res = await fetch(`${BASE_URL}/api/users/team`, { headers: getHeaders() });
+  if (!res.ok) throw new Error(`Failed to fetch team: ${res.status}`);
   return res.json();
 };
 

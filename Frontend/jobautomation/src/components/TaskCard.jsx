@@ -1,4 +1,4 @@
-export default function TaskCard({ task, onDelete }) {
+export default function TaskCard({ task, onDelete, onRecommend, onAssign, recommendations, recommendationError, loadingRecommendation }) {
   const status = task.status || "ACTIVE";
   
   const getIcon = () => {
@@ -31,25 +31,38 @@ export default function TaskCard({ task, onDelete }) {
         </div>
         <p style={{ fontSize: '13px', color: '#525252', marginBottom: '8px' }}>{task.description}</p>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '11px', color: '#8d8d8d' }}>
-           <div style={{ display: 'flex' }}>
-             <img src={`https://ui-avatars.com/api/?name=${task.assignedUser?.username || 'A'}&background=0f62fe&color=fff`} alt="Avatar" style={{ width: '20px', height: '20px', borderRadius: '50%' }} />
-           </div>
-           <span>🕐 Updated 2h ago</span>
+           <span>Priority {task.priority} · {task.estimatedHours || 1} estimated hour(s)</span>
+           {task.dueDate && <span>Due {task.dueDate}</span>}
         </div>
       </div>
 
       <div style={{ fontSize: '12px' }}>
         <label style={{ fontSize: '10px', color: '#8d8d8d', textTransform: 'uppercase', marginBottom: '4px', display: 'block' }}>Assignee</label>
-        <div style={{ padding: '8px', background: '#f4f4f4', borderBottom: '1px solid #8d8d8d', display: 'flex', justifyContent: 'space-between' }}>
+        <div style={{ padding: '8px', background: '#f4f4f4', borderBottom: '1px solid #8d8d8d' }}>
           <span>{task.assignedUser?.username || "Unassigned"}</span>
-          <span>▼</span>
         </div>
       </div>
 
       <div className="flex gap-03 justify-end">
-        <button className="btn-ghost" title="Edit" style={{ padding: 0 }}>✏️</button>
+        {!task.assignedUser && <button className="btn-primary" onClick={onRecommend} disabled={loadingRecommendation}>{loadingRecommendation ? "Ranking…" : "Recommendations"}</button>}
         <button className="btn-ghost" title="Delete" onClick={onDelete} style={{ padding: 0 }}>🗑️</button>
       </div>
+
+      {recommendationError && <p role="alert" style={{ color: '#da1e28', gridColumn: '1 / -1' }}>{recommendationError}</p>}
+      {recommendations && <section aria-label={`Recommendations for ${task.title}`} style={{ gridColumn: '1 / -1', borderTop: '1px solid #e0e0e0', paddingTop: '12px' }}>
+        <h5>Eligible employees ranked by skill coverage, then active workload</h5>
+        {recommendations.recommendations.length === 0 ? <p>No eligible employees. Review the exclusions below or adjust required skills and capacity.</p> : recommendations.recommendations.map(candidate => (
+          <div key={candidate.userId} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #eee' }}>
+            <div><strong>{candidate.username}</strong> · {candidate.skillMatchScore}% exact skill coverage · {candidate.activeTaskCount}/{recommendations.maxActiveTasksPerEmployee} active tasks
+              <div style={{ fontSize: '12px', color: '#525252' }}>{candidate.activeEffortHours}h planned / {candidate.availableEffortHours}h capacity · {candidate.reasons.join(' · ')}</div>
+            </div>
+            <button className="btn-primary" onClick={() => onAssign(candidate.userId)}>Approve assignment</button>
+          </div>
+        ))}
+        {recommendations.excluded.length > 0 && <details style={{ marginTop: '8px' }}><summary>Why employees were excluded ({recommendations.excluded.length})</summary>
+          {recommendations.excluded.map(person => <p key={person.userId}>{person.username}: {person.reasons.join('; ')}</p>)}
+        </details>}
+      </section>}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 package com.taskflow.taskpro.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -14,13 +15,19 @@ public class User {
     private String username;
 
     @Column(nullable = false)
+    @JsonIgnore
     private String password;
 
+    @Column(nullable = false)
     private String role;
 
+    @Column(length = 1000)
     private String skills;
 
     private int currentTasks = 0;
+
+    @Column(nullable = false)
+    private int weeklyCapacityHours = 40;
 
     private String fullName;
 
@@ -86,6 +93,10 @@ public class User {
     public void setCurrentTasks(int currentTasks) {
         this.currentTasks = currentTasks;
     }
+
+    public int getWeeklyCapacityHours() { return weeklyCapacityHours; }
+
+    public void setWeeklyCapacityHours(int weeklyCapacityHours) { this.weeklyCapacityHours = weeklyCapacityHours; }
 
     public String getFullName() {
         return fullName;

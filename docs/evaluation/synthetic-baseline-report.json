@@ -1,0 +1,59 @@
+{
+  "evaluationType": "synthetic policy simulation; not a Java API or production benchmark",
+  "datasetVersion": "1.0",
+  "seed": 20261214,
+  "methods": [
+    {
+      "method": "random_eligible",
+      "scenarioCount": 8,
+      "labeledScenarioCount": 6,
+      "precisionAt1AgainstAuthoredPreferences": 1.0,
+      "topChoiceAgreementAt1": 0.8333,
+      "recallAt3AgainstAuthoredPreferences": 1.0,
+      "ndcgAt3AgainstAuthoredPreferences": 0.9747,
+      "hardConstraintViolationRate": 0.0,
+      "assignmentFeasibilityRate": 0.75,
+      "unassignedTaskRate": 0.25,
+      "finalWorkloadStdDevHoursIncludingInitialLoad": 8.1215,
+      "assignments": {
+        "t1": "u1",
+        "t2": "u5",
+        "t3": "u4",
+        "t4": "u6",
+        "t5": "u3",
+        "t6": "u1",
+        "t7": null,
+        "t8": null
+      }
+    },
+    {
+      "method": "deterministic_rule",
+      "scenarioCount": 8,
+      "labeledScenarioCount": 6,
+      "precisionAt1AgainstAuthoredPreferences": 1.0,
+      "topChoiceAgreementAt1": 1.0,
+      "recallAt3AgainstAuthoredPreferences": 1.0,
+      "ndcgAt3AgainstAuthoredPreferences": 1.0,
+      "hardConstraintViolationRate": 0.0,
+      "assignmentFeasibilityRate": 0.75,
+      "unassignedTaskRate": 0.25,
+      "finalWorkloadStdDevHoursIncludingInitialLoad": 8.926,
+      "assignments": {
+        "t1": "u1",
+        "t2": "u3",
+        "t3": "u4",
+        "t4": "u6",
+        "t5": "u3",
+        "t6": "u1",
+        "t7": null,
+        "t8": null
+      }
+    }
+  ],
+  "limitations": [
+    "All employee and task data are authored synthetic examples.",
+    "Preference labels are illustrative author judgments, not expert or observed manager feedback.",
+    "The script mirrors the current policy in Python and does not invoke or verify the Java implementation.",
+    "No embeddings, LLM ranking, optimizer, latency, inference cost, or real business outcome is evaluated."
+  ]
+}

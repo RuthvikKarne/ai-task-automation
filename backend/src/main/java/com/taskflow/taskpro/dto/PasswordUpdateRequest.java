@@ -1,0 +1,9 @@
+package com.taskflow.taskpro.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record PasswordUpdateRequest(
+        @NotBlank String currentKey,
+        @NotBlank @Size(min = 8, max = 72) String newKey
+) {}

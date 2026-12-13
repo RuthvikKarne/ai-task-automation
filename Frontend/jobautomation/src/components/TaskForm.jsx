@@ -2,8 +2,7 @@ import { useState } from "react";
 import { createTask } from "../api/api";
 
 export default function TaskForm({ onTaskCreated }) {
-  const [formData, setFormData] = useState({ title: "", description: "", requiredSkills: "", priority: "Low", dueDate: "" });
-  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({ title: "", description: "", requiredSkills: "", priority: "Low", dueDate: "", estimatedHours: 1 });
   const [error, setError] = useState("");
 
   const handleChange = (e) => {
@@ -14,37 +13,37 @@ export default function TaskForm({ onTaskCreated }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      setLoading(true);
+      setError("");
       
       // Map priority string to integer
       const priorityMap = { "Low": 1, "Medium": 3, "High": 5 };
       const taskData = {
         ...formData,
-        priority: priorityMap[formData.priority] || 1
+        priority: priorityMap[formData.priority] || 1,
+        estimatedHours: Number(formData.estimatedHours)
       };
 
       await createTask(taskData);
       onTaskCreated();
-      setFormData({ title: "", description: "", requiredSkills: "", priority: "Low", dueDate: "" });
+      setFormData({ title: "", description: "", requiredSkills: "", priority: "Low", dueDate: "", estimatedHours: 1 });
     } catch (err) { setError(err.message); }
-    finally { setLoading(false); }
   };
 
   return (
-    <div className="task-form-card">
+    <div id="create-task" className="task-form-card">
       <div className="form-header">
         <span>📋</span> Task Details
       </div>
 
       <form onSubmit={handleSubmit}>
         <label>Task Name</label>
-        <input name="title" value={formData.title} onChange={handleChange} placeholder="e.g. Weekly Server Migration" />
+        <input name="title" value={formData.title} onChange={handleChange} placeholder="e.g. Weekly Server Migration" required maxLength={160} />
 
         <label>Description</label>
         <textarea name="description" value={formData.description} onChange={handleChange} placeholder="Enter task objectives..." style={{ height: '100px', resize: 'none' }} />
 
         <label>Automation Stack (Required)</label>
-        <input name="requiredSkills" value={formData.requiredSkills} onChange={handleChange} placeholder="e.g. Java, Python, AI" />
+        <input name="requiredSkills" value={formData.requiredSkills} onChange={handleChange} placeholder="e.g. Java, PostgreSQL" required maxLength={500} />
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
           <div>
@@ -58,6 +57,10 @@ export default function TaskForm({ onTaskCreated }) {
           <div>
             <label>Due Date</label>
             <input type="date" name="dueDate" value={formData.dueDate} onChange={handleChange} />
+          </div>
+          <div>
+            <label>Estimated Effort (hours)</label>
+            <input type="number" name="estimatedHours" min="1" max="1000" value={formData.estimatedHours} onChange={handleChange} required />
           </div>
         </div>
 

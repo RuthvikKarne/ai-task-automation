@@ -2,6 +2,9 @@ package com.taskflow.taskpro.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import java.time.LocalDate;
 
 @Entity
 public class Task {
@@ -11,13 +14,18 @@ public class Task {
     private Long id;
 
     @NotBlank
+    @Column(nullable = false, length = 255)
     private String title;
 
+    @Column(length = 4000)
     private String description;
 
+    @Min(1)
+    @Max(5)
     private int priority;
 
     @NotBlank
+    @Column(nullable = false, length = 500)
     private String requiredSkills;
 
     @ManyToOne
@@ -25,6 +33,11 @@ public class Task {
     private User assignedUser;
 
     private String status = "ACTIVE"; // ACTIVE, COMPLETED, OVERDUE
+
+    @Min(1)
+    private int estimatedHours = 1;
+
+    private LocalDate dueDate;
 
     public Task() {}
 
@@ -79,4 +92,12 @@ public class Task {
     public void setStatus(String status) {
         this.status = status;
     }
+
+    public int getEstimatedHours() { return estimatedHours; }
+
+    public void setEstimatedHours(int estimatedHours) { this.estimatedHours = estimatedHours; }
+
+    public LocalDate getDueDate() { return dueDate; }
+
+    public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
 }

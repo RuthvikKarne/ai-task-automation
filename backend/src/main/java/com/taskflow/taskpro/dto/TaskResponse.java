@@ -1,24 +1,11 @@
 package com.taskflow.taskpro.dto;
 
-public class TaskResponse {
+import com.taskflow.taskpro.model.Task;
 
-    private Long id;
-    private String title;
-    private String assignedUser;
-    private int confidence;
-    private String reason;
-
-    public TaskResponse(Long id, String title, String assignedUser, int confidence, String reason) {
-        this.id = id;
-        this.title = title;
-        this.assignedUser = assignedUser;
-        this.confidence = confidence;
-        this.reason = reason;
+public record TaskResponse(Long id, String title, String assignedUser, String status, String reason) {
+    public static TaskResponse from(Task task, String reason) {
+        return new TaskResponse(task.getId(), task.getTitle(),
+                task.getAssignedUser() == null ? null : task.getAssignedUser().getUsername(),
+                task.getStatus(), reason);
     }
-
-    public Long getId() { return id; }
-    public String getTitle() { return title; }
-    public String getAssignedUser() { return assignedUser; }
-    public int getConfidence() { return confidence; }
-    public String getReason() { return reason; }
 }

@@ -1,29 +1,24 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState } from "react";
 
 const AuthContext = createContext();
 
-export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [token, setToken] = useState(localStorage.getItem("token"));
-  const [loading, setLoading] = useState(true);
+const decodeUser = (token) => {
+  if (!token) return null;
+  const payload = JSON.parse(atob(token.split(".")[1]));
+  return { username: payload.sub, role: payload.role };
+};
 
-  useEffect(() => {
-    if (token) {
-      // Decode JWT to get role and username
-      try {
-        const payload = JSON.parse(atob(token.split(".")[1]));
-        setUser({ username: payload.sub, role: payload.role });
-      } catch (e) {
-        console.error("Token decoding failed", e);
-        logout();
-      }
-    }
-    setLoading(false);
-  }, [token]);
+export const AuthProvider = ({ children }) => {
+  const [token, setToken] = useState(() => localStorage.getItem("token"));
+  const [user, setUser] = useState(() => {
+    try { return decodeUser(localStorage.getItem("token")); }
+    catch { localStorage.removeItem("token"); return null; }
+  });
 
   const login = (newToken) => {
     localStorage.setItem("token", newToken);
     setToken(newToken);
+    setUser(decodeUser(newToken));
   };
 
   const logout = () => {
@@ -33,10 +28,11 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, login, logout, isAuthenticated: !!token, loading }}>
-      {!loading && children}
+    <AuthContext.Provider value={{ user, token, login, logout, isAuthenticated: !!token, loading: false }}>
+      {children}
     </AuthContext.Provider>
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => useContext(AuthContext);

@@ -1,9 +1,16 @@
 import { useAuth } from "../context/AuthContext";
 import { Link, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { getUserProfile } from "../api/api";
 
 export default function MainLayout({ children }) {
   const { user, logout } = useAuth();
   const location = useLocation();
+  const [profile, setProfile] = useState(null);
+
+  useEffect(() => {
+    getUserProfile().then(setProfile).catch(() => setProfile(null));
+  }, []);
 
   const getNavItems = () => {
     if (user?.role === 'TEAM_LEAD') {
@@ -29,8 +36,8 @@ export default function MainLayout({ children }) {
       <aside className="sidebar">
         <div className="sidebar-logo">
           <Link to="/" style={{ textDecoration: 'none' }}>
-            <h1 style={{ fontSize: '20px', fontWeight: '600', color: '#161616', margin: 0 }}>Job Automation</h1>
-            <p style={{ fontSize: '10px', color: '#525252', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Enterprise Control</p>
+            <h1 style={{ fontSize: '20px', fontWeight: '600', color: '#161616', margin: 0 }}>WorkWise AI</h1>
+            <p style={{ fontSize: '10px', color: '#525252', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Workforce planning</p>
           </Link>
         </div>
 
@@ -51,9 +58,9 @@ export default function MainLayout({ children }) {
           <Link to="/settings" className={`nav-item ${isActive('/settings') ? 'active' : ''}`} style={{ textDecoration: 'none' }}>
             <span>⚙️</span> Settings
           </Link>
-          <div className="nav-item" onClick={logout} style={{ color: '#da1e28', cursor: 'pointer' }}>
+          <button type="button" className="nav-item" onClick={logout} style={{ color: '#da1e28', cursor: 'pointer', width: '100%', border: 0, background: 'transparent', textAlign: 'left' }}>
             <span>🚪</span> Logout
-          </div>
+          </button>
         </div>
       </aside>
 
@@ -65,16 +72,13 @@ export default function MainLayout({ children }) {
             </h2>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-            <span style={{ fontSize: '20px', color: '#525252', cursor: 'pointer' }}>🔔</span>
-            <span style={{ fontSize: '20px', color: '#525252', cursor: 'pointer' }}>❓</span>
-            
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', borderLeft: '1px solid #e0e0e0', paddingLeft: '24px' }}>
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '13px', fontWeight: '600', color: '#161616' }}>{user?.username || 'Alex Rivera'}</div>
-                <div style={{ fontSize: '11px', color: '#8d8d8d' }}>{user?.role === 'TEAM_LEAD' ? 'Senior Operations' : 'Junior Automator'}</div>
+                <div style={{ fontSize: '13px', fontWeight: '600', color: '#161616' }}>{profile?.fullName || user?.username || 'Account'}</div>
+                <div style={{ fontSize: '11px', color: '#8d8d8d' }}>{profile?.designation || (user?.role === 'TEAM_LEAD' ? 'Team lead' : 'Team member')}</div>
               </div>
-              <div style={{ width: '36px', height: '36px', background: '#ccc', borderRadius: '4px', overflow: 'hidden' }}>
-                <img src={`https://ui-avatars.com/api/?name=${user?.username || 'AR'}&background=161616&color=fff`} alt="Profile" style={{ width: '100%', height: '100%' }} />
+              <div aria-hidden="true" style={{ width: '36px', height: '36px', display: 'grid', placeItems: 'center', background: '#161616', color: '#fff', borderRadius: '4px' }}>
+                {(profile?.fullName || user?.username || 'U').split(/\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase()}
               </div>
             </div>
           </div>

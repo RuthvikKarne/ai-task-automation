@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Reproducible policy simulation for synthetic allocation scenarios (stdlib only)."""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import math
+import random
+import re
+from pathlib import Path
+
+
+def normalize(skill: str) -> str:
+    return re.sub(r"[^a-z0-9+#.]", "", skill.strip().lower())
+
+
+def is_eligible(employee: dict, task: dict, max_active: int) -> bool:
+    requested = {normalize(skill) for skill in task["requiredSkills"]}
+    available = {normalize(skill) for skill in employee["skills"]}
+    if not requested or not requested.issubset(available):
+        return False
+    if employee["activeTasks"] >= max_active:
+        return False
+    horizon = task.get("dueInWorkingDays")
+    capacity = employee["weeklyCapacityHours"] if horizon is None else employee["weeklyCapacityHours"] * max(0, horizon) / 5
+    return employee["activeEffortHours"] + task["estimatedHours"] <= capacity
+
+
+def ranked_candidates(employees: list[dict], task: dict, max_active: int) -> list[dict]:
+    eligible = [employee for employee in employees if is_eligible(employee, task, max_active)]
+    return sorted(eligible, key=lambda employee: (
+        employee["activeEffortHours"], employee["activeTasks"], employee["username"].casefold()
+    ))
+
+
+def dcg(ranked_ids: list[str], preferred_ids: list[str], k: int) -> float:
+    if not preferred_ids:
+        return 0.0
+    # Authored preference order supplies graded relevance: 3 for first, 2 for second, 1 thereafter.
+    relevance = {employee_id: max(1, 4 - position) for position, employee_id in enumerate(preferred_ids)}
+    return sum((2 ** relevance.get(employee_id, 0) - 1) / math.log2(position + 2)
+               for position, employee_id in enumerate(ranked_ids[:k]))
+
+
+def evaluate(dataset: dict, strategy: str) -> dict:
+    employees = copy.deepcopy(dataset["employees"])
+    rng = random.Random(dataset["seed"])
+    assigned = []
+    violations = 0
+    labeled_count = 0
+    top1_relevant = 0
+    top_choice_matches = 0
+    recall_at3_sum = 0.0
+    ndcg_sum = 0.0
+
+    for task in dataset["tasks"]:
+        ranked = ranked_candidates(employees, task, dataset["maxActiveTasksPerEmployee"])
+        if strategy == "random_eligible":
+            rng.shuffle(ranked)
+        eligible_ids = [employee["id"] for employee in ranked]
+        if strategy == "random_eligible":
+            selected = ranked[0] if ranked else None
+        else:
+            selected = ranked[0] if ranked else None
+
+        preferred = task["preferredEmployeeIds"]
+        if preferred:
+            labeled_count += 1
+            preferred_set = set(preferred)
+            top1_relevant += int(bool(eligible_ids[:1] and eligible_ids[0] in preferred_set))
+            top_choice_matches += int(selected is not None and selected["id"] == preferred[0])
+            recall_at3_sum += len(set(eligible_ids[:3]) & preferred_set) / len(preferred_set)
+            ideal_ids = preferred[:3]
+            ideal = dcg(ideal_ids, preferred, 3)
+            ndcg_sum += dcg(eligible_ids, preferred, 3) / ideal if ideal else 0.0
+
+        if selected is None:
+            assigned.append(None)
+            continue
+        if not is_eligible(selected, task, dataset["maxActiveTasksPerEmployee"]):
+            violations += 1
+        selected["activeTasks"] += 1
+        selected["activeEffortHours"] += task["estimatedHours"]
+        assigned.append(selected["id"])
+
+    final_hours = [employee["activeEffortHours"] for employee in employees]
+    average = sum(final_hours) / len(final_hours) if final_hours else 0.0
+    workload_stddev = math.sqrt(sum((value - average) ** 2 for value in final_hours) / len(final_hours)) if final_hours else 0.0
+    total = len(dataset["tasks"])
+    return {
+        "method": strategy,
+        "scenarioCount": total,
+        "labeledScenarioCount": labeled_count,
+        "precisionAt1AgainstAuthoredPreferences": round(top1_relevant / labeled_count, 4) if labeled_count else None,
+        "topChoiceAgreementAt1": round(top_choice_matches / labeled_count, 4) if labeled_count else None,
+        "recallAt3AgainstAuthoredPreferences": round(recall_at3_sum / labeled_count, 4) if labeled_count else None,
+        "ndcgAt3AgainstAuthoredPreferences": round(ndcg_sum / labeled_count, 4) if labeled_count else None,
+        "hardConstraintViolationRate": round(violations / total, 4) if total else 0.0,
+        "assignmentFeasibilityRate": round(sum(item is not None for item in assigned) / total, 4) if total else 0.0,
+        "unassignedTaskRate": round(sum(item is None for item in assigned) / total, 4) if total else 0.0,
+        "finalWorkloadStdDevHoursIncludingInitialLoad": round(workload_stddev, 4),
+        "assignments": dict(zip((task["id"] for task in dataset["tasks"]), assigned)),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=Path(__file__).with_name("synthetic_scenarios.json"))
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    dataset = json.loads(args.data.read_text(encoding="utf-8"))
+    report = {
+        "evaluationType": "synthetic policy simulation; not a Java API or production benchmark",
+        "datasetVersion": dataset["datasetVersion"],
+        "seed": dataset["seed"],
+        "methods": [evaluate(dataset, "random_eligible"), evaluate(dataset, "deterministic_rule")],
+        "limitations": [
+            "All employee and task data are authored synthetic examples.",
+            "Preference labels are illustrative author judgments, not expert or observed manager feedback.",
+            "The script mirrors the current policy in Python and does not invoke or verify the Java implementation.",
+            "No embeddings, LLM ranking, optimizer, latency, inference cost, or real business outcome is evaluated."
+        ]
+    }
+    rendered = json.dumps(report, indent=2) + "\n"
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(rendered, encoding="utf-8")
+    print(rendered, end="")
+
+
+if __name__ == "__main__":
+    main()

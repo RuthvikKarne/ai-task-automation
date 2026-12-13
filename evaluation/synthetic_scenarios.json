@@ -1,0 +1,25 @@
+{
+  "datasetVersion": "1.0",
+  "datasetType": "authored synthetic allocation scenarios",
+  "seed": 20261214,
+  "maxActiveTasksPerEmployee": 4,
+  "employees": [
+    { "id": "u1", "username": "alice", "skills": ["Java", "Spring Boot", "PostgreSQL"], "activeTasks": 1, "activeEffortHours": 4, "weeklyCapacityHours": 40 },
+    { "id": "u2", "username": "ben", "skills": ["Java", "PostgreSQL"], "activeTasks": 0, "activeEffortHours": 6, "weeklyCapacityHours": 40 },
+    { "id": "u3", "username": "charlie", "skills": ["React", "TypeScript", "Node.js"], "activeTasks": 1, "activeEffortHours": 4, "weeklyCapacityHours": 40 },
+    { "id": "u4", "username": "dee", "skills": ["Python", "FastAPI", "PostgreSQL"], "activeTasks": 0, "activeEffortHours": 0, "weeklyCapacityHours": 32 },
+    { "id": "u5", "username": "erin", "skills": ["React", "TypeScript", "Java"], "activeTasks": 2, "activeEffortHours": 8, "weeklyCapacityHours": 24 },
+    { "id": "u6", "username": "frank", "skills": ["SQL", "QA Automation"], "activeTasks": 0, "activeEffortHours": 0, "weeklyCapacityHours": 40 },
+    { "id": "u7", "username": "overloaded", "skills": ["Java", "Spring Boot", "PostgreSQL"], "activeTasks": 4, "activeEffortHours": 32, "weeklyCapacityHours": 40 }
+  ],
+  "tasks": [
+    { "id": "t1", "requiredSkills": ["Java", "Spring Boot"], "estimatedHours": 4, "dueInWorkingDays": 5, "preferredEmployeeIds": ["u1"] },
+    { "id": "t2", "requiredSkills": ["React", "TypeScript"], "estimatedHours": 8, "dueInWorkingDays": 5, "preferredEmployeeIds": ["u3", "u5"] },
+    { "id": "t3", "requiredSkills": ["Python", "FastAPI"], "estimatedHours": 12, "dueInWorkingDays": 2, "preferredEmployeeIds": ["u4"] },
+    { "id": "t4", "requiredSkills": ["SQL"], "estimatedHours": 6, "dueInWorkingDays": 5, "preferredEmployeeIds": ["u6"] },
+    { "id": "t5", "requiredSkills": ["React", "Node.js"], "estimatedHours": 10, "dueInWorkingDays": 5, "preferredEmployeeIds": ["u3"] },
+    { "id": "t6", "requiredSkills": ["Java", "Spring Boot", "PostgreSQL"], "estimatedHours": 8, "dueInWorkingDays": 5, "preferredEmployeeIds": ["u1"] },
+    { "id": "t7", "requiredSkills": ["Rust"], "estimatedHours": 4, "dueInWorkingDays": 5, "preferredEmployeeIds": [] },
+    { "id": "t8", "requiredSkills": ["SQL"], "estimatedHours": 16, "dueInWorkingDays": 1, "preferredEmployeeIds": [] }
+  ]
+}

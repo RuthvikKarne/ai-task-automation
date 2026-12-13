@@ -1,14 +1,14 @@
 import MainLayout from "../components/MainLayout";
-import { useAuth } from "../context/AuthContext";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { getUserProfile, updateProfile, updatePassword } from "../api/api";
 
 export default function ProfilePage() {
-  const { user: authUser } = useAuth();
   const [activeTab, setActiveTab] = useState('Overview');
   const [profile, setProfile] = useState({
     fullName: "",
     designation: "",
+    skills: "",
+    weeklyCapacityHours: 40,
     highDensityMode: true,
     emailNotifications: true,
     username: ""
@@ -17,24 +17,27 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState({ text: "", type: "" });
 
-  useEffect(() => {
-    loadProfile();
-  }, []);
-
-  const loadProfile = async () => {
+  const loadProfile = useCallback(async () => {
     try {
       const data = await getUserProfile();
       setProfile({
         username: data.username,
         fullName: data.fullName || "",
         designation: data.designation || "",
+        skills: data.skills || "",
+        weeklyCapacityHours: data.weeklyCapacityHours || 40,
         highDensityMode: data.highDensityMode,
         emailNotifications: data.emailNotifications
       });
     } catch (err) {
       console.error(err);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadProfile();
+  }, [loadProfile]);
 
   const handleUpdateProfile = async (e) => {
     e.preventDefault();
@@ -71,7 +74,7 @@ export default function ProfilePage() {
     }
   };
 
-  const tabs = ['Overview', 'Security', 'Preferences', 'Integrations'];
+  const tabs = ['Overview', 'Security', 'Preferences'];
 
   return (
     <MainLayout>
@@ -95,15 +98,15 @@ export default function ProfilePage() {
           </div>
         )}
 
-        <div className="task-tabs" style={{ marginBottom: '32px' }}>
+        <div className="task-tabs" role="tablist" aria-label="Profile settings" style={{ marginBottom: '32px' }}>
           {tabs.map(tab => (
-            <div 
+            <button type="button" role="tab" aria-selected={activeTab === tab}
               key={tab} 
               className={`tab ${activeTab === tab ? 'active' : ''}`}
               onClick={() => setActiveTab(tab)}
             >
               {tab}
-            </div>
+            </button>
           ))}
         </div>
 
@@ -127,6 +130,24 @@ export default function ProfilePage() {
                 onChange={e => setProfile({ ...profile, designation: e.target.value })} 
                 placeholder="e.g. Senior Operations Lead"
               />
+
+              <label>Skills (comma separated)</label>
+              <input
+                value={profile.skills}
+                onChange={e => setProfile({ ...profile, skills: e.target.value })}
+                placeholder="Java, Spring Boot, PostgreSQL"
+                maxLength={1000}
+              />
+
+              <label>Weekly capacity (hours)</label>
+              <input
+                type="number"
+                min="1"
+                max="80"
+                value={profile.weeklyCapacityHours}
+                onChange={e => setProfile({ ...profile, weeklyCapacityHours: Number(e.target.value) })}
+                required
+              />
               
               <button className="btn-primary" disabled={loading} style={{ marginTop: '24px' }}>
                 {loading ? 'SAVING...' : 'SAVE CHANGES'}
@@ -135,12 +156,10 @@ export default function ProfilePage() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <div className="stat-card" style={{ textAlign: 'center', padding: '40px' }}>
-                <div style={{ width: '120px', height: '120px', background: '#e0e0e0', borderRadius: '50%', margin: '0 auto 24px', overflow: 'hidden' }}>
-                    <img src={`https://ui-avatars.com/api/?name=${profile.username || 'AR'}&size=120&background=161616&color=fff`} alt="Profile" />
+                <div aria-label="Profile initials" style={{ width: '120px', height: '120px', background: '#161616', color: '#fff', borderRadius: '50%', margin: '0 auto 24px', display: 'grid', placeItems: 'center', fontSize: '36px' }}>
+                    {(profile.fullName || profile.username || 'U').split(/\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase()}
                 </div>
-                <button type="button" className="btn-ghost" style={{ fontSize: '13px', color: '#0f62fe', border: '1px solid #0f62fe', padding: '8px 16px', background: 'transparent' }}>
-                    Change Avatar
-                </button>
+                <span style={{ color: '#525252', fontSize: 13 }}>Profile image upload is not available.</span>
               </div>
             </div>
           </div>
@@ -164,6 +183,8 @@ export default function ProfilePage() {
               value={passwordData.newKey}
               onChange={e => setPasswordData({ ...passwordData, newKey: e.target.value })}
               placeholder="••••••••" 
+              minLength={8}
+              maxLength={72}
             />
             <label>Confirm New Key</label>
             <input 
@@ -172,6 +193,8 @@ export default function ProfilePage() {
               value={passwordData.confirmKey}
               onChange={e => setPasswordData({ ...passwordData, confirmKey: e.target.value })}
               placeholder="••••••••" 
+              minLength={8}
+              maxLength={72}
             />
             <button className="btn-primary" disabled={loading} style={{ marginTop: '16px', background: '#161616' }}>
               {loading ? 'UPDATING...' : 'UPDATE SECURITY KEY'}

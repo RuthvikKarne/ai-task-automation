@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import TaskForm from "../components/TaskForm";
 import TaskList from "../components/TaskList";
 import MainLayout from "../components/MainLayout";
@@ -6,20 +6,21 @@ import { getTaskStats, getActivities } from "../api/api";
 
 export default function LeadDashboard() {
   const [refresh, setRefresh] = useState(0);
-  const [stats, setStats] = useState({ active: 24, completed: 142, overdue: 3, total: 169, automationRate: 68 });
+  const [stats, setStats] = useState({ active: 0, completed: 0, overdue: 0, total: 0, completionRate: 0 });
   const [activities, setActivities] = useState([]);
 
-  useEffect(() => {
-    loadData();
-  }, [refresh]);
-
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     try {
       const [s, a] = await Promise.all([getTaskStats(), getActivities()]);
       setStats(s);
       setActivities(a);
     } catch (err) { console.error(err); }
-  };
+  }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadData();
+  }, [loadData, refresh]);
 
   return (
     <MainLayout>
@@ -29,7 +30,7 @@ export default function LeadDashboard() {
             <h1 style={{ fontSize: '32px', fontWeight: '400', color: '#161616', marginBottom: '8px' }}>Task Management</h1>
             <p style={{ color: '#525252', fontSize: '14px' }}>Oversee and automate operational workflows across your department.</p>
           </div>
-          <button className="btn-primary" style={{ width: 'auto', padding: '0 24px' }}>
+          <button className="btn-primary" onClick={() => document.getElementById('create-task')?.scrollIntoView({ behavior: 'smooth' })} style={{ width: 'auto', padding: '0 24px' }}>
              <span style={{ fontSize: '20px' }}>+</span> Create New Task
           </button>
         </div>
@@ -38,7 +39,7 @@ export default function LeadDashboard() {
           <div className="stat-card">
             <h4>Active Tasks</h4>
             <div className="value">
-              {stats.active} <span className="trend">↑ 12%</span>
+              {stats.active}
             </div>
           </div>
           <div className="stat-card">
@@ -52,9 +53,9 @@ export default function LeadDashboard() {
             <div className="value" style={{ color: '#da1e28' }}>{stats.overdue}</div>
           </div>
           <div className="stat-card">
-            <h4>Automation Rate</h4>
+            <h4>Completion Rate</h4>
             <div className="value">
-              {stats.automationRate}% <span style={{ fontSize: '12px', color: '#0f62fe', fontWeight: '600' }}>Target: 80%</span>
+              {stats.completionRate}%
             </div>
           </div>
         </div>

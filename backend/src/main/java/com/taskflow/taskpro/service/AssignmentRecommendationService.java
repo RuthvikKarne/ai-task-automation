@@ -1,0 +1,117 @@
+package com.taskflow.taskpro.service;
+
+import com.taskflow.taskpro.dto.AssignmentCandidate;
+import com.taskflow.taskpro.dto.AssignmentRecommendationResult;
+import com.taskflow.taskpro.dto.ExcludedCandidate;
+import com.taskflow.taskpro.model.Task;
+import com.taskflow.taskpro.model.User;
+import com.taskflow.taskpro.repository.TaskRepository;
+import com.taskflow.taskpro.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import java.util.*;
+import java.util.stream.Collectors;
+import java.time.Clock;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+
+@Service
+public class AssignmentRecommendationService {
+    private final UserRepository userRepository;
+    private final TaskRepository taskRepository;
+    private final int maxActiveTasksPerEmployee;
+    private final Clock clock;
+
+    public AssignmentRecommendationService(UserRepository userRepository,
+                                           TaskRepository taskRepository,
+                                           @Value("${assignment.max-active-tasks-per-employee:5}") int maxActiveTasksPerEmployee,
+                                           Clock clock) {
+        if (maxActiveTasksPerEmployee < 1) {
+            throw new IllegalArgumentException("Maximum active task count must be positive");
+        }
+        this.userRepository = userRepository;
+        this.taskRepository = taskRepository;
+        this.maxActiveTasksPerEmployee = maxActiveTasksPerEmployee;
+        this.clock = clock;
+    }
+
+    public AssignmentRecommendationResult recommend(Task task) {
+        List<String> requiredSkills = skills(task.getRequiredSkills());
+
+        Map<Long, Workload> workloads = taskRepository.countActiveTasksByUser().stream()
+                .collect(Collectors.toMap(row -> ((Number) row[0]).longValue(),
+                        row -> new Workload(((Number) row[1]).intValue(), ((Number) row[2]).doubleValue())));
+        List<AssignmentCandidate> eligible = new ArrayList<>();
+        List<ExcludedCandidate> excluded = new ArrayList<>();
+
+        for (User user : userRepository.findAll()) {
+            if (!"TEAM_MEMBER".equals(user.getRole())) {
+                excluded.add(new ExcludedCandidate(user.getId(), user.getUsername(),
+                        List.of("Account role is not eligible for task assignment")));
+                continue;
+            }
+            Workload workload = workloads.getOrDefault(user.getId(), new Workload(0, 0));
+            Set<String> employeeSkills = new HashSet<>(skills(user.getSkills()));
+            List<String> missing = requiredSkills.stream().filter(skill -> !employeeSkills.contains(skill)).toList();
+            List<String> reasons = new ArrayList<>();
+            if (requiredSkills.isEmpty()) {
+                reasons.add("Task has no valid required skill tokens");
+            }
+            if (!missing.isEmpty()) {
+                reasons.add("Missing required skills: " + String.join(", ", missing));
+            }
+            if (workload.activeTasks() >= maxActiveTasksPerEmployee) {
+                reasons.add("At maximum active task capacity (" + maxActiveTasksPerEmployee + ")");
+            }
+            double availableEffort = availableEffortHours(user.getWeeklyCapacityHours(), task.getDueDate());
+            double projectedEffort = workload.activeEffortHours() + task.getEstimatedHours();
+            if (projectedEffort > availableEffort) {
+                reasons.add(String.format(Locale.ROOT,
+                        "Effort infeasible by deadline: %.1f projected hours exceed %.1f available hours",
+                        projectedEffort, availableEffort));
+            }
+            if (reasons.isEmpty()) {
+                int score = (int) Math.round(100.0 * (requiredSkills.size() - missing.size()) / requiredSkills.size());
+                eligible.add(new AssignmentCandidate(user.getId(), user.getUsername(), requiredSkills, List.of(), workload.activeTasks(),
+                        workload.activeEffortHours(), availableEffort, score,
+                        List.of("All required skill tokens match",
+                                String.format(Locale.ROOT, "Projected effort %.1f/%.1f available hours", projectedEffort, availableEffort))));
+            } else {
+                excluded.add(new ExcludedCandidate(user.getId(), user.getUsername(), reasons));
+            }
+        }
+
+        eligible.sort(Comparator.comparingInt(AssignmentCandidate::skillMatchScore).reversed()
+                .thenComparingDouble(AssignmentCandidate::activeEffortHours)
+                .thenComparingInt(AssignmentCandidate::activeTaskCount)
+                .thenComparing(AssignmentCandidate::username, String.CASE_INSENSITIVE_ORDER));
+        excluded.sort(Comparator.comparing(ExcludedCandidate::username, String.CASE_INSENSITIVE_ORDER));
+        return new AssignmentRecommendationResult(List.copyOf(eligible), List.copyOf(excluded), maxActiveTasksPerEmployee);
+    }
+
+    private List<String> skills(String value) {
+        if (value == null || value.isBlank()) return List.of();
+        return Arrays.stream(value.split("[,;]"))
+                .map(String::trim)
+                .filter(token -> !token.isEmpty())
+                .map(token -> token.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9+#.]", ""))
+                .filter(token -> !token.isBlank())
+                .distinct()
+                .toList();
+    }
+
+    private double availableEffortHours(int weeklyCapacityHours, LocalDate dueDate) {
+        if (dueDate == null) return weeklyCapacityHours;
+        LocalDate today = LocalDate.now(clock);
+        if (dueDate.isBefore(today)) return 0;
+        long workingDays = 0;
+        for (LocalDate day = today; !day.isAfter(dueDate); day = day.plusDays(1)) {
+            DayOfWeek dayOfWeek = day.getDayOfWeek();
+            if (dayOfWeek != DayOfWeek.SATURDAY && dayOfWeek != DayOfWeek.SUNDAY) workingDays++;
+        }
+        return weeklyCapacityHours * (workingDays / 5.0);
+    }
+
+    private record Workload(int activeTasks, double activeEffortHours) {}
+}

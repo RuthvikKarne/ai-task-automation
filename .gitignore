@@ -1,0 +1,21 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Build output and dependencies
+backend/target/
+Frontend/jobautomation/node_modules/
+Frontend/jobautomation/dist/
+__pycache__/
+*.py[cod]
+.venv/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# JVM crash output
+hs_err_pid*.log

@@ -1,27 +1,35 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import MainLayout from "../components/MainLayout";
-import { getTasks } from "../api/api";
-import { useAuth } from "../context/AuthContext";
+import { completeTask, getTasks } from "../api/api";
 
 export default function MemberDashboard() {
-  const { user } = useAuth();
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    loadTasks();
-  }, []);
-
-  const loadTasks = async () => {
+  const loadTasks = useCallback(async () => {
     try {
-      const allTasks = await getTasks();
-      // Filter tasks assigned to current user
-      const myTasks = allTasks.filter(t => t.assignedUser?.username === user.username);
+      const myTasks = await getTasks();
       setTasks(myTasks);
     } catch (err) {
-      console.error(err);
+      setError(err.message);
     } finally {
       setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadTasks();
+  }, [loadTasks]);
+
+  const markComplete = async (taskId) => {
+    setError("");
+    try {
+      await completeTask(taskId);
+      await loadTasks();
+    } catch (err) {
+      setError(err.message);
     }
   };
 
@@ -30,9 +38,10 @@ export default function MemberDashboard() {
       <div className="member-dashboard">
         <header className="responsibility-header">
           <h1>Active Responsibilities</h1>
-          <p>You have 4 tasks requiring attention today.</p>
+          <p>{tasks.filter(task => task.status === 'ACTIVE').length} active task(s) assigned to you.</p>
         </header>
 
+        {error && <p role="alert" style={{ color: '#da1e28' }}>{error}</p>}
         <div className="task-responsibilities">
           {loading ? (
             <p style={{ color: '#8d8d8d' }}>Scanning your work queue...</p>
@@ -60,48 +69,14 @@ export default function MemberDashboard() {
                     <div className="meta-item">📊 Status: {task.status || 'ACTIVE'}</div>
                   </div>
                 </div>
-                <button className="btn-primary" style={{ width: '180px', height: '40px', fontSize: '12px' }}>
+                {task.status === 'ACTIVE' && <button className="btn-primary" onClick={() => markComplete(task.id)} style={{ width: '180px', height: '40px', fontSize: '12px' }}>
                   MARK AS COMPLETE
-                </button>
+                </button>}
               </div>
             ))
           )}
         </div>
 
-        <div className="member-stats-ribbon">
-          <div className="ribbon-card">
-            <label>Weekly Performance</label>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', margin: '8px 0' }}>
-              <span style={{ fontSize: '32px', fontWeight: '600' }}>92%</span>
-              <span style={{ color: '#198038', fontSize: '12px', fontWeight: '600' }}>+4% vs last week</span>
-            </div>
-            <div className="progress-track">
-              <div className="progress-fill" style={{ width: '92%' }}></div>
-            </div>
-          </div>
-
-          <div className="ribbon-card">
-            <label>Tasks Completed</label>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', margin: '8px 0' }}>
-              <span style={{ fontSize: '32px', fontWeight: '600' }}>18</span>
-              <span style={{ color: '#525252', fontSize: '12px' }}>this sprint</span>
-            </div>
-            <div className="segments">
-              {[1, 1, 1, 1, 0, 0].map((v, i) => (
-                <div key={i} className={`segment ${v ? 'filled' : ''}`}></div>
-              ))}
-            </div>
-          </div>
-
-          <div className="ribbon-card" style={{ position: 'relative', overflow: 'hidden' }}>
-            <label>Support Ticket</label>
-            <div style={{ margin: '8px 0' }}>
-              <p style={{ fontWeight: '600', fontSize: '14px', marginBottom: '4px' }}>Need help with a task?</p>
-              <a href="#" style={{ color: '#0f62fe', fontSize: '13px', fontWeight: '600', textDecoration: 'none' }}>Contact Manager →</a>
-            </div>
-            <div style={{ position: 'absolute', right: '-10px', bottom: '-10px', fontSize: '80px', opacity: 0.05, fontWeight: 'bold' }}>?</div>
-          </div>
-        </div>
       </div>
     </MainLayout>
   );
