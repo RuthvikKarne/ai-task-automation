@@ -1,4 +1,4 @@
 fastapi==0.115.12
-uvicorn[standard]==0.34.2
+uvicorn[standard]==0.56.0
 sentence-transformers==4.1.0
 ortools==9.12.4544
