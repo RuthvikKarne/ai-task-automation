@@ -53,6 +53,41 @@ export const getAssignmentPlan = async () => {
   return res.json();
 };
 
+export const submitRecommendationFeedback = async (taskId, userId, reason) => {
+  const res = await fetch(`${BASE_URL}/api/tasks/${taskId}/recommendation-feedback`, {
+    method: 'POST', headers: getHeaders(), body: JSON.stringify({ userId, reason }),
+  });
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || errorData.message || `Could not save feedback: ${res.status}`);
+  }
+};
+
+export const getTaskHistory = async (taskId) => {
+  const res = await fetch(`${BASE_URL}/api/tasks/${taskId}/history`, { headers: getHeaders() });
+  if (!res.ok) throw new Error(`Could not load task history: ${res.status}`);
+  return res.json();
+};
+
+export const getAvailability = async () => {
+  const res = await fetch(`${BASE_URL}/api/users/availability`, { headers: getHeaders() });
+  if (!res.ok) throw new Error(`Could not load availability: ${res.status}`);
+  return res.json();
+};
+
+export const saveAvailability = async (day) => {
+  const res = await fetch(`${BASE_URL}/api/users/availability`, {
+    method: 'PUT', headers: getHeaders(), body: JSON.stringify({ days: [day] }),
+  });
+  if (!res.ok) throw new Error(`Could not save availability: ${res.status}`);
+  return res.json();
+};
+
+export const clearAvailability = async (date) => {
+  const res = await fetch(`${BASE_URL}/api/users/availability/${date}`, { method: 'DELETE', headers: getHeaders() });
+  if (!res.ok) throw new Error(`Could not clear availability: ${res.status}`);
+};
+
 export const assignTask = async (id, userId) => {
   const res = await fetch(`${BASE_URL}/api/tasks/${id}/assignment`, {
     method: "POST",

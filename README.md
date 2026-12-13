@@ -10,10 +10,12 @@ This repository is under active development. The current implementation is a **p
 - Password hashing, JWT authentication, member and manager roles.
 - Manager invitations through a configured secret; public signup cannot choose a role.
 - Task creation with required skills, priority, estimated hours, and optional due date.
+- Task prerequisite IDs, daily employee availability overrides, and dependency-aware eligibility checks.
 - Deterministic ranked recommendation endpoint with skill, effort, deadline capacity, and workload explanations, plus exclusion reasons.
 - Optional self-hosted sentence embedding reranking of hard-eligible candidates; model scores are ranking signals, not calibrated probabilities.
 - Manager-triggered batch plan API and dashboard for unassigned tasks, with OR-Tools CP-SAT optimization, a capacity-aware greedy fallback, and per-assignment manager approval.
 - Manager approval of an eligible recommendation; server rechecks eligibility and locks the task and employee rows.
+- Persistent assignment decisions, manager rejection reasons, overrides with reason capture through the API, and per-task history.
 - Members see their assigned tasks and can mark them complete.
 - Activity records for task creation, assignment, completion, and deletion.
 - PostgreSQL configuration and a local Docker Compose setup.
@@ -102,7 +104,7 @@ All `/api/**` routes require a valid bearer token.
 | GET | `/api/tasks/stats` | Manager | Actual task counts and completion rate |
 | GET | `/api/tasks/activities` | Manager | Recent activity records |
 
-Task creation body: `title`, `description`, integer `priority` from 1–5, comma/semicolon separated `requiredSkills`, `estimatedHours`, optional ISO `dueDate` (`YYYY-MM-DD`).
+Task creation body: `title`, `description`, integer `priority` from 1–5, comma/semicolon separated `requiredSkills`, `estimatedHours`, optional ISO `dueDate` (`YYYY-MM-DD`), and optional `dependencyIds` of existing prerequisite tasks.
 
 ### Internal AI service
 

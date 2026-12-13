@@ -63,6 +63,8 @@ jobs:
           python-version: '3.11'
       - name: Test synthetic evaluation harness
         run: python -m unittest discover -s evaluation -p 'test_*.py' -v
+      - name: Recreate synthetic stress fixture
+        run: python evaluation/generate_stress_scenarios.py
       - name: Reproduce synthetic policy report
         run: python evaluation/run_baselines.py --output "$RUNNER_TEMP/synthetic-baseline-report.json"
 

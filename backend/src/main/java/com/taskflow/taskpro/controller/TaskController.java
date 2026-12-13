@@ -1,7 +1,9 @@
 package com.taskflow.taskpro.controller;
 
 import com.taskflow.taskpro.dto.AssignmentRecommendationResult;
+import com.taskflow.taskpro.dto.AssignmentHistoryResponse;
 import com.taskflow.taskpro.dto.BatchAssignmentPlan;
+import com.taskflow.taskpro.dto.RecommendationFeedbackRequest;
 import com.taskflow.taskpro.dto.TaskAssignmentRequest;
 import com.taskflow.taskpro.dto.TaskCreateRequest;
 import com.taskflow.taskpro.dto.TaskResponse;
@@ -59,7 +61,21 @@ public class TaskController {
     @PostMapping("/{taskId}/assignment")
     @PreAuthorize("hasRole('TEAM_LEAD')")
     public TaskResponse assignTask(@PathVariable Long taskId, @Valid @RequestBody TaskAssignmentRequest request) {
-        return TaskResponse.from(taskService.assignTask(taskId, request.userId()), "Manager approved this assignment.");
+        return TaskResponse.from(taskService.assignTask(taskId, request.userId(), request.decision(), request.reason()),
+                "Manager reviewed and approved this assignment.");
+    }
+
+    @PostMapping("/{taskId}/recommendation-feedback")
+    @PreAuthorize("hasRole('TEAM_LEAD')")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void rejectRecommendation(@PathVariable Long taskId, @Valid @RequestBody RecommendationFeedbackRequest request) {
+        taskService.rejectRecommendation(taskId, request);
+    }
+
+    @GetMapping("/{taskId}/history")
+    @PreAuthorize("hasRole('TEAM_LEAD')")
+    public List<AssignmentHistoryResponse> getAssignmentHistory(@PathVariable Long taskId) {
+        return taskService.getAssignmentHistory(taskId);
     }
 
     @PostMapping("/{taskId}/completion")

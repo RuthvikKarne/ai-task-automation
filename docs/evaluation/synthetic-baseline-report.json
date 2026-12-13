@@ -52,6 +52,27 @@
       "repetitions": 100
     }
   },
+  "syntheticStressScenario": {
+    "datasetVersion": "stress-1.0",
+    "seed": 20261214,
+    "employeeCount": 60,
+    "taskCount": 300,
+    "evaluationRuntimeMs": 96.668,
+    "result": {
+      "method": "deterministic_rule",
+      "scenarioCount": 300,
+      "labeledScenarioCount": 0,
+      "precisionAt1AgainstAuthoredPreferences": null,
+      "topChoiceAgreementAt1": null,
+      "recallAt3AgainstAuthoredPreferences": null,
+      "ndcgAt3AgainstAuthoredPreferences": null,
+      "hardConstraintViolationRate": 0.0,
+      "assignmentFeasibilityRate": 0.55,
+      "unassignedTaskRate": 0.45,
+      "finalWorkloadStdDevHoursIncludingInitialLoad": 10.7468
+    },
+    "notLabeledForCandidateQuality": true
+  },
   "methods": [
     {
       "method": "random_eligible",

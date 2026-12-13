@@ -1,10 +1,13 @@
 package com.taskflow.taskpro.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import java.time.LocalDate;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Entity
 public class Task {
@@ -38,6 +41,12 @@ public class Task {
     private int estimatedHours = 1;
 
     private LocalDate dueDate;
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "task_dependency",
+            joinColumns = @JoinColumn(name = "task_id"),
+            inverseJoinColumns = @JoinColumn(name = "depends_on_task_id"))
+    private Set<Task> dependencies = new LinkedHashSet<>();
 
     public Task() {}
 
@@ -100,4 +109,9 @@ public class Task {
     public LocalDate getDueDate() { return dueDate; }
 
     public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
+
+    @JsonIgnore
+    public Set<Task> getDependencies() { return dependencies; }
+
+    public void setDependencies(Set<Task> dependencies) { this.dependencies = dependencies; }
 }

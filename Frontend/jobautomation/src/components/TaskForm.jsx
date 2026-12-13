@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createTask } from "../api/api";
 
 export default function TaskForm({ onTaskCreated }) {
-  const [formData, setFormData] = useState({ title: "", description: "", requiredSkills: "", priority: "Low", dueDate: "", estimatedHours: 1 });
+  const [formData, setFormData] = useState({ title: "", description: "", requiredSkills: "", priority: "Low", dueDate: "", estimatedHours: 1, dependencies: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -19,15 +19,20 @@ export default function TaskForm({ onTaskCreated }) {
       
       // Map priority string to integer
       const priorityMap = { "Low": 1, "Medium": 3, "High": 5 };
+      const dependencyIds = formData.dependencies.split(',').map(value => value.trim()).filter(Boolean).map(Number);
+      if (dependencyIds.some(id => !Number.isInteger(id) || id < 1)) throw new Error('Dependency IDs must be positive task numbers.');
+      const taskFields = { ...formData };
+      delete taskFields.dependencies;
       const taskData = {
-        ...formData,
+        ...taskFields,
+        dependencyIds,
         priority: priorityMap[formData.priority] || 1,
         estimatedHours: Number(formData.estimatedHours)
       };
 
       await createTask(taskData);
       onTaskCreated();
-      setFormData({ title: "", description: "", requiredSkills: "", priority: "Low", dueDate: "", estimatedHours: 1 });
+      setFormData({ title: "", description: "", requiredSkills: "", priority: "Low", dueDate: "", estimatedHours: 1, dependencies: "" });
     } catch (err) { setError(err.message); }
     finally { setLoading(false); }
   };
@@ -47,6 +52,9 @@ export default function TaskForm({ onTaskCreated }) {
 
         <label htmlFor="task-skills">Automation Stack (Required)</label>
         <input id="task-skills" name="requiredSkills" value={formData.requiredSkills} onChange={handleChange} placeholder="e.g. Java, PostgreSQL" required maxLength={500} />
+
+        <label htmlFor="task-dependencies">Prerequisite task IDs (comma separated)</label>
+        <input id="task-dependencies" name="dependencies" value={formData.dependencies} onChange={handleChange} placeholder="e.g. 12, 15" />
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
           <div>

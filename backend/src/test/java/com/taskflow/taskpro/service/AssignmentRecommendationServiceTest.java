@@ -4,6 +4,7 @@ import com.taskflow.taskpro.model.Task;
 import com.taskflow.taskpro.model.User;
 import com.taskflow.taskpro.repository.TaskRepository;
 import com.taskflow.taskpro.repository.UserRepository;
+import com.taskflow.taskpro.repository.EmployeeAvailabilityRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,13 +27,14 @@ class AssignmentRecommendationServiceTest {
     @Mock UserRepository userRepository;
     @Mock TaskRepository taskRepository;
     @Mock SemanticRankingClient semanticRankingClient;
+    @Mock EmployeeAvailabilityRepository availabilityRepository;
 
     private AssignmentRecommendationService service;
 
     @BeforeEach
     void setUp() {
         service = new AssignmentRecommendationService(userRepository, taskRepository, 2,
-                Clock.fixed(Instant.parse("2026-12-14T00:00:00Z"), ZoneOffset.UTC), semanticRankingClient);
+                Clock.fixed(Instant.parse("2026-12-14T00:00:00Z"), ZoneOffset.UTC), semanticRankingClient, availabilityRepository);
     }
 
     @Test
@@ -126,6 +128,44 @@ class AssignmentRecommendationServiceTest {
 
         assertTrue(result.recommendations().isEmpty());
         assertTrue(result.excluded().getFirst().reasons().getLast().contains("exceed 8.0 available hours"));
+    }
+
+    @Test
+    void blocksCandidatesUntilEveryPrerequisiteIsCompleted() {
+        User employee = employee(31L, "developer", "Java");
+        when(userRepository.findAll()).thenReturn(List.of(employee));
+        when(taskRepository.countActiveTasksByUser()).thenReturn(List.of());
+        Task prerequisite = new Task();
+        ReflectionTestUtils.setField(prerequisite, "id", 30L);
+        prerequisite.setStatus("ACTIVE");
+        Task task = new Task();
+        task.setRequiredSkills("Java");
+        task.setDependencies(java.util.Set.of(prerequisite));
+
+        var result = service.recommend(task);
+
+        assertTrue(result.recommendations().isEmpty());
+        assertTrue(result.excluded().getFirst().reasons().getFirst().contains("prerequisite tasks"));
+    }
+
+    @Test
+    void respectsEmployeeDailyAvailabilityOverrides() {
+        User employee = employee(41L, "part-time", "Java");
+        when(userRepository.findAll()).thenReturn(List.of(employee));
+        when(taskRepository.countActiveTasksByUser()).thenReturn(List.of());
+        when(availabilityRepository.findByUser_IdInAndDateBetween(List.of(41L),
+                java.time.LocalDate.parse("2026-12-14"), java.time.LocalDate.parse("2026-12-14")))
+                .thenReturn(List.of(new com.taskflow.taskpro.model.EmployeeAvailability(employee,
+                        java.time.LocalDate.parse("2026-12-14"), 2)));
+        Task task = new Task();
+        task.setRequiredSkills("Java");
+        task.setEstimatedHours(4);
+        task.setDueDate(java.time.LocalDate.parse("2026-12-14"));
+
+        var result = service.recommend(task);
+
+        assertTrue(result.recommendations().isEmpty());
+        assertTrue(result.excluded().getFirst().reasons().stream().anyMatch(reason -> reason.contains("available hours")));
     }
 
     private User employee(long id, String username, String skills) {

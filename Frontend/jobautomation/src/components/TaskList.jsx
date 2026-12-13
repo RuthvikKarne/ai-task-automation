@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { assignTask, getTaskRecommendations, getTasks, deleteTask } from "../api/api";
+import { assignTask, getTaskHistory, getTaskRecommendations, getTasks, deleteTask, submitRecommendationFeedback } from "../api/api";
 import TaskCard from "./TaskCard";
 
 export default function TaskList({ refresh, onTasksUpdated }) {
   const [tasks, setTasks] = useState([]);
   const [currentTab, setCurrentTab] = useState("All Tasks");
   const [recommendations, setRecommendations] = useState({});
+  const [histories, setHistories] = useState({});
   const [recommendationErrors, setRecommendationErrors] = useState({});
   const [loadingRecommendation, setLoadingRecommendation] = useState(null);
   const [loadError, setLoadError] = useState("");
@@ -30,12 +31,32 @@ export default function TaskList({ refresh, onTasksUpdated }) {
     setLoadingRecommendation(taskId);
     setRecommendationErrors(current => ({ ...current, [taskId]: "" }));
     try {
-      const data = await getTaskRecommendations(taskId);
+      const [data, history] = await Promise.all([getTaskRecommendations(taskId), getTaskHistory(taskId)]);
       setRecommendations(current => ({ ...current, [taskId]: data }));
+      setHistories(current => ({ ...current, [taskId]: history }));
     } catch (error) {
       setRecommendationErrors(current => ({ ...current, [taskId]: error.message }));
     } finally {
       setLoadingRecommendation(null);
+    }
+  };
+
+  const loadHistory = async (taskId) => {
+    try {
+      const history = await getTaskHistory(taskId);
+      setHistories(current => ({ ...current, [taskId]: history }));
+    } catch (error) {
+      setRecommendationErrors(current => ({ ...current, [taskId]: error.message }));
+    }
+  };
+
+  const rejectSuggestion = async (taskId, userId, reason) => {
+    try {
+      await submitRecommendationFeedback(taskId, userId, reason);
+      await loadRecommendations(taskId);
+    } catch (error) {
+      setRecommendationErrors(current => ({ ...current, [taskId]: error.message }));
+      throw error;
     }
   };
 
@@ -72,7 +93,10 @@ export default function TaskList({ refresh, onTasksUpdated }) {
             onDelete={() => deleteTask(task.id).then(onTasksUpdated)}
             onRecommend={() => loadRecommendations(task.id)}
             onAssign={(userId) => approveAssignment(task.id, userId)}
+            onReject={(userId, reason) => rejectSuggestion(task.id, userId, reason)}
+            onHistory={() => loadHistory(task.id)}
             recommendations={recommendations[task.id]}
+            history={histories[task.id]}
             recommendationError={recommendationErrors[task.id]}
             loadingRecommendation={loadingRecommendation === task.id}
           />

@@ -6,6 +6,7 @@ import com.taskflow.taskpro.dto.ExcludedCandidate;
 import com.taskflow.taskpro.model.Task;
 import com.taskflow.taskpro.model.User;
 import com.taskflow.taskpro.repository.TaskRepository;
+import com.taskflow.taskpro.repository.EmployeeAvailabilityRepository;
 import com.taskflow.taskpro.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -23,12 +24,14 @@ public class AssignmentRecommendationService {
     private final int maxActiveTasksPerEmployee;
     private final Clock clock;
     private final SemanticRankingClient semanticRankingClient;
+    private final EmployeeAvailabilityRepository availabilityRepository;
 
     public AssignmentRecommendationService(UserRepository userRepository,
                                            TaskRepository taskRepository,
                                            @Value("${assignment.max-active-tasks-per-employee:5}") int maxActiveTasksPerEmployee,
                                            Clock clock,
-                                           SemanticRankingClient semanticRankingClient) {
+                                           SemanticRankingClient semanticRankingClient,
+                                           EmployeeAvailabilityRepository availabilityRepository) {
         if (maxActiveTasksPerEmployee < 1) {
             throw new IllegalArgumentException("Maximum active task count must be positive");
         }
@@ -37,10 +40,15 @@ public class AssignmentRecommendationService {
         this.maxActiveTasksPerEmployee = maxActiveTasksPerEmployee;
         this.clock = clock;
         this.semanticRankingClient = semanticRankingClient;
+        this.availabilityRepository = availabilityRepository;
     }
 
     public AssignmentRecommendationResult recommend(Task task) {
         List<String> requiredSkills = skills(task.getRequiredSkills());
+        String dependencyBlock = task.getDependencies().stream()
+                .filter(dependency -> !"COMPLETED".equals(dependency.getStatus()))
+                .map(dependency -> "Task #" + dependency.getId())
+                .sorted().collect(Collectors.joining(", "));
 
         Map<Long, Workload> workloads = taskRepository.countActiveTasksByUser().stream()
                 .collect(Collectors.toMap(row -> ((Number) row[0]).longValue(),
@@ -48,8 +56,18 @@ public class AssignmentRecommendationService {
         List<AssignmentCandidate> eligible = new ArrayList<>();
         List<User> eligibleUsers = new ArrayList<>();
         List<ExcludedCandidate> excluded = new ArrayList<>();
+        List<User> team = userRepository.findAll();
+        LocalDate today = LocalDate.now(clock);
+        LocalDate horizon = availabilityHorizon(today, task.getDueDate());
+        Map<Long, Map<LocalDate, Integer>> overridesByUser = new HashMap<>();
+        if (!horizon.isBefore(today) && !team.isEmpty()) {
+            availabilityRepository.findByUser_IdInAndDateBetween(
+                            team.stream().map(User::getId).filter(Objects::nonNull).toList(), today, horizon)
+                    .forEach(override -> overridesByUser.computeIfAbsent(override.getUser().getId(), ignored -> new HashMap<>())
+                            .put(override.getDate(), override.getAvailableHours()));
+        }
 
-        for (User user : userRepository.findAll()) {
+        for (User user : team) {
             if (!"TEAM_MEMBER".equals(user.getRole())) {
                 excluded.add(new ExcludedCandidate(user.getId(), user.getUsername(),
                         List.of("Account role is not eligible for task assignment")));
@@ -59,6 +77,9 @@ public class AssignmentRecommendationService {
             Set<String> employeeSkills = new HashSet<>(skills(user.getSkills()));
             List<String> missing = requiredSkills.stream().filter(skill -> !employeeSkills.contains(skill)).toList();
             List<String> reasons = new ArrayList<>();
+            if (!dependencyBlock.isBlank()) {
+                reasons.add("Blocked by incomplete prerequisite tasks: " + dependencyBlock);
+            }
             if (requiredSkills.isEmpty()) {
                 reasons.add("Task has no valid required skill tokens");
             }
@@ -68,7 +89,8 @@ public class AssignmentRecommendationService {
             if (workload.activeTasks() >= maxActiveTasksPerEmployee) {
                 reasons.add("At maximum active task capacity (" + maxActiveTasksPerEmployee + ")");
             }
-            double availableEffort = availableEffortHours(user.getWeeklyCapacityHours(), task.getDueDate());
+            double availableEffort = availableEffortHours(user.getWeeklyCapacityHours(), today, horizon,
+                    overridesByUser.getOrDefault(user.getId(), Map.of()));
             double projectedEffort = workload.activeEffortHours() + task.getEstimatedHours();
             if (projectedEffort > availableEffort) {
                 reasons.add(String.format(Locale.ROOT,
@@ -128,16 +150,33 @@ public class AssignmentRecommendationService {
                 .toList();
     }
 
-    private double availableEffortHours(int weeklyCapacityHours, LocalDate dueDate) {
-        if (dueDate == null) return weeklyCapacityHours;
-        LocalDate today = LocalDate.now(clock);
-        if (dueDate.isBefore(today)) return 0;
-        long workingDays = 0;
-        for (LocalDate day = today; !day.isAfter(dueDate); day = day.plusDays(1)) {
-            DayOfWeek dayOfWeek = day.getDayOfWeek();
-            if (dayOfWeek != DayOfWeek.SATURDAY && dayOfWeek != DayOfWeek.SUNDAY) workingDays++;
+    private LocalDate availabilityHorizon(LocalDate today, LocalDate dueDate) {
+        LocalDate horizon = dueDate;
+        if (horizon == null) {
+            horizon = today;
+            int weekdays = 0;
+            while (weekdays < 5) {
+                DayOfWeek day = horizon.getDayOfWeek();
+                if (day != DayOfWeek.SATURDAY && day != DayOfWeek.SUNDAY) weekdays++;
+                if (weekdays < 5) horizon = horizon.plusDays(1);
+            }
         }
-        return weeklyCapacityHours * (workingDays / 5.0);
+        return horizon;
+    }
+
+    private double availableEffortHours(int weeklyCapacityHours, LocalDate today, LocalDate horizon,
+                                        Map<LocalDate, Integer> overrides) {
+        if (horizon.isBefore(today)) return 0;
+        long workingDays = 0;
+        double availableHours = 0;
+        for (LocalDate day = today; !day.isAfter(horizon); day = day.plusDays(1)) {
+            DayOfWeek dayOfWeek = day.getDayOfWeek();
+            if (dayOfWeek != DayOfWeek.SATURDAY && dayOfWeek != DayOfWeek.SUNDAY) {
+                workingDays++;
+                availableHours += overrides.containsKey(day) ? overrides.get(day) : weeklyCapacityHours / 5.0;
+            }
+        }
+        return workingDays == 0 ? 0 : availableHours;
     }
 
     private record Workload(int activeTasks, double activeEffortHours) {}

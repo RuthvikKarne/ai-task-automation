@@ -1,5 +1,10 @@
-export default function TaskCard({ task, onDelete, onRecommend, onAssign, recommendations, recommendationError, loadingRecommendation }) {
+import { useState } from "react";
+
+export default function TaskCard({ task, onDelete, onRecommend, onAssign, onReject, onHistory, recommendations, history = [], recommendationError, loadingRecommendation }) {
   const status = task.status || "ACTIVE";
+  const [rejectingUserId, setRejectingUserId] = useState(null);
+  const [rejectionReason, setRejectionReason] = useState("");
+  const [showHistory, setShowHistory] = useState(false);
   
   const getIcon = () => {
     if (task.title.toLowerCase().includes('sync')) return "⚡";
@@ -31,7 +36,7 @@ export default function TaskCard({ task, onDelete, onRecommend, onAssign, recomm
         </div>
         <p style={{ fontSize: '13px', color: '#525252', marginBottom: '8px' }}>{task.description}</p>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '11px', color: '#8d8d8d' }}>
-           <span>Priority {task.priority} · {task.estimatedHours || 1} estimated hour(s)</span>
+           <span>Task #{task.id} · Priority {task.priority} · {task.estimatedHours || 1} estimated hour(s)</span>
            {task.dueDate && <span>Due {task.dueDate}</span>}
         </div>
       </div>
@@ -45,8 +50,16 @@ export default function TaskCard({ task, onDelete, onRecommend, onAssign, recomm
 
       <div className="flex gap-03 justify-end">
         {!task.assignedUser && <button className="btn-primary" onClick={onRecommend} disabled={loadingRecommendation}>{loadingRecommendation ? "Ranking…" : "Recommendations"}</button>}
+        <button className="btn-ghost" onClick={() => { setShowHistory(current => !current); if (!showHistory) onHistory(); }}>History</button>
         <button className="btn-ghost" title="Delete" onClick={onDelete} style={{ padding: 0 }}>🗑️</button>
       </div>
+
+      {showHistory && <section aria-label={`Decision history for ${task.title}`} style={{ gridColumn: '1 / -1', borderTop: '1px solid #e0e0e0', paddingTop: '12px' }}>
+        <h5>Assignment decision history</h5>
+        {history.length === 0 ? <p>No decisions have been recorded.</p> : history.map(event => (
+          <p key={event.id}>{event.decision} · {event.username} · {event.actor} · {event.reason || 'No reason provided'} · {new Date(event.createdAt).toLocaleString()}</p>
+        ))}
+      </section>}
 
       {recommendationError && <p role="alert" style={{ color: '#da1e28', gridColumn: '1 / -1' }}>{recommendationError}</p>}
       {recommendations && <section aria-label={`Recommendations for ${task.title}`} style={{ gridColumn: '1 / -1', borderTop: '1px solid #e0e0e0', paddingTop: '12px' }}>
@@ -59,7 +72,20 @@ export default function TaskCard({ task, onDelete, onRecommend, onAssign, recomm
               {recommendations.rankingMode !== 'deterministic-exact-skill' && <div>Cosine relevance: {candidate.semanticScore.toFixed(3)} · {recommendations.rankingMode} (ranking signal, not probability)</div>}
               <div style={{ fontSize: '12px', color: '#525252' }}>{candidate.activeEffortHours}h planned / {candidate.availableEffortHours}h capacity · {candidate.reasons.join(' · ')}</div>
             </div>
-            <button className="btn-primary" onClick={() => onAssign(candidate.userId)}>Approve assignment</button>
+            <div style={{ display: 'flex', gap: '8px' }}>
+              <button className="btn-primary" onClick={() => onAssign(candidate.userId)}>Approve assignment</button>
+              <button className="btn-ghost" onClick={() => { setRejectingUserId(candidate.userId); setRejectionReason(''); }}>Reject suggestion</button>
+            </div>
+            {rejectingUserId === candidate.userId && <form onSubmit={async (event) => {
+              event.preventDefault();
+              try { await onReject(candidate.userId, rejectionReason); setRejectingUserId(null); }
+              catch { /* parent displays the API error */ }
+            }} style={{ width: '100%', marginTop: '8px' }}>
+              <label htmlFor={`rejection-reason-${task.id}-${candidate.userId}`}>Reason for rejecting {candidate.username}</label>
+              <textarea id={`rejection-reason-${task.id}-${candidate.userId}`} value={rejectionReason}
+                onChange={event => setRejectionReason(event.target.value)} required maxLength={1000} />
+              <button className="btn-ghost" type="submit">Save feedback</button>
+            </form>}
           </div>
         ))}
         {recommendations.excluded.length > 0 && <details style={{ marginTop: '8px' }}><summary>Why employees were excluded ({recommendations.excluded.length})</summary>

@@ -33,9 +33,11 @@ The report also runs 100 fixed, sequential random seeds. Random top-choice agree
 
 AI service tests exercise a mocked embedding model path, lexical fallback, and OR-Tools constraint behavior. The real Sentence Transformers model is not downloaded or benchmarked in CI; there is no measured inference latency or model-vs-baseline quality result.
 
+The report also runs a generated 60-employee, 300-task workload stress fixture with projects, priorities, date-specific availability overrides, existing loads, deadlines, and prerequisite statuses. In the committed run, the deterministic Python policy assigned 55% of tasks with zero hard-constraint violations, left 45% unassigned, and completed its simulation in 92.702 ms on the local runner. This dataset has no preference labels and does not measure model quality, Java API latency, or optimizer performance.
+
 ## Planned reproducible comparison
 
-Expand the current versioned synthetic scenarios with more independent labels and a documented rubric. Each scenario should include employee skills, active task load, capacity, task requirements, due dates, estimated hours, and dependencies. Labels should be authored independently of the algorithms being compared and reviewed as synthetic ground truth only.
+Expand the current versioned labeled fixture with more independent labels and a documented rubric. Labels should be authored independently of the algorithms being compared and reviewed as synthetic ground truth only.
 
 Compare these methods on identical scenarios:
 

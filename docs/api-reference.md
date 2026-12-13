@@ -34,11 +34,12 @@ Body: `{"username":"riley","password":"..."}`. Success returns a signed JWT as t
   "priority": 4,
   "requiredSkills": "Java, Spring Boot",
   "estimatedHours": 4,
-  "dueDate": "2026-12-20"
+  "dueDate": "2026-12-20",
+  "dependencyIds": [11, 15]
 }
 ```
 
-Response is 201 and includes the saved task ID and an explicit unassigned state. `dueDate` may be omitted or blank. Effort is a positive integer and priority is 1–5.
+Response is 201 and includes the saved task ID and an explicit unassigned state. `dueDate` may be omitted or blank. Effort is a positive integer and priority is 1–5. `dependencyIds` may be omitted; each ID must reference a different existing task. A task is ineligible until all prerequisites are complete, and prerequisite tasks cannot be deleted while dependents exist.
 
 ### `GET /api/tasks`
 
@@ -78,11 +79,19 @@ Returns a suggested batch plan for up to 100 unassigned tasks, optimized across 
 
 ### `POST /api/tasks/{id}/assignment` (manager)
 
-Body: `{"userId":12}`. The server locks the task and employee rows, checks the latest eligibility, saves assignment and activity together, and returns 409 if the selection is stale/ineligible.
+Body: `{"userId":12}`. The server locks the task and employee rows, checks the latest eligibility, and saves assignment, decision history, and activity together. `decision:"OVERRIDDEN"` plus a required `reason` records a manager override of the ranking, but never bypasses hard constraints. Returns 409 if the selection is stale/ineligible.
 
 ### `POST /api/tasks/{id}/completion` (assigned member)
 
 No body. Only the assignee can complete an active task. Response contains the updated task state.
+
+### `POST /api/tasks/{id}/recommendation-feedback` (manager)
+
+Body: `{"userId":12,"reason":"Another engineer owns the related service"}`. Records a rejection for a currently eligible candidate and does not change task assignment.
+
+### `GET /api/tasks/{id}/history` (manager)
+
+Returns up to 100 decision events, including approvals, overrides, rejections, and completion outcomes. Audit snapshots remain available after task deletion.
 
 ## Other routes
 
@@ -92,4 +101,7 @@ No body. Only the assignee can complete an active task. Response contains the up
 - `GET /api/users/me`: caller profile, without password hash.
 - `GET /api/users/team` (manager): member profiles, without password hash.
 - `PUT /api/users/profile`: updates name, designation, skills, weekly capacity, and preferences.
+- `GET /api/users/availability`: lists caller weekday overrides for the next 90 days.
+- `PUT /api/users/availability`: upserts weekday date/hour overrides; hours range from 0 to 24.
+- `DELETE /api/users/availability/{date}`: removes an override and restores the weekly-capacity estimate for that date.
 - `PUT /api/users/password`: takes `currentKey` and `newKey`; verifies current password and stores a new BCrypt hash.

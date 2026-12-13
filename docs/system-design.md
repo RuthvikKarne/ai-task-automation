@@ -17,7 +17,7 @@ Current user roles are managers (create tasks, inspect recommendations, approve 
 
 1. Manager registers with an invitation, creates unassigned tasks with required skill tokens, effort, priority, and optional deadline, inspects eligible/excluded employees or generates a batch plan, and approves assignments individually.
 2. Member registers a skill profile, views only assigned tasks, updates profile/capacity, and marks a task complete.
-3. Manager checks task counts and activity records. Recommendation rejection feedback and persistent assignment decision history are not yet recorded as structured data.
+3. Manager checks task counts and activity records, records a rejection reason, or reviews per-task decision history.
 
 ### Non-functional targets (proposed, not measured)
 
@@ -45,7 +45,7 @@ Business success measures should later include manager acceptance rate, time to 
 
 ### Not implemented yet
 
-Projects, organizations, tenant isolation, availability calendars and per-task scheduling, skill proficiency, dependencies, persisted recommendation snapshots, structured manager rejection/override feedback and assignment history, notification workflows, and AI evaluation dashboard.
+Projects, organizations, tenant isolation, skill proficiency, persisted recommendation snapshots, notification workflows, and AI evaluation dashboard.
 
 ## Business rules and constraints
 
@@ -53,10 +53,12 @@ Projects, organizations, tenant isolation, availability calendars and per-task s
 - Skill matching is exact after normalization for hard eligibility. Semantic text ranking can reorder only this eligible set; it cannot make a missing required skill eligible.
 - A candidate must have every requested skill and fewer than `assignment.max-active-tasks-per-employee` active tasks. Default limit: 5.
 - The baseline also checks active estimated hours plus the requested task hours against the employee's self-reported weekly capacity across weekdays through the deadline (or one week when no deadline is set). Existing active effort is conservatively counted in full; holidays and calendar slots are not modeled.
+- Employees may set date-specific weekday availability overrides for the next 90 days. Unlisted dates use weekly capacity divided across five weekdays; weekends, holidays, time slots, and time zones are not modeled.
+- Tasks may depend on existing tasks. A dependent task is excluded until every prerequisite is `COMPLETED`; prerequisite tasks with dependents cannot be deleted.
 - Ranking uses cosine relevance when the self-hosted embedding service is available, then active estimated hours and task count. When unavailable, it is deterministic by exact skill coverage, workload, and username. Capacity is a hard feasibility constraint. Similarity is not a probability.
 - The numeric skill coverage score is a percentage of explicitly matching requested tokens. It is not a likelihood of completion.
 - Approval is rejected if the task is already assigned, the employee is missing, or current constraints no longer allow the choice.
-- Batch optimization lexicographically prioritizes the number of assignments, then task priority, then candidate similarity. It enforces hours, active-task count, and the Java-generated eligibility sets. Deadline capacity is conservatively reduced to the shortest relevant horizon for each candidate. Workload balance is not yet an optimizer objective. The due-date and effort check is a coarse feasibility estimate, not a calendar schedule or deadline guarantee.
+- Batch optimization lexicographically prioritizes the number of assignments, then task priority, then candidate similarity. It enforces hours, active-task count, dependencies through Java-generated eligible sets, and availability-derived capacity. Deadline capacity is conservatively reduced to the shortest relevant horizon for each candidate. Workload balance is not yet an optimizer objective. The due-date and effort check is a coarse feasibility estimate, not a calendar schedule or deadline guarantee.
 
 ## API contract summary
 
@@ -67,6 +69,8 @@ Projects, organizations, tenant isolation, availability calendars and per-task s
 | `POST /api/tasks` | `title`, optional `description`, `priority` 1–5, `requiredSkills`, `estimatedHours` >= 1, optional ISO `dueDate` | 201 task with unassigned status |
 | `GET /api/tasks/{id}/recommendations` | none | `recommendations[]`, `excluded[]`, `maxActiveTasksPerEmployee` |
 | `GET /api/tasks/plan` | none | Proposed batch assignments and IDs left unassigned; does not persist decisions |
+| `POST /api/tasks/{id}/recommendation-feedback` | `userId`, `reason` | Persist manager rejection for an eligible candidate |
+| `GET /api/tasks/{id}/history` | none | Up to 100 assignment decision events |
 | `POST /api/tasks/{id}/assignment` | `userId` | Assigned task response; 409 if current constraints reject choice |
 | `POST /api/tasks/{id}/completion` | none | Completed task response; member may complete only their own active task |
 
@@ -120,9 +124,9 @@ For a batch plan, the manager UI calls `GET /api/tasks/plan`. Spring builds hard
 
 ## Data model and transaction boundaries
 
-Current ERD is in the README. Flyway creates the schema for new databases and baselines an existing non-empty schema at version 1 before applying the additive/widening V2 and weekly-capacity V3 migrations. Back up existing data before first migration. Hibernate validates rather than modifies the schema. Assignment and completion run transactionally with row locks; task and activity persistence should commit together.
+Current ERD is in the README. Flyway creates the schema for new databases and baselines an existing non-empty schema at version 1 before applying additive/widening V2, weekly-capacity V3, assignment-history/dependency V4, and daily-availability V5 migrations. Back up existing data before first migration. Hibernate validates rather than modifies the schema. Assignment, history, and activity changes commit together; task and employee rows are locked during assignment.
 
-Recommended next domain entities: Organization, EmployeeSkill with proficiency and evidence, Project, TaskSkill, TaskDependency, EmployeeAvailability, AssignmentRecommendation snapshot, TaskAssignment, AssignmentFeedback, EvaluationRun, ModelVersion, AuditLog. Introduce tenant keys and constraints before multi-organization use.
+Recommended next domain entities: Organization, EmployeeSkill with proficiency and evidence, Project, AssignmentRecommendation snapshot, EvaluationRun, ModelVersion, and a separate security audit log. Introduce tenant keys and constraints before multi-organization use.
 
 ## Scalability and cost
 

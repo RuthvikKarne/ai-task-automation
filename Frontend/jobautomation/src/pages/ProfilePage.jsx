@@ -1,6 +1,6 @@
 import MainLayout from "../components/MainLayout";
 import { useState, useEffect, useCallback } from "react";
-import { getUserProfile, updateProfile, updatePassword } from "../api/api";
+import { clearAvailability, getAvailability, getUserProfile, saveAvailability, updateProfile, updatePassword } from "../api/api";
 
 export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState('Overview');
@@ -16,6 +16,10 @@ export default function ProfilePage() {
   const [passwordData, setPasswordData] = useState({ currentKey: "", newKey: "", confirmKey: "" });
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState({ text: "", type: "" });
+  const [availability, setAvailability] = useState([]);
+  const [availabilityDate, setAvailabilityDate] = useState("");
+  const [availabilityHours, setAvailabilityHours] = useState(8);
+  const [availabilityError, setAvailabilityError] = useState("");
 
   const loadProfile = useCallback(async () => {
     try {
@@ -38,6 +42,32 @@ export default function ProfilePage() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     loadProfile();
   }, [loadProfile]);
+
+  const loadAvailability = useCallback(async () => {
+    try { setAvailability(await getAvailability()); }
+    catch (err) { setAvailabilityError(err.message); }
+  }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadAvailability();
+  }, [loadAvailability]);
+
+  const handleSaveAvailability = async (event) => {
+    event.preventDefault();
+    setAvailabilityError("");
+    try {
+      setAvailability(await saveAvailability({ date: availabilityDate, availableHours: Number(availabilityHours) }));
+      setAvailabilityDate("");
+    } catch (err) { setAvailabilityError(err.message); }
+  };
+
+  const handleClearAvailability = async (date) => {
+    try {
+      await clearAvailability(date);
+      setAvailability(current => current.filter(day => day.date !== date));
+    } catch (err) { setAvailabilityError(err.message); }
+  };
 
   const handleUpdateProfile = async (e) => {
     e.preventDefault();
@@ -239,6 +269,19 @@ export default function ProfilePage() {
                 />
               </div>
             </div>
+            <section style={{ marginTop: '28px', borderTop: '1px solid #e0e0e0', paddingTop: '20px' }}>
+              <h4>Daily availability overrides</h4>
+              <p style={{ fontSize: '12px', color: '#525252' }}>Set weekday hours for the next 90 days. Unlisted days use your weekly capacity estimate.</p>
+              <form onSubmit={handleSaveAvailability} style={{ display: 'flex', gap: '12px', alignItems: 'end', flexWrap: 'wrap' }}>
+                <div><label htmlFor="availability-date">Date</label><input id="availability-date" type="date" required value={availabilityDate} onChange={event => setAvailabilityDate(event.target.value)} /></div>
+                <div><label htmlFor="availability-hours">Available hours (0–24)</label><input id="availability-hours" type="number" min="0" max="24" required value={availabilityHours} onChange={event => setAvailabilityHours(event.target.value)} /></div>
+                <button className="btn-primary" type="submit">Save day</button>
+              </form>
+              {availabilityError && <p role="alert" style={{ color: '#da1e28' }}>{availabilityError}</p>}
+              {availability.length === 0 ? <p style={{ fontSize: '12px', color: '#8d8d8d' }}>No overrides; weekly capacity is used.</p> : availability.map(day => (
+                <div key={day.date} className="activity-row"><span>{day.date} · {day.availableHours} available hour(s)</span><button className="btn-ghost" type="button" onClick={() => handleClearAvailability(day.date)}>Reset</button></div>
+              ))}
+            </section>
           </div>
         )}
       </div>

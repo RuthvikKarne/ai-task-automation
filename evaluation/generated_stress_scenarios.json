@@ -1,0 +1,5212 @@
+{
+  "datasetVersion": "stress-1.0",
+  "datasetType": "generated synthetic workload stress; no quality labels",
+  "seed": 20261214,
+  "maxActiveTasksPerEmployee": 5,
+  "completedTaskIds": [
+    "done-1",
+    "done-2",
+    "done-3",
+    "done-4",
+    "done-5",
+    "done-6",
+    "done-7",
+    "done-8",
+    "done-9",
+    "done-10",
+    "done-11",
+    "done-12",
+    "done-13",
+    "done-14",
+    "done-15",
+    "done-16",
+    "done-17",
+    "done-18",
+    "done-19",
+    "done-20",
+    "done-21",
+    "done-22",
+    "done-23",
+    "done-24",
+    "done-25",
+    "done-26",
+    "done-27",
+    "done-28",
+    "done-29",
+    "done-30"
+  ],
+  "employees": [
+    {
+      "id": "e1",
+      "username": "employee1",
+      "skills": [
+        "React",
+        "TypeScript"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 2,
+      "weeklyCapacityHours": 24,
+      "availabilityOverrides": [
+        {
+          "workingDay": 1,
+          "hours": 0
+        },
+        {
+          "workingDay": 8,
+          "hours": 0
+        },
+        {
+          "workingDay": 9,
+          "hours": 0
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "username": "employee2",
+      "skills": [
+        "Python",
+        "Java"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 5,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 9,
+          "hours": 6
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "username": "employee3",
+      "skills": [
+        "React",
+        "SQL"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 11,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e4",
+      "username": "employee4",
+      "skills": [
+        "Node.js",
+        "FastAPI",
+        "Java",
+        "PostgreSQL",
+        "TypeScript",
+        "Spring Boot"
+      ],
+      "activeTasks": 0,
+      "activeEffortHours": 11,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 2,
+          "hours": 0
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "username": "employee5",
+      "skills": [
+        "Docker",
+        "React",
+        "SQL",
+        "Node.js"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 18,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e6",
+      "username": "employee6",
+      "skills": [
+        "React",
+        "Node.js",
+        "TypeScript",
+        "SQL",
+        "AWS",
+        "Java"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 17,
+      "weeklyCapacityHours": 24,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e7",
+      "username": "employee7",
+      "skills": [
+        "PostgreSQL",
+        "Node.js",
+        "FastAPI",
+        "Python",
+        "SQL"
+      ],
+      "activeTasks": 0,
+      "activeEffortHours": 13,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e8",
+      "username": "employee8",
+      "skills": [
+        "Spring Boot",
+        "Java",
+        "QA Automation",
+        "AWS",
+        "Node.js",
+        "SQL"
+      ],
+      "activeTasks": 2,
+      "activeEffortHours": 15,
+      "weeklyCapacityHours": 40,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e9",
+      "username": "employee9",
+      "skills": [
+        "Python",
+        "Docker"
+      ],
+      "activeTasks": 2,
+      "activeEffortHours": 2,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": [
+        {
+          "workingDay": 9,
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "username": "employee10",
+      "skills": [
+        "Spring Boot",
+        "Python",
+        "React"
+      ],
+      "activeTasks": 2,
+      "activeEffortHours": 15,
+      "weeklyCapacityHours": 24,
+      "availabilityOverrides": [
+        {
+          "workingDay": 6,
+          "hours": 0
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "username": "employee11",
+      "skills": [
+        "Java",
+        "Spring Boot"
+      ],
+      "activeTasks": 2,
+      "activeEffortHours": 2,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e12",
+      "username": "employee12",
+      "skills": [
+        "AWS",
+        "QA Automation",
+        "Docker",
+        "Python",
+        "TypeScript"
+      ],
+      "activeTasks": 0,
+      "activeEffortHours": 15,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 5,
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "id": "e13",
+      "username": "employee13",
+      "skills": [
+        "Node.js",
+        "TypeScript",
+        "React",
+        "Docker"
+      ],
+      "activeTasks": 2,
+      "activeEffortHours": 7,
+      "weeklyCapacityHours": 24,
+      "availabilityOverrides": [
+        {
+          "workingDay": 2,
+          "hours": 0
+        },
+        {
+          "workingDay": 6,
+          "hours": 0
+        }
+      ]
+    },
+    {
+      "id": "e14",
+      "username": "employee14",
+      "skills": [
+        "PostgreSQL",
+        "TypeScript",
+        "Java",
+        "Python",
+        "Docker"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 16,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 1,
+          "hours": 0
+        }
+      ]
+    },
+    {
+      "id": "e15",
+      "username": "employee15",
+      "skills": [
+        "Node.js",
+        "Spring Boot"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 6,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 5,
+          "hours": 6
+        }
+      ]
+    },
+    {
+      "id": "e16",
+      "username": "employee16",
+      "skills": [
+        "Spring Boot",
+        "QA Automation",
+        "SQL"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 7,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": [
+        {
+          "workingDay": 10,
+          "hours": 0
+        }
+      ]
+    },
+    {
+      "id": "e17",
+      "username": "employee17",
+      "skills": [
+        "Java",
+        "Docker",
+        "SQL"
+      ],
+      "activeTasks": 0,
+      "activeEffortHours": 9,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 6,
+          "hours": 6
+        }
+      ]
+    },
+    {
+      "id": "e18",
+      "username": "employee18",
+      "skills": [
+        "FastAPI",
+        "Python",
+        "React",
+        "Docker",
+        "QA Automation"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 18,
+      "weeklyCapacityHours": 40,
+      "availabilityOverrides": [
+        {
+          "workingDay": 6,
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "id": "e19",
+      "username": "employee19",
+      "skills": [
+        "Docker",
+        "FastAPI",
+        "AWS"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 11,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": [
+        {
+          "workingDay": 5,
+          "hours": 6
+        },
+        {
+          "workingDay": 8,
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "id": "e20",
+      "username": "employee20",
+      "skills": [
+        "Spring Boot",
+        "TypeScript",
+        "Python",
+        "Node.js"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 1,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": [
+        {
+          "workingDay": 2,
+          "hours": 0
+        },
+        {
+          "workingDay": 10,
+          "hours": 0
+        }
+      ]
+    },
+    {
+      "id": "e21",
+      "username": "employee21",
+      "skills": [
+        "React",
+        "SQL",
+        "Python",
+        "QA Automation",
+        "Docker"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 18,
+      "weeklyCapacityHours": 40,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e22",
+      "username": "employee22",
+      "skills": [
+        "Java",
+        "TypeScript",
+        "Docker",
+        "PostgreSQL",
+        "React"
+      ],
+      "activeTasks": 2,
+      "activeEffortHours": 5,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e23",
+      "username": "employee23",
+      "skills": [
+        "PostgreSQL",
+        "Node.js"
+      ],
+      "activeTasks": 2,
+      "activeEffortHours": 7,
+      "weeklyCapacityHours": 40,
+      "availabilityOverrides": [
+        {
+          "workingDay": 6,
+          "hours": 0
+        }
+      ]
+    },
+    {
+      "id": "e24",
+      "username": "employee24",
+      "skills": [
+        "React",
+        "Docker",
+        "PostgreSQL",
+        "FastAPI"
+      ],
+      "activeTasks": 0,
+      "activeEffortHours": 0,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 1,
+          "hours": 0
+        },
+        {
+          "workingDay": 5,
+          "hours": 2
+        },
+        {
+          "workingDay": 9,
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "id": "e25",
+      "username": "employee25",
+      "skills": [
+        "QA Automation",
+        "Spring Boot",
+        "Node.js",
+        "Python",
+        "TypeScript"
+      ],
+      "activeTasks": 2,
+      "activeEffortHours": 2,
+      "weeklyCapacityHours": 40,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e26",
+      "username": "employee26",
+      "skills": [
+        "PostgreSQL",
+        "QA Automation",
+        "FastAPI"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 5,
+      "weeklyCapacityHours": 24,
+      "availabilityOverrides": [
+        {
+          "workingDay": 7,
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "id": "e27",
+      "username": "employee27",
+      "skills": [
+        "SQL",
+        "Java",
+        "Node.js"
+      ],
+      "activeTasks": 2,
+      "activeEffortHours": 1,
+      "weeklyCapacityHours": 40,
+      "availabilityOverrides": [
+        {
+          "workingDay": 3,
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "id": "e28",
+      "username": "employee28",
+      "skills": [
+        "QA Automation",
+        "React",
+        "Node.js"
+      ],
+      "activeTasks": 0,
+      "activeEffortHours": 2,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 5,
+          "hours": 0
+        }
+      ]
+    },
+    {
+      "id": "e29",
+      "username": "employee29",
+      "skills": [
+        "PostgreSQL",
+        "TypeScript",
+        "Java",
+        "QA Automation",
+        "FastAPI"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 18,
+      "weeklyCapacityHours": 40,
+      "availabilityOverrides": [
+        {
+          "workingDay": 9,
+          "hours": 0
+        }
+      ]
+    },
+    {
+      "id": "e30",
+      "username": "employee30",
+      "skills": [
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "activeTasks": 2,
+      "activeEffortHours": 2,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e31",
+      "username": "employee31",
+      "skills": [
+        "Python",
+        "PostgreSQL",
+        "Docker",
+        "AWS",
+        "QA Automation",
+        "SQL"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 14,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 6,
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "id": "e32",
+      "username": "employee32",
+      "skills": [
+        "AWS",
+        "PostgreSQL",
+        "SQL",
+        "TypeScript"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 8,
+      "weeklyCapacityHours": 40,
+      "availabilityOverrides": [
+        {
+          "workingDay": 8,
+          "hours": 4
+        },
+        {
+          "workingDay": 9,
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "id": "e33",
+      "username": "employee33",
+      "skills": [
+        "Spring Boot",
+        "TypeScript",
+        "PostgreSQL"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 10,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": [
+        {
+          "workingDay": 1,
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "id": "e34",
+      "username": "employee34",
+      "skills": [
+        "React",
+        "Python",
+        "SQL"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 3,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 8,
+          "hours": 0
+        }
+      ]
+    },
+    {
+      "id": "e35",
+      "username": "employee35",
+      "skills": [
+        "QA Automation",
+        "PostgreSQL",
+        "Node.js"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 11,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 5,
+          "hours": 4
+        },
+        {
+          "workingDay": 6,
+          "hours": 6
+        }
+      ]
+    },
+    {
+      "id": "e36",
+      "username": "employee36",
+      "skills": [
+        "Node.js",
+        "SQL",
+        "Spring Boot",
+        "FastAPI"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 14,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e37",
+      "username": "employee37",
+      "skills": [
+        "AWS",
+        "QA Automation",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "activeTasks": 2,
+      "activeEffortHours": 9,
+      "weeklyCapacityHours": 24,
+      "availabilityOverrides": [
+        {
+          "workingDay": 7,
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "id": "e38",
+      "username": "employee38",
+      "skills": [
+        "FastAPI",
+        "AWS",
+        "Node.js"
+      ],
+      "activeTasks": 0,
+      "activeEffortHours": 6,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e39",
+      "username": "employee39",
+      "skills": [
+        "Docker",
+        "AWS",
+        "Node.js",
+        "React"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 2,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": [
+        {
+          "workingDay": 8,
+          "hours": 6
+        }
+      ]
+    },
+    {
+      "id": "e40",
+      "username": "employee40",
+      "skills": [
+        "Java",
+        "SQL",
+        "PostgreSQL"
+      ],
+      "activeTasks": 0,
+      "activeEffortHours": 8,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 8,
+          "hours": 4
+        },
+        {
+          "workingDay": 9,
+          "hours": 6
+        }
+      ]
+    },
+    {
+      "id": "e41",
+      "username": "employee41",
+      "skills": [
+        "PostgreSQL",
+        "Node.js",
+        "AWS",
+        "TypeScript",
+        "Java"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 5,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e42",
+      "username": "employee42",
+      "skills": [
+        "FastAPI",
+        "Spring Boot",
+        "Java",
+        "PostgreSQL"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 7,
+      "weeklyCapacityHours": 40,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e43",
+      "username": "employee43",
+      "skills": [
+        "SQL",
+        "Spring Boot"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 18,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e44",
+      "username": "employee44",
+      "skills": [
+        "Python",
+        "QA Automation",
+        "Node.js",
+        "PostgreSQL",
+        "TypeScript",
+        "Docker"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 17,
+      "weeklyCapacityHours": 24,
+      "availabilityOverrides": [
+        {
+          "workingDay": 3,
+          "hours": 6
+        },
+        {
+          "workingDay": 7,
+          "hours": 6
+        },
+        {
+          "workingDay": 10,
+          "hours": 6
+        }
+      ]
+    },
+    {
+      "id": "e45",
+      "username": "employee45",
+      "skills": [
+        "Python",
+        "Java",
+        "Spring Boot",
+        "React",
+        "QA Automation"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 4,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e46",
+      "username": "employee46",
+      "skills": [
+        "Node.js",
+        "PostgreSQL",
+        "Python"
+      ],
+      "activeTasks": 0,
+      "activeEffortHours": 13,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 3,
+          "hours": 2
+        },
+        {
+          "workingDay": 10,
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "id": "e47",
+      "username": "employee47",
+      "skills": [
+        "QA Automation",
+        "SQL"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 11,
+      "weeklyCapacityHours": 40,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e48",
+      "username": "employee48",
+      "skills": [
+        "AWS",
+        "Python",
+        "Spring Boot",
+        "React"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 15,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": [
+        {
+          "workingDay": 4,
+          "hours": 2
+        },
+        {
+          "workingDay": 8,
+          "hours": 6
+        }
+      ]
+    },
+    {
+      "id": "e49",
+      "username": "employee49",
+      "skills": [
+        "QA Automation",
+        "SQL"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 5,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 5,
+          "hours": 6
+        }
+      ]
+    },
+    {
+      "id": "e50",
+      "username": "employee50",
+      "skills": [
+        "TypeScript",
+        "PostgreSQL",
+        "React",
+        "SQL"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 14,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": [
+        {
+          "workingDay": 3,
+          "hours": 6
+        },
+        {
+          "workingDay": 8,
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "id": "e51",
+      "username": "employee51",
+      "skills": [
+        "PostgreSQL",
+        "QA Automation",
+        "FastAPI",
+        "React",
+        "SQL",
+        "AWS"
+      ],
+      "activeTasks": 0,
+      "activeEffortHours": 2,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 1,
+          "hours": 4
+        },
+        {
+          "workingDay": 2,
+          "hours": 6
+        },
+        {
+          "workingDay": 7,
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "id": "e52",
+      "username": "employee52",
+      "skills": [
+        "Node.js",
+        "Python",
+        "AWS",
+        "SQL",
+        "Spring Boot",
+        "QA Automation"
+      ],
+      "activeTasks": 2,
+      "activeEffortHours": 2,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e53",
+      "username": "employee53",
+      "skills": [
+        "Docker",
+        "TypeScript"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 11,
+      "weeklyCapacityHours": 24,
+      "availabilityOverrides": [
+        {
+          "workingDay": 2,
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "id": "e54",
+      "username": "employee54",
+      "skills": [
+        "QA Automation",
+        "Spring Boot",
+        "React",
+        "TypeScript",
+        "Docker"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 4,
+      "weeklyCapacityHours": 40,
+      "availabilityOverrides": [
+        {
+          "workingDay": 5,
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "id": "e55",
+      "username": "employee55",
+      "skills": [
+        "FastAPI",
+        "Java"
+      ],
+      "activeTasks": 0,
+      "activeEffortHours": 2,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": [
+        {
+          "workingDay": 2,
+          "hours": 6
+        },
+        {
+          "workingDay": 9,
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "id": "e56",
+      "username": "employee56",
+      "skills": [
+        "PostgreSQL",
+        "SQL",
+        "TypeScript",
+        "React"
+      ],
+      "activeTasks": 3,
+      "activeEffortHours": 6,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": [
+        {
+          "workingDay": 5,
+          "hours": 2
+        }
+      ]
+    },
+    {
+      "id": "e57",
+      "username": "employee57",
+      "skills": [
+        "Node.js",
+        "QA Automation"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 3,
+      "weeklyCapacityHours": 24,
+      "availabilityOverrides": [
+        {
+          "workingDay": 8,
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "id": "e58",
+      "username": "employee58",
+      "skills": [
+        "SQL",
+        "TypeScript",
+        "AWS",
+        "Docker",
+        "QA Automation",
+        "Node.js"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 3,
+      "weeklyCapacityHours": 40,
+      "availabilityOverrides": [
+        {
+          "workingDay": 3,
+          "hours": 6
+        },
+        {
+          "workingDay": 10,
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "id": "e59",
+      "username": "employee59",
+      "skills": [
+        "TypeScript",
+        "Java",
+        "Python",
+        "Node.js",
+        "PostgreSQL",
+        "SQL"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 16,
+      "weeklyCapacityHours": 20,
+      "availabilityOverrides": []
+    },
+    {
+      "id": "e60",
+      "username": "employee60",
+      "skills": [
+        "QA Automation",
+        "SQL",
+        "React",
+        "Spring Boot",
+        "FastAPI"
+      ],
+      "activeTasks": 1,
+      "activeEffortHours": 1,
+      "weeklyCapacityHours": 32,
+      "availabilityOverrides": [
+        {
+          "workingDay": 6,
+          "hours": 0
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "stress-1",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Docker",
+        "Python",
+        "QA Automation"
+      ],
+      "estimatedHours": 9,
+      "priority": 3,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-2",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Docker"
+      ],
+      "estimatedHours": 2,
+      "priority": 3,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-3",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "PostgreSQL",
+        "Docker"
+      ],
+      "estimatedHours": 6,
+      "priority": 3,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-4",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Python",
+        "Java",
+        "React"
+      ],
+      "estimatedHours": 14,
+      "priority": 5,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-5",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "PostgreSQL",
+        "Java"
+      ],
+      "estimatedHours": 2,
+      "priority": 5,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [
+        "blocked-1"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-6",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Node.js",
+        "Java",
+        "TypeScript"
+      ],
+      "estimatedHours": 5,
+      "priority": 4,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-7",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "SQL",
+        "Python"
+      ],
+      "estimatedHours": 8,
+      "priority": 5,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-8",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "QA Automation"
+      ],
+      "estimatedHours": 4,
+      "priority": 2,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-9",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "Spring Boot",
+        "React"
+      ],
+      "estimatedHours": 5,
+      "priority": 5,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-10",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Spring Boot",
+        "AWS"
+      ],
+      "estimatedHours": 3,
+      "priority": 3,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-11",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "SQL",
+        "Python"
+      ],
+      "estimatedHours": 16,
+      "priority": 4,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [
+        "done-1"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-12",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "QA Automation",
+        "React",
+        "FastAPI"
+      ],
+      "estimatedHours": 1,
+      "priority": 5,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-13",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "SQL",
+        "TypeScript",
+        "AWS"
+      ],
+      "estimatedHours": 14,
+      "priority": 3,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-14",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "React"
+      ],
+      "estimatedHours": 15,
+      "priority": 3,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-15",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Docker"
+      ],
+      "estimatedHours": 5,
+      "priority": 2,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-16",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Docker",
+        "QA Automation"
+      ],
+      "estimatedHours": 9,
+      "priority": 1,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-17",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "Python",
+        "Java",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 11,
+      "priority": 5,
+      "dueInWorkingDays": 13,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-18",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "Spring Boot"
+      ],
+      "estimatedHours": 7,
+      "priority": 5,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-19",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "FastAPI"
+      ],
+      "estimatedHours": 8,
+      "priority": 1,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-20",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Java",
+        "TypeScript",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 10,
+      "priority": 1,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-21",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "React",
+        "Spring Boot",
+        "AWS"
+      ],
+      "estimatedHours": 10,
+      "priority": 5,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-22",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Java"
+      ],
+      "estimatedHours": 4,
+      "priority": 3,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-23",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "TypeScript",
+        "Python"
+      ],
+      "estimatedHours": 11,
+      "priority": 4,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-24",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "TypeScript",
+        "FastAPI",
+        "SQL"
+      ],
+      "estimatedHours": 10,
+      "priority": 5,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-25",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "AWS"
+      ],
+      "estimatedHours": 13,
+      "priority": 2,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-26",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "PostgreSQL"
+      ],
+      "estimatedHours": 4,
+      "priority": 3,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-27",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Python",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 3,
+      "priority": 5,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-28",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Node.js"
+      ],
+      "estimatedHours": 11,
+      "priority": 4,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [
+        "done-13"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-29",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "FastAPI",
+        "QA Automation",
+        "Spring Boot"
+      ],
+      "estimatedHours": 15,
+      "priority": 5,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-30",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "React",
+        "Node.js"
+      ],
+      "estimatedHours": 1,
+      "priority": 4,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-31",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Spring Boot"
+      ],
+      "estimatedHours": 6,
+      "priority": 5,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-32",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "AWS",
+        "Python"
+      ],
+      "estimatedHours": 2,
+      "priority": 3,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-33",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Spring Boot"
+      ],
+      "estimatedHours": 8,
+      "priority": 5,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [
+        "done-17",
+        "blocked-1"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-34",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "React"
+      ],
+      "estimatedHours": 5,
+      "priority": 5,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-35",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "React",
+        "FastAPI"
+      ],
+      "estimatedHours": 1,
+      "priority": 4,
+      "dueInWorkingDays": 13,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-36",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "TypeScript",
+        "SQL"
+      ],
+      "estimatedHours": 7,
+      "priority": 5,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-37",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "FastAPI"
+      ],
+      "estimatedHours": 15,
+      "priority": 2,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-38",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "TypeScript"
+      ],
+      "estimatedHours": 16,
+      "priority": 2,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-39",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "AWS",
+        "TypeScript"
+      ],
+      "estimatedHours": 10,
+      "priority": 4,
+      "dueInWorkingDays": 13,
+      "dependsOnTaskIds": [
+        "done-14"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-40",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "React",
+        "Docker"
+      ],
+      "estimatedHours": 10,
+      "priority": 3,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-41",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Node.js",
+        "Java",
+        "FastAPI"
+      ],
+      "estimatedHours": 8,
+      "priority": 5,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-42",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Docker",
+        "Node.js",
+        "Python"
+      ],
+      "estimatedHours": 16,
+      "priority": 1,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-43",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "Docker",
+        "Node.js",
+        "React"
+      ],
+      "estimatedHours": 7,
+      "priority": 4,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-44",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "PostgreSQL",
+        "SQL"
+      ],
+      "estimatedHours": 7,
+      "priority": 5,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-45",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Python"
+      ],
+      "estimatedHours": 14,
+      "priority": 5,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-46",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "SQL",
+        "FastAPI",
+        "Java"
+      ],
+      "estimatedHours": 2,
+      "priority": 1,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-47",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Java"
+      ],
+      "estimatedHours": 7,
+      "priority": 4,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-48",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "Java",
+        "React"
+      ],
+      "estimatedHours": 3,
+      "priority": 4,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-49",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Python"
+      ],
+      "estimatedHours": 16,
+      "priority": 4,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [
+        "done-18"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-50",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "SQL",
+        "Java",
+        "Python"
+      ],
+      "estimatedHours": 12,
+      "priority": 5,
+      "dueInWorkingDays": 13,
+      "dependsOnTaskIds": [
+        "blocked-8"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-51",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "React",
+        "Spring Boot",
+        "Node.js"
+      ],
+      "estimatedHours": 6,
+      "priority": 5,
+      "dueInWorkingDays": 13,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-52",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Node.js",
+        "TypeScript",
+        "FastAPI"
+      ],
+      "estimatedHours": 2,
+      "priority": 2,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-53",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "Spring Boot",
+        "PostgreSQL",
+        "Java"
+      ],
+      "estimatedHours": 4,
+      "priority": 5,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-54",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "FastAPI"
+      ],
+      "estimatedHours": 12,
+      "priority": 3,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-55",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "Java"
+      ],
+      "estimatedHours": 7,
+      "priority": 1,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [
+        "blocked-10"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-56",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "React",
+        "Java",
+        "TypeScript"
+      ],
+      "estimatedHours": 7,
+      "priority": 4,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-57",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "TypeScript",
+        "SQL",
+        "Spring Boot"
+      ],
+      "estimatedHours": 8,
+      "priority": 5,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-58",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Python"
+      ],
+      "estimatedHours": 10,
+      "priority": 1,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-59",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "FastAPI",
+        "Java",
+        "SQL"
+      ],
+      "estimatedHours": 11,
+      "priority": 3,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-60",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "PostgreSQL"
+      ],
+      "estimatedHours": 2,
+      "priority": 1,
+      "dueInWorkingDays": 6,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-61",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "PostgreSQL"
+      ],
+      "estimatedHours": 4,
+      "priority": 4,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-62",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Java",
+        "Python"
+      ],
+      "estimatedHours": 1,
+      "priority": 1,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-63",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "AWS",
+        "Python"
+      ],
+      "estimatedHours": 9,
+      "priority": 4,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [
+        "done-8"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-64",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "QA Automation",
+        "Python"
+      ],
+      "estimatedHours": 4,
+      "priority": 1,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [
+        "done-6"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-65",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Python",
+        "SQL",
+        "QA Automation"
+      ],
+      "estimatedHours": 4,
+      "priority": 1,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-66",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "FastAPI"
+      ],
+      "estimatedHours": 4,
+      "priority": 5,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-67",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "React"
+      ],
+      "estimatedHours": 11,
+      "priority": 2,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-68",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Python",
+        "PostgreSQL",
+        "React"
+      ],
+      "estimatedHours": 10,
+      "priority": 5,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-69",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Node.js",
+        "SQL"
+      ],
+      "estimatedHours": 12,
+      "priority": 3,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-70",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Docker",
+        "Node.js"
+      ],
+      "estimatedHours": 5,
+      "priority": 2,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [
+        "done-2"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-71",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "PostgreSQL"
+      ],
+      "estimatedHours": 1,
+      "priority": 1,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-72",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Python",
+        "Node.js",
+        "AWS"
+      ],
+      "estimatedHours": 12,
+      "priority": 3,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-73",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "QA Automation",
+        "PostgreSQL",
+        "Python"
+      ],
+      "estimatedHours": 16,
+      "priority": 2,
+      "dueInWorkingDays": 6,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-74",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "QA Automation",
+        "FastAPI"
+      ],
+      "estimatedHours": 12,
+      "priority": 1,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [
+        "done-13"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-75",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "TypeScript"
+      ],
+      "estimatedHours": 9,
+      "priority": 4,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-76",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Python",
+        "SQL",
+        "Spring Boot"
+      ],
+      "estimatedHours": 16,
+      "priority": 3,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-77",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Spring Boot",
+        "FastAPI",
+        "Java"
+      ],
+      "estimatedHours": 16,
+      "priority": 1,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-78",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Java",
+        "TypeScript"
+      ],
+      "estimatedHours": 3,
+      "priority": 4,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-79",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "FastAPI",
+        "Node.js"
+      ],
+      "estimatedHours": 10,
+      "priority": 5,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-80",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Docker",
+        "SQL"
+      ],
+      "estimatedHours": 13,
+      "priority": 5,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-81",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "Python",
+        "React",
+        "SQL"
+      ],
+      "estimatedHours": 5,
+      "priority": 2,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-82",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "SQL",
+        "React",
+        "TypeScript"
+      ],
+      "estimatedHours": 4,
+      "priority": 1,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [
+        "done-6"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-83",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "PostgreSQL"
+      ],
+      "estimatedHours": 3,
+      "priority": 3,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [
+        "blocked-9"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-84",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "AWS",
+        "React",
+        "Spring Boot"
+      ],
+      "estimatedHours": 11,
+      "priority": 3,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-85",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "AWS",
+        "React",
+        "TypeScript"
+      ],
+      "estimatedHours": 15,
+      "priority": 2,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [
+        "done-15"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-86",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "AWS",
+        "PostgreSQL",
+        "React"
+      ],
+      "estimatedHours": 13,
+      "priority": 2,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [
+        "done-21"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-87",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "TypeScript",
+        "Python"
+      ],
+      "estimatedHours": 2,
+      "priority": 4,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-88",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "Spring Boot",
+        "Node.js",
+        "Python"
+      ],
+      "estimatedHours": 6,
+      "priority": 2,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-89",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "Java"
+      ],
+      "estimatedHours": 10,
+      "priority": 4,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [
+        "done-18"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-90",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Python",
+        "FastAPI",
+        "Docker"
+      ],
+      "estimatedHours": 6,
+      "priority": 2,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-91",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "FastAPI",
+        "QA Automation",
+        "AWS"
+      ],
+      "estimatedHours": 2,
+      "priority": 1,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-92",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Python"
+      ],
+      "estimatedHours": 3,
+      "priority": 5,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-93",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "React",
+        "AWS",
+        "Node.js"
+      ],
+      "estimatedHours": 8,
+      "priority": 2,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-94",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Docker"
+      ],
+      "estimatedHours": 4,
+      "priority": 3,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-95",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Python",
+        "TypeScript",
+        "Java"
+      ],
+      "estimatedHours": 6,
+      "priority": 3,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-96",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "PostgreSQL",
+        "Java",
+        "Spring Boot"
+      ],
+      "estimatedHours": 2,
+      "priority": 5,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-97",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "AWS",
+        "Java",
+        "React"
+      ],
+      "estimatedHours": 16,
+      "priority": 1,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-98",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "PostgreSQL",
+        "Node.js",
+        "TypeScript"
+      ],
+      "estimatedHours": 16,
+      "priority": 2,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-99",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "SQL",
+        "React"
+      ],
+      "estimatedHours": 3,
+      "priority": 1,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-100",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "PostgreSQL",
+        "React",
+        "AWS"
+      ],
+      "estimatedHours": 8,
+      "priority": 3,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [
+        "blocked-7"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-101",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "PostgreSQL",
+        "Docker"
+      ],
+      "estimatedHours": 11,
+      "priority": 1,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-102",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "SQL"
+      ],
+      "estimatedHours": 5,
+      "priority": 3,
+      "dueInWorkingDays": 13,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-103",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "Python"
+      ],
+      "estimatedHours": 8,
+      "priority": 1,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-104",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Python"
+      ],
+      "estimatedHours": 9,
+      "priority": 1,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-105",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "QA Automation"
+      ],
+      "estimatedHours": 16,
+      "priority": 3,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-106",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "FastAPI"
+      ],
+      "estimatedHours": 5,
+      "priority": 1,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [
+        "done-10"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-107",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "SQL",
+        "TypeScript",
+        "Spring Boot"
+      ],
+      "estimatedHours": 9,
+      "priority": 5,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-108",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "TypeScript",
+        "React",
+        "AWS"
+      ],
+      "estimatedHours": 13,
+      "priority": 2,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-109",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "PostgreSQL",
+        "QA Automation",
+        "Spring Boot"
+      ],
+      "estimatedHours": 15,
+      "priority": 4,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-110",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "AWS",
+        "Python",
+        "React"
+      ],
+      "estimatedHours": 12,
+      "priority": 1,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-111",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "Spring Boot",
+        "QA Automation"
+      ],
+      "estimatedHours": 9,
+      "priority": 1,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-112",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Spring Boot",
+        "React",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 5,
+      "priority": 2,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-113",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Node.js",
+        "Python",
+        "Docker"
+      ],
+      "estimatedHours": 2,
+      "priority": 5,
+      "dueInWorkingDays": 6,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-114",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Spring Boot",
+        "FastAPI"
+      ],
+      "estimatedHours": 3,
+      "priority": 3,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-115",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "SQL"
+      ],
+      "estimatedHours": 5,
+      "priority": 1,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-116",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Node.js",
+        "QA Automation",
+        "Spring Boot"
+      ],
+      "estimatedHours": 16,
+      "priority": 4,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-117",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Java",
+        "AWS"
+      ],
+      "estimatedHours": 4,
+      "priority": 5,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-118",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "AWS",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 4,
+      "priority": 5,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [
+        "done-13"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-119",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Java",
+        "React",
+        "Python"
+      ],
+      "estimatedHours": 11,
+      "priority": 2,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-120",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "AWS",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 6,
+      "priority": 2,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-121",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Node.js",
+        "Docker"
+      ],
+      "estimatedHours": 7,
+      "priority": 5,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-122",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Node.js"
+      ],
+      "estimatedHours": 10,
+      "priority": 3,
+      "dueInWorkingDays": 6,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-123",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Java",
+        "SQL",
+        "Docker"
+      ],
+      "estimatedHours": 15,
+      "priority": 2,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-124",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Node.js",
+        "Java"
+      ],
+      "estimatedHours": 6,
+      "priority": 4,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-125",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Node.js"
+      ],
+      "estimatedHours": 14,
+      "priority": 1,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-126",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "React",
+        "AWS"
+      ],
+      "estimatedHours": 5,
+      "priority": 2,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-127",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Docker"
+      ],
+      "estimatedHours": 1,
+      "priority": 1,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-128",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "SQL",
+        "Docker",
+        "TypeScript"
+      ],
+      "estimatedHours": 12,
+      "priority": 3,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-129",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Java",
+        "Node.js"
+      ],
+      "estimatedHours": 16,
+      "priority": 2,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-130",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Docker",
+        "AWS",
+        "Java"
+      ],
+      "estimatedHours": 9,
+      "priority": 3,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-131",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Spring Boot",
+        "Java",
+        "React"
+      ],
+      "estimatedHours": 16,
+      "priority": 3,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-132",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Python",
+        "QA Automation",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 2,
+      "priority": 1,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-133",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Node.js"
+      ],
+      "estimatedHours": 16,
+      "priority": 1,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-134",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "React"
+      ],
+      "estimatedHours": 7,
+      "priority": 4,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-135",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "React",
+        "AWS",
+        "Node.js"
+      ],
+      "estimatedHours": 5,
+      "priority": 1,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-136",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "QA Automation",
+        "PostgreSQL",
+        "React"
+      ],
+      "estimatedHours": 4,
+      "priority": 4,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-137",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "FastAPI",
+        "QA Automation"
+      ],
+      "estimatedHours": 7,
+      "priority": 5,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-138",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "FastAPI"
+      ],
+      "estimatedHours": 4,
+      "priority": 3,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-139",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "SQL",
+        "FastAPI",
+        "AWS"
+      ],
+      "estimatedHours": 15,
+      "priority": 1,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-140",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "TypeScript",
+        "Spring Boot",
+        "AWS"
+      ],
+      "estimatedHours": 1,
+      "priority": 5,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-141",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "AWS",
+        "QA Automation",
+        "TypeScript"
+      ],
+      "estimatedHours": 8,
+      "priority": 3,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-142",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "PostgreSQL",
+        "AWS"
+      ],
+      "estimatedHours": 6,
+      "priority": 2,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [
+        "done-4",
+        "blocked-4"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-143",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "FastAPI",
+        "QA Automation"
+      ],
+      "estimatedHours": 5,
+      "priority": 5,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-144",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "FastAPI",
+        "Java"
+      ],
+      "estimatedHours": 3,
+      "priority": 2,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-145",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Spring Boot",
+        "TypeScript"
+      ],
+      "estimatedHours": 6,
+      "priority": 2,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-146",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Node.js",
+        "PostgreSQL",
+        "Java"
+      ],
+      "estimatedHours": 6,
+      "priority": 3,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-147",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "Java",
+        "Python"
+      ],
+      "estimatedHours": 15,
+      "priority": 3,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-148",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "QA Automation",
+        "Docker"
+      ],
+      "estimatedHours": 16,
+      "priority": 5,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-149",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "QA Automation"
+      ],
+      "estimatedHours": 10,
+      "priority": 4,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-150",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "TypeScript",
+        "QA Automation",
+        "FastAPI"
+      ],
+      "estimatedHours": 3,
+      "priority": 4,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [
+        "done-5"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-151",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "FastAPI",
+        "Docker"
+      ],
+      "estimatedHours": 8,
+      "priority": 5,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-152",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "AWS",
+        "PostgreSQL",
+        "React"
+      ],
+      "estimatedHours": 7,
+      "priority": 4,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-153",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "PostgreSQL",
+        "Node.js",
+        "React"
+      ],
+      "estimatedHours": 5,
+      "priority": 1,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-154",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "PostgreSQL",
+        "SQL"
+      ],
+      "estimatedHours": 8,
+      "priority": 2,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-155",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Spring Boot",
+        "Java",
+        "SQL"
+      ],
+      "estimatedHours": 3,
+      "priority": 1,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-156",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Spring Boot"
+      ],
+      "estimatedHours": 13,
+      "priority": 4,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [
+        "done-5"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-157",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Python",
+        "Node.js"
+      ],
+      "estimatedHours": 9,
+      "priority": 2,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-158",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "FastAPI",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 11,
+      "priority": 2,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-159",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "SQL"
+      ],
+      "estimatedHours": 9,
+      "priority": 2,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-160",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "TypeScript"
+      ],
+      "estimatedHours": 16,
+      "priority": 1,
+      "dueInWorkingDays": 6,
+      "dependsOnTaskIds": [
+        "blocked-8"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-161",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "AWS",
+        "Python",
+        "QA Automation"
+      ],
+      "estimatedHours": 7,
+      "priority": 5,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-162",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Docker"
+      ],
+      "estimatedHours": 13,
+      "priority": 4,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [
+        "done-10"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-163",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Python",
+        "Java"
+      ],
+      "estimatedHours": 4,
+      "priority": 4,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-164",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "FastAPI",
+        "Spring Boot"
+      ],
+      "estimatedHours": 1,
+      "priority": 4,
+      "dueInWorkingDays": 13,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-165",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "QA Automation",
+        "React"
+      ],
+      "estimatedHours": 13,
+      "priority": 3,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [
+        "done-3"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-166",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Spring Boot"
+      ],
+      "estimatedHours": 12,
+      "priority": 3,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [
+        "done-20"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-167",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "Python",
+        "FastAPI"
+      ],
+      "estimatedHours": 7,
+      "priority": 5,
+      "dueInWorkingDays": 6,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-168",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "PostgreSQL"
+      ],
+      "estimatedHours": 13,
+      "priority": 3,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [
+        "done-17"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-169",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "TypeScript",
+        "Java"
+      ],
+      "estimatedHours": 2,
+      "priority": 4,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-170",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "FastAPI",
+        "Node.js"
+      ],
+      "estimatedHours": 14,
+      "priority": 3,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-171",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "TypeScript",
+        "Java",
+        "FastAPI"
+      ],
+      "estimatedHours": 10,
+      "priority": 1,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-172",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "Java",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 12,
+      "priority": 3,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-173",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Python"
+      ],
+      "estimatedHours": 16,
+      "priority": 3,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-174",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Node.js",
+        "TypeScript",
+        "AWS"
+      ],
+      "estimatedHours": 10,
+      "priority": 4,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-175",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "TypeScript",
+        "React"
+      ],
+      "estimatedHours": 4,
+      "priority": 4,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-176",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "AWS"
+      ],
+      "estimatedHours": 2,
+      "priority": 2,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-177",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "TypeScript"
+      ],
+      "estimatedHours": 16,
+      "priority": 2,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [
+        "done-23"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-178",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "FastAPI",
+        "Docker",
+        "React"
+      ],
+      "estimatedHours": 15,
+      "priority": 2,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-179",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Node.js",
+        "React",
+        "Java"
+      ],
+      "estimatedHours": 8,
+      "priority": 4,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [
+        "blocked-4"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-180",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "SQL",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "estimatedHours": 13,
+      "priority": 3,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [
+        "done-30"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-181",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "PostgreSQL"
+      ],
+      "estimatedHours": 5,
+      "priority": 4,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [
+        "blocked-3"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-182",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Python",
+        "Node.js",
+        "TypeScript"
+      ],
+      "estimatedHours": 4,
+      "priority": 4,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-183",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Python",
+        "Docker",
+        "TypeScript"
+      ],
+      "estimatedHours": 4,
+      "priority": 5,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-184",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Docker",
+        "AWS"
+      ],
+      "estimatedHours": 10,
+      "priority": 3,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-185",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "Docker",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 5,
+      "priority": 4,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-186",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Spring Boot",
+        "FastAPI",
+        "QA Automation"
+      ],
+      "estimatedHours": 1,
+      "priority": 1,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [
+        "done-20"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-187",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "SQL"
+      ],
+      "estimatedHours": 14,
+      "priority": 1,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [
+        "done-17"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-188",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Spring Boot"
+      ],
+      "estimatedHours": 16,
+      "priority": 3,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-189",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "FastAPI",
+        "AWS",
+        "Spring Boot"
+      ],
+      "estimatedHours": 9,
+      "priority": 5,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-190",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Python"
+      ],
+      "estimatedHours": 4,
+      "priority": 2,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [
+        "blocked-6"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-191",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Java",
+        "TypeScript",
+        "Docker"
+      ],
+      "estimatedHours": 6,
+      "priority": 5,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-192",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "Docker",
+        "Spring Boot",
+        "TypeScript"
+      ],
+      "estimatedHours": 16,
+      "priority": 3,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-193",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Node.js",
+        "AWS",
+        "QA Automation"
+      ],
+      "estimatedHours": 8,
+      "priority": 4,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [
+        "blocked-7"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-194",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "Java",
+        "SQL",
+        "TypeScript"
+      ],
+      "estimatedHours": 9,
+      "priority": 5,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [
+        "done-13"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-195",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "React",
+        "Python",
+        "AWS"
+      ],
+      "estimatedHours": 5,
+      "priority": 3,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-196",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Python",
+        "TypeScript"
+      ],
+      "estimatedHours": 2,
+      "priority": 1,
+      "dueInWorkingDays": 13,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-197",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Spring Boot"
+      ],
+      "estimatedHours": 15,
+      "priority": 4,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-198",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "PostgreSQL",
+        "SQL"
+      ],
+      "estimatedHours": 4,
+      "priority": 4,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-199",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "PostgreSQL",
+        "Docker"
+      ],
+      "estimatedHours": 4,
+      "priority": 1,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-200",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "Docker",
+        "SQL"
+      ],
+      "estimatedHours": 15,
+      "priority": 2,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-201",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "PostgreSQL"
+      ],
+      "estimatedHours": 3,
+      "priority": 1,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-202",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "PostgreSQL",
+        "TypeScript",
+        "Java"
+      ],
+      "estimatedHours": 14,
+      "priority": 4,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [
+        "done-5",
+        "blocked-3"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-203",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "PostgreSQL"
+      ],
+      "estimatedHours": 9,
+      "priority": 5,
+      "dueInWorkingDays": 13,
+      "dependsOnTaskIds": [
+        "done-18"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-204",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "React"
+      ],
+      "estimatedHours": 11,
+      "priority": 4,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-205",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "AWS",
+        "Node.js",
+        "Spring Boot"
+      ],
+      "estimatedHours": 8,
+      "priority": 4,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-206",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "Java"
+      ],
+      "estimatedHours": 14,
+      "priority": 3,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [
+        "done-12"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-207",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Java",
+        "React"
+      ],
+      "estimatedHours": 12,
+      "priority": 3,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-208",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "AWS",
+        "QA Automation",
+        "TypeScript"
+      ],
+      "estimatedHours": 13,
+      "priority": 3,
+      "dueInWorkingDays": 13,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-209",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "TypeScript",
+        "AWS"
+      ],
+      "estimatedHours": 15,
+      "priority": 2,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-210",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "QA Automation",
+        "Node.js",
+        "Docker"
+      ],
+      "estimatedHours": 13,
+      "priority": 4,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-211",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 5,
+      "priority": 2,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-212",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "SQL",
+        "QA Automation",
+        "Node.js"
+      ],
+      "estimatedHours": 4,
+      "priority": 2,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [
+        "blocked-8"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-213",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "SQL",
+        "AWS",
+        "Node.js"
+      ],
+      "estimatedHours": 13,
+      "priority": 4,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-214",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "AWS",
+        "PostgreSQL",
+        "Python"
+      ],
+      "estimatedHours": 16,
+      "priority": 1,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-215",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "QA Automation",
+        "React",
+        "TypeScript"
+      ],
+      "estimatedHours": 7,
+      "priority": 3,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [
+        "blocked-4"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-216",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Spring Boot"
+      ],
+      "estimatedHours": 9,
+      "priority": 2,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [
+        "blocked-2"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-217",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Python",
+        "Java"
+      ],
+      "estimatedHours": 13,
+      "priority": 5,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-218",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "TypeScript"
+      ],
+      "estimatedHours": 14,
+      "priority": 5,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-219",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "React",
+        "Python",
+        "FastAPI"
+      ],
+      "estimatedHours": 15,
+      "priority": 2,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-220",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "PostgreSQL",
+        "TypeScript",
+        "AWS"
+      ],
+      "estimatedHours": 16,
+      "priority": 3,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-221",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "PostgreSQL",
+        "Java"
+      ],
+      "estimatedHours": 13,
+      "priority": 5,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-222",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "PostgreSQL",
+        "FastAPI",
+        "SQL"
+      ],
+      "estimatedHours": 15,
+      "priority": 5,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-223",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Python",
+        "PostgreSQL",
+        "Node.js"
+      ],
+      "estimatedHours": 10,
+      "priority": 4,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-224",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Java"
+      ],
+      "estimatedHours": 8,
+      "priority": 3,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-225",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "TypeScript"
+      ],
+      "estimatedHours": 12,
+      "priority": 1,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-226",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "TypeScript",
+        "QA Automation",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 6,
+      "priority": 5,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-227",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "PostgreSQL"
+      ],
+      "estimatedHours": 8,
+      "priority": 2,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-228",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Python",
+        "Docker"
+      ],
+      "estimatedHours": 2,
+      "priority": 5,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-229",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "Spring Boot",
+        "TypeScript",
+        "Node.js"
+      ],
+      "estimatedHours": 5,
+      "priority": 2,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [
+        "done-18"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-230",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "React",
+        "Python",
+        "FastAPI"
+      ],
+      "estimatedHours": 14,
+      "priority": 2,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-231",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "QA Automation",
+        "PostgreSQL",
+        "React"
+      ],
+      "estimatedHours": 16,
+      "priority": 1,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-232",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Node.js"
+      ],
+      "estimatedHours": 9,
+      "priority": 1,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-233",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "QA Automation",
+        "FastAPI",
+        "AWS"
+      ],
+      "estimatedHours": 11,
+      "priority": 1,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-234",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "React",
+        "FastAPI"
+      ],
+      "estimatedHours": 16,
+      "priority": 2,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [
+        "done-26"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-235",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "React",
+        "Docker",
+        "AWS"
+      ],
+      "estimatedHours": 4,
+      "priority": 5,
+      "dueInWorkingDays": 6,
+      "dependsOnTaskIds": [
+        "done-9"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-236",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Python",
+        "FastAPI"
+      ],
+      "estimatedHours": 5,
+      "priority": 5,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-237",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "React"
+      ],
+      "estimatedHours": 10,
+      "priority": 4,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-238",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "SQL",
+        "Docker",
+        "Python"
+      ],
+      "estimatedHours": 11,
+      "priority": 1,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-239",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Node.js"
+      ],
+      "estimatedHours": 5,
+      "priority": 4,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [
+        "done-2"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-240",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Spring Boot"
+      ],
+      "estimatedHours": 10,
+      "priority": 3,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-241",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "FastAPI",
+        "React"
+      ],
+      "estimatedHours": 16,
+      "priority": 2,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-242",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "Java"
+      ],
+      "estimatedHours": 16,
+      "priority": 3,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-243",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Node.js",
+        "Python",
+        "Docker"
+      ],
+      "estimatedHours": 10,
+      "priority": 2,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-244",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "React",
+        "AWS"
+      ],
+      "estimatedHours": 10,
+      "priority": 4,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-245",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Docker",
+        "QA Automation"
+      ],
+      "estimatedHours": 10,
+      "priority": 2,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-246",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Python",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 15,
+      "priority": 5,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-247",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "AWS",
+        "SQL"
+      ],
+      "estimatedHours": 12,
+      "priority": 3,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-248",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "SQL",
+        "FastAPI"
+      ],
+      "estimatedHours": 4,
+      "priority": 5,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-249",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Spring Boot",
+        "Node.js"
+      ],
+      "estimatedHours": 11,
+      "priority": 3,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-250",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "Docker",
+        "FastAPI",
+        "React"
+      ],
+      "estimatedHours": 16,
+      "priority": 2,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-251",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Node.js",
+        "Java",
+        "Spring Boot"
+      ],
+      "estimatedHours": 4,
+      "priority": 1,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [
+        "done-16"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-252",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "TypeScript"
+      ],
+      "estimatedHours": 6,
+      "priority": 4,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-253",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Python",
+        "Java"
+      ],
+      "estimatedHours": 10,
+      "priority": 4,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-254",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Node.js",
+        "Python",
+        "Spring Boot"
+      ],
+      "estimatedHours": 3,
+      "priority": 2,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-255",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "SQL",
+        "FastAPI"
+      ],
+      "estimatedHours": 5,
+      "priority": 3,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-256",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Java",
+        "FastAPI",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 1,
+      "priority": 4,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-257",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "PostgreSQL"
+      ],
+      "estimatedHours": 9,
+      "priority": 1,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-258",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "SQL",
+        "AWS"
+      ],
+      "estimatedHours": 14,
+      "priority": 3,
+      "dueInWorkingDays": 6,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-259",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "FastAPI",
+        "Python",
+        "AWS"
+      ],
+      "estimatedHours": 3,
+      "priority": 2,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [
+        "done-16"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-260",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "PostgreSQL",
+        "TypeScript",
+        "SQL"
+      ],
+      "estimatedHours": 8,
+      "priority": 1,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-261",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "FastAPI"
+      ],
+      "estimatedHours": 10,
+      "priority": 4,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-262",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "QA Automation",
+        "Java"
+      ],
+      "estimatedHours": 10,
+      "priority": 1,
+      "dueInWorkingDays": 14,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-263",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "AWS",
+        "Spring Boot"
+      ],
+      "estimatedHours": 5,
+      "priority": 3,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [
+        "done-21"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-264",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 15,
+      "priority": 2,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-265",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Docker"
+      ],
+      "estimatedHours": 6,
+      "priority": 4,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-266",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Python"
+      ],
+      "estimatedHours": 3,
+      "priority": 2,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-267",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Node.js"
+      ],
+      "estimatedHours": 14,
+      "priority": 4,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-268",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "TypeScript",
+        "FastAPI",
+        "Spring Boot"
+      ],
+      "estimatedHours": 3,
+      "priority": 2,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-269",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "SQL",
+        "FastAPI",
+        "QA Automation"
+      ],
+      "estimatedHours": 8,
+      "priority": 5,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-270",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "PostgreSQL",
+        "TypeScript"
+      ],
+      "estimatedHours": 5,
+      "priority": 2,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-271",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "Java",
+        "Docker",
+        "Spring Boot"
+      ],
+      "estimatedHours": 7,
+      "priority": 2,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [
+        "done-17"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-272",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "FastAPI",
+        "Python"
+      ],
+      "estimatedHours": 7,
+      "priority": 1,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-273",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "QA Automation",
+        "React"
+      ],
+      "estimatedHours": 11,
+      "priority": 3,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [
+        "done-1",
+        "blocked-5"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-274",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Spring Boot",
+        "Java"
+      ],
+      "estimatedHours": 12,
+      "priority": 3,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-275",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Python",
+        "QA Automation",
+        "TypeScript"
+      ],
+      "estimatedHours": 7,
+      "priority": 1,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-276",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "Python",
+        "Docker",
+        "Spring Boot"
+      ],
+      "estimatedHours": 12,
+      "priority": 5,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-277",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "React",
+        "Java",
+        "SQL"
+      ],
+      "estimatedHours": 13,
+      "priority": 1,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [
+        "done-24"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-278",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "AWS",
+        "FastAPI"
+      ],
+      "estimatedHours": 7,
+      "priority": 3,
+      "dueInWorkingDays": 10,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-279",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Node.js",
+        "TypeScript"
+      ],
+      "estimatedHours": 8,
+      "priority": 2,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [
+        "blocked-4"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-280",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "QA Automation",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 9,
+      "priority": 3,
+      "dueInWorkingDays": 8,
+      "dependsOnTaskIds": [
+        "blocked-8"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-281",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "PostgreSQL",
+        "AWS",
+        "TypeScript"
+      ],
+      "estimatedHours": 9,
+      "priority": 5,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-282",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "Docker",
+        "PostgreSQL"
+      ],
+      "estimatedHours": 2,
+      "priority": 3,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-283",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "SQL"
+      ],
+      "estimatedHours": 5,
+      "priority": 1,
+      "dueInWorkingDays": 15,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-284",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "FastAPI",
+        "Spring Boot"
+      ],
+      "estimatedHours": 8,
+      "priority": 5,
+      "dueInWorkingDays": 7,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-285",
+      "projectId": "project-1",
+      "requiredSkills": [
+        "QA Automation",
+        "AWS"
+      ],
+      "estimatedHours": 7,
+      "priority": 4,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-286",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Python",
+        "Node.js",
+        "React"
+      ],
+      "estimatedHours": 4,
+      "priority": 4,
+      "dueInWorkingDays": 1,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-287",
+      "projectId": "project-2",
+      "requiredSkills": [
+        "Java",
+        "Docker",
+        "Spring Boot"
+      ],
+      "estimatedHours": 9,
+      "priority": 5,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-288",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "TypeScript",
+        "PostgreSQL",
+        "Java"
+      ],
+      "estimatedHours": 1,
+      "priority": 1,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-289",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "SQL"
+      ],
+      "estimatedHours": 6,
+      "priority": 3,
+      "dueInWorkingDays": 11,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-290",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "Python",
+        "Docker",
+        "Node.js"
+      ],
+      "estimatedHours": 15,
+      "priority": 5,
+      "dueInWorkingDays": 13,
+      "dependsOnTaskIds": [
+        "done-8"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-291",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "React",
+        "Docker",
+        "TypeScript"
+      ],
+      "estimatedHours": 1,
+      "priority": 1,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-292",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "Node.js",
+        "FastAPI"
+      ],
+      "estimatedHours": 7,
+      "priority": 2,
+      "dueInWorkingDays": 12,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-293",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "TypeScript",
+        "Node.js",
+        "AWS"
+      ],
+      "estimatedHours": 1,
+      "priority": 4,
+      "dueInWorkingDays": 3,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-294",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "TypeScript",
+        "Java",
+        "Docker"
+      ],
+      "estimatedHours": 2,
+      "priority": 3,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-295",
+      "projectId": "project-3",
+      "requiredSkills": [
+        "PostgreSQL",
+        "Python",
+        "AWS"
+      ],
+      "estimatedHours": 1,
+      "priority": 4,
+      "dueInWorkingDays": 6,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-296",
+      "projectId": "project-6",
+      "requiredSkills": [
+        "TypeScript"
+      ],
+      "estimatedHours": 6,
+      "priority": 3,
+      "dueInWorkingDays": 9,
+      "dependsOnTaskIds": [
+        "blocked-3"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-297",
+      "projectId": "project-4",
+      "requiredSkills": [
+        "Java"
+      ],
+      "estimatedHours": 4,
+      "priority": 1,
+      "dueInWorkingDays": 5,
+      "dependsOnTaskIds": [
+        "done-13"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-298",
+      "projectId": "project-7",
+      "requiredSkills": [
+        "PostgreSQL"
+      ],
+      "estimatedHours": 4,
+      "priority": 5,
+      "dueInWorkingDays": 2,
+      "dependsOnTaskIds": [
+        "done-4"
+      ],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-299",
+      "projectId": "project-8",
+      "requiredSkills": [
+        "Node.js",
+        "Java"
+      ],
+      "estimatedHours": 8,
+      "priority": 4,
+      "dueInWorkingDays": 13,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    },
+    {
+      "id": "stress-300",
+      "projectId": "project-5",
+      "requiredSkills": [
+        "Docker",
+        "TypeScript"
+      ],
+      "estimatedHours": 15,
+      "priority": 5,
+      "dueInWorkingDays": 4,
+      "dependsOnTaskIds": [],
+      "preferredEmployeeIds": []
+    }
+  ]
+}

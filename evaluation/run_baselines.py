@@ -9,6 +9,7 @@ import json
 import math
 import random
 import re
+import time
 from pathlib import Path
 
 
@@ -16,20 +17,25 @@ def normalize(skill: str) -> str:
     return re.sub(r"[^a-z0-9+#.]", "", skill.strip().lower())
 
 
-def is_eligible(employee: dict, task: dict, max_active: int) -> bool:
+def is_eligible(employee: dict, task: dict, max_active: int, completed_task_ids: set[str] | None = None) -> bool:
     requested = {normalize(skill) for skill in task["requiredSkills"]}
     available = {normalize(skill) for skill in employee["skills"]}
     if not requested or not requested.issubset(available):
         return False
     if employee["activeTasks"] >= max_active:
         return False
+    if not set(task.get("dependsOnTaskIds", [])).issubset(completed_task_ids or set()):
+        return False
     horizon = task.get("dueInWorkingDays")
-    capacity = employee["weeklyCapacityHours"] if horizon is None else employee["weeklyCapacityHours"] * max(0, horizon) / 5
+    horizon = 5 if horizon is None else max(0, horizon)
+    default_day = employee["weeklyCapacityHours"] / 5
+    overrides = {item["workingDay"]: item["hours"] for item in employee.get("availabilityOverrides", [])}
+    capacity = sum(overrides.get(day, default_day) for day in range(1, horizon + 1))
     return employee["activeEffortHours"] + task["estimatedHours"] <= capacity
 
 
-def ranked_candidates(employees: list[dict], task: dict, max_active: int) -> list[dict]:
-    eligible = [employee for employee in employees if is_eligible(employee, task, max_active)]
+def ranked_candidates(employees: list[dict], task: dict, max_active: int, completed_task_ids: set[str] | None = None) -> list[dict]:
+    eligible = [employee for employee in employees if is_eligible(employee, task, max_active, completed_task_ids)]
     return sorted(eligible, key=lambda employee: (
         employee["activeEffortHours"], employee["activeTasks"], employee["username"].casefold()
     ))
@@ -54,9 +60,10 @@ def evaluate(dataset: dict, strategy: str, seed: int | None = None) -> dict:
     top_choice_matches = 0
     recall_at3_sum = 0.0
     ndcg_sum = 0.0
+    completed_task_ids = set(dataset.get("completedTaskIds", []))
 
     for task in dataset["tasks"]:
-        ranked = ranked_candidates(employees, task, dataset["maxActiveTasksPerEmployee"])
+        ranked = ranked_candidates(employees, task, dataset["maxActiveTasksPerEmployee"], completed_task_ids)
         if strategy == "random_eligible":
             rng.shuffle(ranked)
         eligible_ids = [employee["id"] for employee in ranked]
@@ -79,7 +86,7 @@ def evaluate(dataset: dict, strategy: str, seed: int | None = None) -> dict:
         if selected is None:
             assigned.append(None)
             continue
-        if not is_eligible(selected, task, dataset["maxActiveTasksPerEmployee"]):
+        if not is_eligible(selected, task, dataset["maxActiveTasksPerEmployee"], completed_task_ids):
             violations += 1
         selected["activeTasks"] += 1
         selected["activeEffortHours"] += task["estimatedHours"]
@@ -114,6 +121,15 @@ def main() -> None:
     if args.repetitions < 1 or args.repetitions > 10000:
         parser.error("--repetitions must be between 1 and 10000")
     dataset = json.loads(args.data.read_text(encoding="utf-8"))
+    stress_path = Path(__file__).with_name("generated_stress_scenarios.json")
+    stress = json.loads(stress_path.read_text(encoding="utf-8")) if stress_path.exists() else None
+    stress_result = None
+    stress_elapsed_ms = None
+    if stress:
+        start = time.perf_counter()
+        stress_result = evaluate(stress, "deterministic_rule")
+        stress_elapsed_ms = round((time.perf_counter() - start) * 1000, 3)
+        stress_result.pop("assignments", None)
     random_trials = [evaluate(dataset, "random_eligible", dataset["seed"] + offset)
                      for offset in range(args.repetitions)]
     metrics = ["precisionAt1AgainstAuthoredPreferences", "topChoiceAgreementAt1",
@@ -136,6 +152,15 @@ def main() -> None:
         "datasetVersion": dataset["datasetVersion"],
         "seed": dataset["seed"],
         "randomBaselineRepeatedSeedSummary": random_summary,
+        "syntheticStressScenario": {
+            "datasetVersion": stress["datasetVersion"],
+            "seed": stress["seed"],
+            "employeeCount": len(stress["employees"]),
+            "taskCount": len(stress["tasks"]),
+            "evaluationRuntimeMs": stress_elapsed_ms,
+            "result": stress_result,
+            "notLabeledForCandidateQuality": True,
+        } if stress else None,
         "methods": [evaluate(dataset, "random_eligible"), evaluate(dataset, "deterministic_rule")],
         "limitations": [
             "All employee and task data are authored synthetic examples.",
