@@ -2,7 +2,7 @@
 
 WorkWise AI is an early workforce allocation application. A manager creates a task, reviews deterministic employee recommendations, and approves an assignment. Team members see only their own tasks and can mark them complete.
 
-This repository is under active development. The current implementation is a **portfolio MVP in progress**, not a production-ready workforce planning platform. Its recommendation baseline uses exact, normalized skill tokens, estimated task effort, self-reported weekly capacity, deadline weekdays, and a configurable active-task limit. It does not yet use embeddings, an optimizer, full availability calendars, task dependencies, or learned feedback.
+This repository is under active development. The current implementation is a **portfolio MVP in progress**, not a production-ready workforce planning platform. Java enforces exact normalized required-skill tokens, estimated task effort, self-reported weekly capacity, deadline weekdays, and a configurable active-task limit. An optional self-hosted embedding service reranks only that eligible set and falls back to deterministic rules when unavailable. Managers can generate a batch plan with CP-SAT optimization or a capacity-aware greedy fallback, then approve each assignment individually.
 
 ## What works in the current code
 
@@ -11,12 +11,14 @@ This repository is under active development. The current implementation is a **p
 - Manager invitations through a configured secret; public signup cannot choose a role.
 - Task creation with required skills, priority, estimated hours, and optional due date.
 - Deterministic ranked recommendation endpoint with skill, effort, deadline capacity, and workload explanations, plus exclusion reasons.
+- Optional self-hosted sentence embedding reranking of hard-eligible candidates; model scores are ranking signals, not calibrated probabilities.
+- Manager-triggered batch plan API and dashboard for unassigned tasks, with OR-Tools CP-SAT optimization, a capacity-aware greedy fallback, and per-assignment manager approval.
 - Manager approval of an eligible recommendation; server rechecks eligibility and locks the task and employee rows.
 - Members see their assigned tasks and can mark them complete.
 - Activity records for task creation, assignment, completion, and deletion.
 - PostgreSQL configuration and a local Docker Compose setup.
 
-The OpenAI integration remains in the source but is not used to rank or assign employees. Recommendation scores describe exact skill coverage; they are not probabilities.
+The legacy OpenAI key is not used. Embeddings run in the self-hosted AI service; the backend sends task text and candidate skill tokens without usernames, names, or designations. Hard eligibility remains in Java, and manager approval is still required. Embedding scores are not probabilities.
 
 ## Architecture
 
@@ -26,7 +28,10 @@ flowchart LR
   API --> Auth[Spring Security and JWT]
   API --> Domain[Task and recommendation services]
   Domain --> DB[(PostgreSQL)]
-  Domain --> Baseline[Deterministic skill and workload baseline]
+  Domain --> Baseline[Hard eligibility and workload checks]
+  Domain -->|Optional text only| AI[Self-hosted embeddings]
+  AI -->|Scores for eligible candidates| Domain
+  AI --> Planner[OR-Tools batch optimizer]
   API --> Audit[Activity records]
 ```
 
@@ -66,7 +71,7 @@ erDiagram
 
 See [docs/system-design.md](docs/system-design.md) for requirements, API contracts, failure handling, and known domain gaps. Decisions are recorded under [docs/decisions](docs/decisions/).
 
-The small synthetic policy simulation and its limitations are described in [docs/ai-evaluation.md](docs/ai-evaluation.md); it is not a Java API or real-world benchmark.
+The small synthetic policy simulation and its limitations are described in [docs/ai-evaluation.md](docs/ai-evaluation.md); it is not a Java API or real-world benchmark. See [portfolio and interview notes](docs/portfolio-interview-prep.md) for factual project talking points and limitations.
 
 ## Run locally
 
@@ -99,6 +104,10 @@ All `/api/**` routes require a valid bearer token.
 
 Task creation body: `title`, `description`, integer `priority` from 1–5, comma/semicolon separated `requiredSkills`, `estimatedHours`, optional ISO `dueDate` (`YYYY-MM-DD`).
 
+### Internal AI service
+
+The Compose-only service listens on port 8090 inside the Docker network. `POST /rank` embeds task and candidate text and returns cosine scores, using lexical overlap if model loading fails. `POST /optimize` uses OR-Tools CP-SAT to maximize assignments and preference scores under the provided eligible candidate sets, hours, and task-count limits. Managers request a plan through `GET /api/tasks/plan`; recommendations remain suggestions and still require approval through the task assignment route. The embedding model downloads on first use; set `MODEL_DOWNLOAD_ENABLED=false` to disable downloads and use the fallback.
+
 ## Verify
 
 ```powershell
@@ -118,7 +127,7 @@ Security and assignment tests have been added, but could not be run in the curre
 ## Limitations and next work
 
 - Skills are a single text field with exact normalized token matching; no proficiency, semantic equivalence, or embedding evaluation exists.
-- Active-task count and estimated effort are coarse capacity signals, not a calendar schedule. Priority is captured but not yet used by the ranking baseline.
+- Active-task count and estimated effort are coarse capacity signals, not a calendar schedule. Priority affects batch-plan selection, not per-candidate recommendation ranking.
 - Task dependencies, projects, organizations/tenant isolation, recommendation persistence, rejection/override feedback, and evaluation runs are not implemented.
 - CI is configured but has not been executed here. There is no frontend test suite, deployment target, or screenshot/demo artifact. The available synthetic policy report is small and does not evaluate the Java API or an AI model.
 - Manager invitation is a shared bootstrap secret; production should use a proper administrator provisioning and invitation flow.

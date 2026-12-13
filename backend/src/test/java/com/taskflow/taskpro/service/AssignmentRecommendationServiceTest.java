@@ -16,6 +16,7 @@ import java.util.List;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
@@ -24,13 +25,14 @@ import static org.mockito.Mockito.when;
 class AssignmentRecommendationServiceTest {
     @Mock UserRepository userRepository;
     @Mock TaskRepository taskRepository;
+    @Mock SemanticRankingClient semanticRankingClient;
 
     private AssignmentRecommendationService service;
 
     @BeforeEach
     void setUp() {
         service = new AssignmentRecommendationService(userRepository, taskRepository, 2,
-                Clock.fixed(Instant.parse("2026-12-14T00:00:00Z"), ZoneOffset.UTC));
+                Clock.fixed(Instant.parse("2026-12-14T00:00:00Z"), ZoneOffset.UTC), semanticRankingClient);
     }
 
     @Test
@@ -90,6 +92,24 @@ class AssignmentRecommendationServiceTest {
         task.setRequiredSkills("Java");
 
         assertTrue(service.recommend(task).recommendations().isEmpty());
+    }
+
+    @Test
+    void semanticRankerOnlyReranksHardEligibleCandidates() {
+        User first = employee(21L, "first", "Java");
+        User second = employee(22L, "second", "Java");
+        when(userRepository.findAll()).thenReturn(List.of(first, second));
+        when(taskRepository.countActiveTasksByUser()).thenReturn(List.of());
+        when(semanticRankingClient.rank(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.anyList()))
+                .thenReturn(java.util.Optional.of(new SemanticRankingClient.Ranking(Map.of(21L, 0.2, 22L, 0.9), "test-model", false)));
+        Task task = new Task();
+        task.setRequiredSkills("Java");
+
+        var result = service.recommend(task);
+
+        assertEquals("test-model", result.rankingMode());
+        assertEquals("second", result.recommendations().getFirst().username());
+        assertEquals(0.9, result.recommendations().getFirst().semanticScore());
     }
 
     @Test

@@ -6,7 +6,7 @@
 2. Copy `.env.example` to `.env`.
 3. Set `POSTGRES_PASSWORD` and create a random `JWT_SECRET` with at least 32 UTF-8 bytes. Set `MANAGER_INVITE_TOKEN` if manager registration is needed.
 4. Run `docker compose up --build` from the repository root.
-5. Open `http://localhost:3000`; backend health is at `http://localhost:8080/actuator/health`.
+5. Open `http://localhost:3000`; backend health is at `http://localhost:8080/actuator/health`. The self-hosted AI service is internal to Compose and is not published to the host.
 6. Stop with `docker compose down`. The named PostgreSQL volume remains. `docker compose down -v` removes local database data; do not use it when you need to keep data.
 
 The Compose file uses local container images and publishes the database, API, and frontend ports to the host. Do not expose this configuration directly to the public internet. Set separate production credentials, TLS, a managed PostgreSQL service, firewall rules, and secret-manager integration before deployment.
@@ -33,7 +33,14 @@ For a local backup, use `pg_dump` against the running PostgreSQL container and s
 | `MANAGER_INVITE_TOKEN` | No | Shared invitation required to register a manager |
 | `OPENAI_API_KEY` | No | Legacy OpenAI client configuration; not used by current assignment flow |
 | `ASSIGNMENT_MAX_ACTIVE_TASKS` | No | Active task ceiling per employee; default 5 |
+| `EMBEDDING_MODEL` | No | Hugging Face Sentence Transformers model for self-hosted text ranking |
+| `MODEL_DOWNLOAD_ENABLED` | No | Allow first-use model download; default `true`; set `false` to force lexical fallback |
+| `SEMANTIC_SERVICE_URL` | Internal | Backend-to-AI service URL; Compose sets this to `http://ai-service:8090` |
 | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | For local backend | JDBC connection settings |
 | `VITE_API_URL` | For separate frontend host | API origin compiled into frontend bundle |
 
 The frontend API URL is a build-time Vite variable. Rebuild the frontend image after changing it.
+
+## External deployment status
+
+No cloud account, deployment target, DNS name, or production secrets are configured in this checkout. Local deployment is prepared through Compose, but a public deployment and production smoke test require a selected hosting provider and credentials. Do not treat the local setup as an internet-ready deployment.

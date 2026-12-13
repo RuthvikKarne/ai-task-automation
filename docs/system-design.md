@@ -15,9 +15,9 @@ Current user roles are managers (create tasks, inspect recommendations, approve 
 
 ### Primary journeys
 
-1. Manager registers with an invitation, creates an unassigned task with required skill tokens, effort, priority, and optional deadline, reviews eligible/excluded employees, and approves an assignment.
+1. Manager registers with an invitation, creates unassigned tasks with required skill tokens, effort, priority, and optional deadline, inspects eligible/excluded employees or generates a batch plan, and approves assignments individually.
 2. Member registers a skill profile, views only assigned tasks, updates profile/capacity, and marks a task complete.
-3. Manager checks task counts and activity records. Recommendation acceptance/rejection feedback is not yet recorded as structured data.
+3. Manager checks task counts and activity records. Recommendation rejection feedback and persistent assignment decision history are not yet recorded as structured data.
 
 ### Non-functional targets (proposed, not measured)
 
@@ -26,7 +26,7 @@ Current user roles are managers (create tasks, inspect recommendations, approve 
 - No assignment is committed before a manager approval request.
 - Member task reads and completion must remain scoped to the authenticated account.
 - Target recommendation latency: under 1 second for a team of 100 employees on a documented local benchmark. No result is available yet.
-- Core recommendation path does not require external model inference or inference spend.
+- Core recommendation path does not require an external model provider; self-hosted inference is optional and can fall back to local ranking rules.
 
 Business success measures should later include manager acceptance rate, time to assign, deadline feasibility, and workload balance, collected only with consent and a defined evaluation period. There is no customer or adoption data today.
 
@@ -41,21 +41,22 @@ Business success measures should later include manager acceptance rate, time to 
 5. Revalidate before manager approval and serialize updates for the task and employee rows.
 6. Show a member only their assigned work and allow that member to complete it.
 7. Record task creation, approval, completion, and deletion in the activity feed.
+8. Generate a batch plan for unassigned tasks using CP-SAT when available, with a constrained greedy fallback. Suggestions remain uncommitted until individually approved.
 
 ### Not implemented yet
 
-Projects, organizations, tenant isolation, availability calendars and per-task scheduling, skill proficiency, dependencies, persisted recommendation snapshots, manager rejection/override feedback, assignment history, notification workflows, and AI evaluation dashboard.
+Projects, organizations, tenant isolation, availability calendars and per-task scheduling, skill proficiency, dependencies, persisted recommendation snapshots, structured manager rejection/override feedback and assignment history, notification workflows, and AI evaluation dashboard.
 
 ## Business rules and constraints
 
 - Required skills are parsed as comma/semicolon separated text, trimmed, lowercased, and normalized to alphanumeric/`+`/`#`/`.` characters.
-- Skill matching is exact after normalization. It does not infer equivalence such as Java ↔ Spring Boot.
+- Skill matching is exact after normalization for hard eligibility. Semantic text ranking can reorder only this eligible set; it cannot make a missing required skill eligible.
 - A candidate must have every requested skill and fewer than `assignment.max-active-tasks-per-employee` active tasks. Default limit: 5.
 - The baseline also checks active estimated hours plus the requested task hours against the employee's self-reported weekly capacity across weekdays through the deadline (or one week when no deadline is set). Existing active effort is conservatively counted in full; holidays and calendar slots are not modeled.
-- Ranking is deterministic: skill coverage descending, active estimated hours ascending, active task count ascending, username case-insensitive ascending. Capacity is a feasibility constraint, not a ranking reward. Current eligible candidates all have full skill coverage, so workload decides ties.
+- Ranking uses cosine relevance when the self-hosted embedding service is available, then active estimated hours and task count. When unavailable, it is deterministic by exact skill coverage, workload, and username. Capacity is a hard feasibility constraint. Similarity is not a probability.
 - The numeric skill coverage score is a percentage of explicitly matching requested tokens. It is not a likelihood of completion.
 - Approval is rejected if the task is already assigned, the employee is missing, or current constraints no longer allow the choice.
-- Task priority is stored but not yet used to rank candidates. The due-date and effort check is a coarse feasibility estimate, not a calendar schedule or deadline guarantee.
+- Batch optimization lexicographically prioritizes the number of assignments, then task priority, then candidate similarity. It enforces hours, active-task count, and the Java-generated eligibility sets. Deadline capacity is conservatively reduced to the shortest relevant horizon for each candidate. Workload balance is not yet an optimizer objective. The due-date and effort check is a coarse feasibility estimate, not a calendar schedule or deadline guarantee.
 
 ## API contract summary
 
@@ -65,6 +66,7 @@ Projects, organizations, tenant isolation, availability calendars and per-task s
 | `POST /auth/login` | `username`, `password` | JWT text; same 401 message for unknown username and bad password |
 | `POST /api/tasks` | `title`, optional `description`, `priority` 1–5, `requiredSkills`, `estimatedHours` >= 1, optional ISO `dueDate` | 201 task with unassigned status |
 | `GET /api/tasks/{id}/recommendations` | none | `recommendations[]`, `excluded[]`, `maxActiveTasksPerEmployee` |
+| `GET /api/tasks/plan` | none | Proposed batch assignments and IDs left unassigned; does not persist decisions |
 | `POST /api/tasks/{id}/assignment` | `userId` | Assigned task response; 409 if current constraints reject choice |
 | `POST /api/tasks/{id}/completion` | none | Completed task response; member may complete only their own active task |
 
@@ -77,7 +79,8 @@ sequenceDiagram
   actor Manager
   participant UI as React UI
   participant API as Spring API
-  participant Rank as Deterministic recommender
+  participant Rank as Eligibility and semantic ranker
+  participant Optimizer as Optional CP-SAT planner
   participant DB as PostgreSQL
   Manager->>UI: Create task with skills and effort
   UI->>API: POST /api/tasks
@@ -85,7 +88,7 @@ sequenceDiagram
   API-->>UI: Task created; no assignee
   Manager->>UI: Request recommendations
   UI->>API: GET /api/tasks/{id}/recommendations
-  API->>Rank: Check skill coverage and current load
+  API->>Rank: Check hard constraints and rank eligible users
   Rank->>DB: Read users and active assignment counts
   Rank-->>API: Ranked eligible set and exclusions
   API-->>UI: Explanations
@@ -95,11 +98,13 @@ sequenceDiagram
   API-->>UI: Assigned task
 ```
 
+For a batch plan, the manager UI calls `GET /api/tasks/plan`. Spring builds hard-eligible sets, the private AI service optimizes task count, priority, fit, hours, and active-task limits, then the UI presents an uncommitted proposal. Every approval still passes the locked single-task eligibility check.
+
 ## Current failure and recovery behavior
 
 - If no eligible employee exists, recommendations return an empty list and exclusion reasons. The manager can adjust requirements or workload outside the system, then request a fresh list.
 - If assignment constraints change before approval, the API returns conflict and the UI refreshes recommendations.
-- There is no external LLM call in this flow. An OpenAI provider outage cannot stop core assignment behavior.
+- The embedding service is optional. A timeout, unavailable service, or model loading error falls back to deterministic ranking and greedy planning. No external LLM is called.
 - Database failures roll back the service transaction. Retry/idempotency keys are not yet implemented; clients should not blindly retry a non-idempotent approval after an ambiguous network timeout.
 - Concurrent approvals lock the task and candidate employee, then re-evaluate capacity before save. Integration verification remains pending.
 
@@ -109,7 +114,7 @@ sequenceDiagram
 - Signup defaults to `TEAM_MEMBER`. Manager role requires `MANAGER_INVITE_TOKEN`; keep this secret private and rotate it after use. This shared-token mechanism is a bootstrap convenience, not a complete enterprise invitation system.
 - Task create/delete, recommendation, approval, stats, and activity routes require `TEAM_LEAD`. Team-member task reads are restricted to their own assignments, and completion checks ownership.
 - JWT signing secret must contain at least 32 UTF-8 bytes; no fallback key is embedded. Use a secret manager for deployed environments.
-- Skills, username, and workload are not sent to OpenAI by the recommendation flow. Legacy OpenAI code remains but is currently unused.
+- The self-hosted embedding service receives task text and candidate skill tokens; it does not receive usernames, names, or designations. No employee data is sent to OpenAI by this flow.
 - No protected characteristics are modeled in the ranking algorithm.
 - Organization-level tenant isolation, rate limits, security audit events beyond the basic activity feed, and dependency scanning remain unimplemented.
 
@@ -121,6 +126,6 @@ Recommended next domain entities: Organization, EmployeeSkill with proficiency a
 
 ## Scalability and cost
 
-The present ranking reads team members and one grouped active-task-count query; work is roughly linear in team size and required skills. PostgreSQL is the only service required by this version. Since recommendation requests currently make no model inference calls, model inference cost is zero for this code path. Infrastructure costs depend on hosting and are not estimated without a target provider and usage assumptions.
+The deterministic eligibility pass reads team members and one grouped active-task-count query. Semantic requests make one batch embedding call for eligible candidates; the model is self-hosted in Compose. The optimizer considers at most 100 unassigned tasks per plan. PostgreSQL and the Spring API are required; the AI service is optional. Infrastructure costs depend on hosting, model, and usage, and are not estimated without a target provider and usage assumptions.
 
 For larger teams, add pagination, organization-scoped queries, normalized skills, indexes, recommendation snapshots, and a measured optimization boundary. Redis, pgvector, a Python service, and distributed tracing should be added only after workload or quality evidence supports them.

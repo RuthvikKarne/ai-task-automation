@@ -8,6 +8,7 @@ import org.springframework.data.repository.query.Param;
 import jakarta.persistence.LockModeType;
 import java.util.Optional;
 import java.util.List;
+import org.springframework.data.domain.Pageable;
 
 public interface TaskRepository extends JpaRepository<Task, Long> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
@@ -18,6 +19,9 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     long countByStatusIsNull();
 
     List<Task> findByAssignedUser_Username(String username);
+
+    @Query("select t from Task t where t.assignedUser is null and coalesce(t.status, 'ACTIVE') = 'ACTIVE' order by t.priority desc, t.dueDate asc, t.id asc")
+    List<Task> findUnassignedActive(Pageable pageable);
 
     @Query("select u.id, count(t.id), coalesce(sum(t.estimatedHours), 0) from User u left join Task t on t.assignedUser = u and coalesce(t.status, 'ACTIVE') = 'ACTIVE' group by u.id")
     List<Object[]> countActiveTasksByUser();

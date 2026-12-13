@@ -5,5 +5,6 @@ import java.util.List;
 public record AssignmentRecommendationResult(
         List<AssignmentCandidate> recommendations,
         List<ExcludedCandidate> excluded,
-        int maxActiveTasksPerEmployee
+        int maxActiveTasksPerEmployee,
+        String rankingMode
 ) {}

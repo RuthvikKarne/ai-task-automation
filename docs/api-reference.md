@@ -60,15 +60,21 @@ Response shape:
       "activeEffortHours": 4.0,
       "availableEffortHours": 40.0,
       "skillMatchScore": 100,
+      "semanticScore": 0.72,
       "reasons": ["All required skills match", "Currently assigned 1 active task(s)"]
     }
   ],
   "excluded": [],
-  "maxActiveTasksPerEmployee": 5
+  "maxActiveTasksPerEmployee": 5,
+  "rankingMode": "sentence-transformers/all-MiniLM-L6-v2"
 }
 ```
 
-`skillMatchScore` is exact token coverage, not a probability. Candidate order is skill coverage descending, active estimated hours ascending, active task count ascending, username ascending. Required tokens, task-count ceiling, and coarse effort capacity are hard eligibility conditions.
+`skillMatchScore` is exact token coverage. `semanticScore` is a cosine relevance ranking signal, not a calibrated probability. When the embedding service is unavailable, `rankingMode` reports the fallback and candidates use deterministic ordering. Required tokens, task-count ceiling, and coarse effort capacity remain hard eligibility conditions.
+
+### `GET /api/tasks/plan` (manager)
+
+Returns a suggested batch plan for up to 100 unassigned tasks, optimized across candidates' remaining estimated hours and active-task capacity. Example shape: `{"assignments":[{"taskId":31,"taskTitle":"Add endpoint","userId":12,"username":"riley","estimatedHours":4,"score":0.72}],"unassignedTaskIds":[32],"optimizer":"ortools-cp-sat"}`. The optimizer name reports `deterministic-greedy-fallback` if the AI service is unavailable. This route does not save assignments; each suggestion must be approved separately, and the server rechecks eligibility.
 
 ### `POST /api/tasks/{id}/assignment` (manager)
 

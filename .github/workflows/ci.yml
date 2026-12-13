@@ -35,12 +35,24 @@ jobs:
       - name: Install frontend dependencies
         working-directory: Frontend/jobautomation
         run: npm ci
+      - name: Audit frontend dependencies
+        working-directory: Frontend/jobautomation
+        run: npm audit --audit-level=high
       - name: Lint frontend
         working-directory: Frontend/jobautomation
         run: npm run lint
       - name: Build frontend
         working-directory: Frontend/jobautomation
         run: npm run build
+      - name: Unit interaction tests
+        working-directory: Frontend/jobautomation
+        run: npm run test
+      - name: Install browser for end-to-end test
+        working-directory: Frontend/jobautomation
+        run: npx playwright install --with-deps chromium
+      - name: Browser end-to-end test
+        working-directory: Frontend/jobautomation
+        run: npm run test:e2e
 
   evaluation:
     runs-on: ubuntu-latest
@@ -53,3 +65,17 @@ jobs:
         run: python -m unittest discover -s evaluation -p 'test_*.py' -v
       - name: Reproduce synthetic policy report
         run: python evaluation/run_baselines.py --output "$RUNNER_TEMP/synthetic-baseline-report.json"
+
+  ai-service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install AI service test dependencies
+        working-directory: ai-service
+        run: pip install -r requirements-test.txt
+      - name: Test semantic fallback and constrained optimizer
+        working-directory: ai-service
+        run: pytest -q

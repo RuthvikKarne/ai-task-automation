@@ -22,11 +22,13 @@ public class AssignmentRecommendationService {
     private final TaskRepository taskRepository;
     private final int maxActiveTasksPerEmployee;
     private final Clock clock;
+    private final SemanticRankingClient semanticRankingClient;
 
     public AssignmentRecommendationService(UserRepository userRepository,
                                            TaskRepository taskRepository,
                                            @Value("${assignment.max-active-tasks-per-employee:5}") int maxActiveTasksPerEmployee,
-                                           Clock clock) {
+                                           Clock clock,
+                                           SemanticRankingClient semanticRankingClient) {
         if (maxActiveTasksPerEmployee < 1) {
             throw new IllegalArgumentException("Maximum active task count must be positive");
         }
@@ -34,6 +36,7 @@ public class AssignmentRecommendationService {
         this.taskRepository = taskRepository;
         this.maxActiveTasksPerEmployee = maxActiveTasksPerEmployee;
         this.clock = clock;
+        this.semanticRankingClient = semanticRankingClient;
     }
 
     public AssignmentRecommendationResult recommend(Task task) {
@@ -43,6 +46,7 @@ public class AssignmentRecommendationService {
                 .collect(Collectors.toMap(row -> ((Number) row[0]).longValue(),
                         row -> new Workload(((Number) row[1]).intValue(), ((Number) row[2]).doubleValue())));
         List<AssignmentCandidate> eligible = new ArrayList<>();
+        List<User> eligibleUsers = new ArrayList<>();
         List<ExcludedCandidate> excluded = new ArrayList<>();
 
         for (User user : userRepository.findAll()) {
@@ -74,20 +78,43 @@ public class AssignmentRecommendationService {
             if (reasons.isEmpty()) {
                 int score = (int) Math.round(100.0 * (requiredSkills.size() - missing.size()) / requiredSkills.size());
                 eligible.add(new AssignmentCandidate(user.getId(), user.getUsername(), requiredSkills, List.of(), workload.activeTasks(),
-                        workload.activeEffortHours(), availableEffort, score,
+                        workload.activeEffortHours(), availableEffort, score, 0.0,
                         List.of("All required skill tokens match",
                                 String.format(Locale.ROOT, "Projected effort %.1f/%.1f available hours", projectedEffort, availableEffort))));
+                eligibleUsers.add(user);
             } else {
                 excluded.add(new ExcludedCandidate(user.getId(), user.getUsername(), reasons));
             }
         }
 
-        eligible.sort(Comparator.comparingInt(AssignmentCandidate::skillMatchScore).reversed()
+        Optional<SemanticRankingClient.Ranking> semantic = semanticRankingClient.rank(task, eligibleUsers);
+        if (semantic.isPresent()) {
+            Map<Long, Double> scores = semantic.get().scores();
+            eligible = eligible.stream().map(candidate -> new AssignmentCandidate(candidate.userId(), candidate.username(),
+                    candidate.matchedSkills(), candidate.missingSkills(), candidate.activeTaskCount(), candidate.activeEffortHours(),
+                    candidate.availableEffortHours(), candidate.skillMatchScore(), scores.get(candidate.userId()),
+                    appendReason(candidate.reasons(), "Semantic relevance score: " + String.format(Locale.ROOT, "%.3f", scores.get(candidate.userId())))))
+                    .collect(Collectors.toCollection(ArrayList::new));
+            eligible.sort(Comparator.comparingDouble(AssignmentCandidate::semanticScore).reversed()
+                    .thenComparingDouble(AssignmentCandidate::activeEffortHours)
+                    .thenComparingInt(AssignmentCandidate::activeTaskCount)
+                    .thenComparing(AssignmentCandidate::username, String.CASE_INSENSITIVE_ORDER));
+        } else {
+            eligible.sort(Comparator.comparingInt(AssignmentCandidate::skillMatchScore).reversed()
                 .thenComparingDouble(AssignmentCandidate::activeEffortHours)
                 .thenComparingInt(AssignmentCandidate::activeTaskCount)
                 .thenComparing(AssignmentCandidate::username, String.CASE_INSENSITIVE_ORDER));
+        }
         excluded.sort(Comparator.comparing(ExcludedCandidate::username, String.CASE_INSENSITIVE_ORDER));
-        return new AssignmentRecommendationResult(List.copyOf(eligible), List.copyOf(excluded), maxActiveTasksPerEmployee);
+        String rankingMode = semantic.map(result -> result.degraded() ? "lexical-fallback" : result.model())
+                .orElse("deterministic-exact-skill");
+        return new AssignmentRecommendationResult(List.copyOf(eligible), List.copyOf(excluded), maxActiveTasksPerEmployee, rankingMode);
+    }
+
+    private List<String> appendReason(List<String> reasons, String reason) {
+        List<String> updated = new ArrayList<>(reasons);
+        updated.add(reason);
+        return List.copyOf(updated);
     }
 
     private List<String> skills(String value) {

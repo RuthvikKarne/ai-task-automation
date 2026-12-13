@@ -8,6 +8,10 @@ updates:
     directory: /Frontend/jobautomation
     schedule:
       interval: weekly
+  - package-ecosystem: pip
+    directory: /ai-service
+    schedule:
+      interval: weekly
   - package-ecosystem: github-actions
     directory: /
     schedule:

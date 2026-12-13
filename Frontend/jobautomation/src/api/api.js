@@ -47,6 +47,12 @@ export const getTaskRecommendations = async (id) => {
   return res.json();
 };
 
+export const getAssignmentPlan = async () => {
+  const res = await fetch(`${BASE_URL}/api/tasks/plan`, { headers: getHeaders() });
+  if (!res.ok) throw new Error(`Could not generate batch plan: ${res.status}`);
+  return res.json();
+};
+
 export const assignTask = async (id, userId) => {
   const res = await fetch(`${BASE_URL}/api/tasks/${id}/assignment`, {
     method: "POST",

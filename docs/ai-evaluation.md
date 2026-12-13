@@ -2,7 +2,9 @@
 
 ## Current state
 
-The production API currently uses a deterministic exact-skill baseline. A dependency-free policy simulator compares random eligible selection with the deterministic policy using a small authored synthetic fixture. It mirrors the policy in Python and does **not** invoke or test the Java API.
+The production API applies deterministic hard eligibility first, then can call the self-hosted embedding service to rerank only eligible candidates. If that service or model is unavailable, ranking falls back to deterministic workload ordering. Managers can request a batch plan through the public API and dashboard; the backend calls the OR-Tools CP-SAT optimizer and uses a constrained greedy plan if the AI service is unavailable.
+
+A dependency-free policy simulator compares random eligible selection with the deterministic policy using a small authored synthetic fixture. It mirrors the Java baseline in Python and does **not** invoke or test the Java API or AI service.
 
 Run it with Python 3.11 or newer:
 
@@ -25,7 +27,11 @@ This is an actual run of the script against eight authored synthetic tasks with 
 | Unassigned task rate | 0.2500 | 0.2500 |
 | Final workload standard deviation (hours) | 8.1215 | 8.9260 |
 
-The deterministic rule matched all six authored top choices in this fixture, but its final workload dispersion was worse than the single sampled random allocation. Two tasks were left unassigned because the fixture included one missing-skill case and one deadline-capacity case. These small synthetic results are not evidence of business impact or generalization. The random baseline is one seeded draw, not an average over repeated trials.
+The deterministic rule matched all six authored top choices in this fixture, but its final workload dispersion was worse than the single sampled random allocation. Two tasks were left unassigned because the fixture included one missing-skill case and one deadline-capacity case. These small synthetic results are not evidence of business impact or generalization.
+
+The report also runs 100 fixed, sequential random seeds. Random top-choice agreement averaged 0.9150, with an empirical 2.5th–97.5th percentile range of 0.8333–1.0000; random final workload standard deviation averaged 8.5157 hours, range 8.1215–8.9260. These are seed-to-seed ranges over only six labeled scenarios, not population confidence intervals.
+
+AI service tests exercise a mocked embedding model path, lexical fallback, and OR-Tools constraint behavior. The real Sentence Transformers model is not downloaded or benchmarked in CI; there is no measured inference latency or model-vs-baseline quality result.
 
 ## Planned reproducible comparison
 
@@ -35,8 +41,8 @@ Compare these methods on identical scenarios:
 
 1. **Implemented in the simulator:** random selection from hard-constraint eligible employees.
 2. **Implemented in the simulator:** exact skill-match and workload baseline.
-3. **Planned:** semantic embedding ranking, constrained to the same eligible set.
-4. **Planned:** semantic ranking followed by constraint optimization for a batch of tasks.
+3. **Implemented, model quality evaluation planned:** semantic embedding ranking, constrained to the same eligible set.
+4. **Implemented, comparative evaluation planned:** semantic ranking followed by constraint optimization for a batch of tasks.
 
 ## Metrics
 

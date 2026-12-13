@@ -2,6 +2,56 @@
   "evaluationType": "synthetic policy simulation; not a Java API or production benchmark",
   "datasetVersion": "1.0",
   "seed": 20261214,
+  "randomBaselineRepeatedSeedSummary": {
+    "precisionAt1AgainstAuthoredPreferences": {
+      "mean": 1.0,
+      "empirical95PercentInterval": [
+        1.0,
+        1.0
+      ],
+      "repetitions": 100
+    },
+    "topChoiceAgreementAt1": {
+      "mean": 0.915,
+      "empirical95PercentInterval": [
+        0.8333,
+        1.0
+      ],
+      "repetitions": 100
+    },
+    "recallAt3AgainstAuthoredPreferences": {
+      "mean": 1.0,
+      "empirical95PercentInterval": [
+        1.0,
+        1.0
+      ],
+      "repetitions": 100
+    },
+    "ndcgAt3AgainstAuthoredPreferences": {
+      "mean": 0.9871,
+      "empirical95PercentInterval": [
+        0.9747,
+        1.0
+      ],
+      "repetitions": 100
+    },
+    "assignmentFeasibilityRate": {
+      "mean": 0.75,
+      "empirical95PercentInterval": [
+        0.75,
+        0.75
+      ],
+      "repetitions": 100
+    },
+    "finalWorkloadStdDevHoursIncludingInitialLoad": {
+      "mean": 8.5157,
+      "empirical95PercentInterval": [
+        8.1215,
+        8.926
+      ],
+      "repetitions": 100
+    }
+  },
   "methods": [
     {
       "method": "random_eligible",

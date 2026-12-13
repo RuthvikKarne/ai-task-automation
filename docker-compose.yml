@@ -42,9 +42,21 @@ services:
       JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
       MANAGER_INVITE_TOKEN: ${MANAGER_INVITE_TOKEN:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      SEMANTIC_SERVICE_URL: http://ai-service:8090
       SPRING_PROFILES_ACTIVE: prod
     ports:
       - "8080:8080"
+    networks:
+      - taskflow-network
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    restart: always
+    environment:
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+      MODEL_DOWNLOAD_ENABLED: ${MODEL_DOWNLOAD_ENABLED:-true}
     networks:
       - taskflow-network
 

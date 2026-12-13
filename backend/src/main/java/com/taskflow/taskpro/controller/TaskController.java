@@ -1,6 +1,7 @@
 package com.taskflow.taskpro.controller;
 
 import com.taskflow.taskpro.dto.AssignmentRecommendationResult;
+import com.taskflow.taskpro.dto.BatchAssignmentPlan;
 import com.taskflow.taskpro.dto.TaskAssignmentRequest;
 import com.taskflow.taskpro.dto.TaskCreateRequest;
 import com.taskflow.taskpro.dto.TaskResponse;
@@ -8,6 +9,7 @@ import com.taskflow.taskpro.dto.TaskStatsDTO;
 import com.taskflow.taskpro.model.Activity;
 import com.taskflow.taskpro.model.Task;
 import com.taskflow.taskpro.service.TaskService;
+import com.taskflow.taskpro.service.BatchAssignmentPlanningService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -20,9 +22,11 @@ import java.util.List;
 @RequestMapping("/api/tasks")
 public class TaskController {
     private final TaskService taskService;
+    private final BatchAssignmentPlanningService batchAssignmentPlanningService;
 
-    public TaskController(TaskService taskService) {
+    public TaskController(TaskService taskService, BatchAssignmentPlanningService batchAssignmentPlanningService) {
         this.taskService = taskService;
+        this.batchAssignmentPlanningService = batchAssignmentPlanningService;
     }
 
     @PostMapping
@@ -44,6 +48,12 @@ public class TaskController {
     @PreAuthorize("hasRole('TEAM_LEAD')")
     public AssignmentRecommendationResult getRecommendations(@PathVariable Long taskId) {
         return taskService.getRecommendations(taskId);
+    }
+
+    @GetMapping("/plan")
+    @PreAuthorize("hasRole('TEAM_LEAD')")
+    public BatchAssignmentPlan planUnassignedTasks() {
+        return batchAssignmentPlanningService.plan();
     }
 
     @PostMapping("/{taskId}/assignment")

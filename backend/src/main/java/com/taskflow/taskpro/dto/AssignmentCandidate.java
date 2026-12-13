@@ -11,5 +11,6 @@ public record AssignmentCandidate(
         double activeEffortHours,
         double availableEffortHours,
         int skillMatchScore,
+        double semanticScore,
         List<String> reasons
 ) {}

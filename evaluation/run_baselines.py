@@ -44,9 +44,9 @@ def dcg(ranked_ids: list[str], preferred_ids: list[str], k: int) -> float:
                for position, employee_id in enumerate(ranked_ids[:k]))
 
 
-def evaluate(dataset: dict, strategy: str) -> dict:
+def evaluate(dataset: dict, strategy: str, seed: int | None = None) -> dict:
     employees = copy.deepcopy(dataset["employees"])
-    rng = random.Random(dataset["seed"])
+    rng = random.Random(dataset["seed"] if seed is None else seed)
     assigned = []
     violations = 0
     labeled_count = 0
@@ -109,12 +109,33 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path(__file__).with_name("synthetic_scenarios.json"))
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--repetitions", type=int, default=100)
     args = parser.parse_args()
+    if args.repetitions < 1 or args.repetitions > 10000:
+        parser.error("--repetitions must be between 1 and 10000")
     dataset = json.loads(args.data.read_text(encoding="utf-8"))
+    random_trials = [evaluate(dataset, "random_eligible", dataset["seed"] + offset)
+                     for offset in range(args.repetitions)]
+    metrics = ["precisionAt1AgainstAuthoredPreferences", "topChoiceAgreementAt1",
+               "recallAt3AgainstAuthoredPreferences", "ndcgAt3AgainstAuthoredPreferences",
+               "assignmentFeasibilityRate", "finalWorkloadStdDevHoursIncludingInitialLoad"]
+    random_summary = {}
+    for metric in metrics:
+        values = sorted(result[metric] for result in random_trials if result[metric] is not None)
+        if not values:
+            random_summary[metric] = None
+            continue
+        random_summary[metric] = {
+            "mean": round(sum(values) / len(values), 4),
+            "empirical95PercentInterval": [values[int((len(values) - 1) * 0.025)],
+                                            values[int((len(values) - 1) * 0.975)]],
+            "repetitions": len(values),
+        }
     report = {
         "evaluationType": "synthetic policy simulation; not a Java API or production benchmark",
         "datasetVersion": dataset["datasetVersion"],
         "seed": dataset["seed"],
+        "randomBaselineRepeatedSeedSummary": random_summary,
         "methods": [evaluate(dataset, "random_eligible"), evaluate(dataset, "deterministic_rule")],
         "limitations": [
             "All employee and task data are authored synthetic examples.",

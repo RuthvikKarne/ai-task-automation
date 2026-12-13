@@ -50,10 +50,13 @@ export default function TaskCard({ task, onDelete, onRecommend, onAssign, recomm
 
       {recommendationError && <p role="alert" style={{ color: '#da1e28', gridColumn: '1 / -1' }}>{recommendationError}</p>}
       {recommendations && <section aria-label={`Recommendations for ${task.title}`} style={{ gridColumn: '1 / -1', borderTop: '1px solid #e0e0e0', paddingTop: '12px' }}>
-        <h5>Eligible employees ranked by skill coverage, then active workload</h5>
+        <h5>{recommendations.rankingMode === 'deterministic-exact-skill'
+          ? 'Eligible employees ranked by exact skills and workload'
+          : 'Eligible employees ranked by semantic relevance and workload'}</h5>
         {recommendations.recommendations.length === 0 ? <p>No eligible employees. Review the exclusions below or adjust required skills and capacity.</p> : recommendations.recommendations.map(candidate => (
           <div key={candidate.userId} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #eee' }}>
             <div><strong>{candidate.username}</strong> · {candidate.skillMatchScore}% exact skill coverage · {candidate.activeTaskCount}/{recommendations.maxActiveTasksPerEmployee} active tasks
+              {recommendations.rankingMode !== 'deterministic-exact-skill' && <div>Cosine relevance: {candidate.semanticScore.toFixed(3)} · {recommendations.rankingMode} (ranking signal, not probability)</div>}
               <div style={{ fontSize: '12px', color: '#525252' }}>{candidate.activeEffortHours}h planned / {candidate.availableEffortHours}h capacity · {candidate.reasons.join(' · ')}</div>
             </div>
             <button className="btn-primary" onClick={() => onAssign(candidate.userId)}>Approve assignment</button>
