@@ -29,7 +29,7 @@ export default function Login() {
     <div className="flex items-center justify-center" style={{ minHeight: '100vh', background: '#f4f4f4' }}>
       <div style={{ background: '#ffffff', padding: '32px', width: '100%', maxWidth: '400px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}>
         <h1 style={{ fontSize: '28px', marginBottom: '8px' }}>Log in</h1>
-        <p style={{ color: '#525252', marginBottom: '32px' }}>TaskPro Automation System</p>
+        <p style={{ color: '#525252', marginBottom: '32px' }}>WorkWise AI task automation</p>
         
         <form onSubmit={handleSubmit} className="flex flex-col">
           <div style={{ marginBottom: '24px' }}>
@@ -44,10 +44,7 @@ export default function Login() {
           </div>
 
           <div style={{ marginBottom: '32px' }}>
-            <div className="flex justify-between">
-              <label>Password</label>
-              <span className="btn-ghost" style={{ fontSize: '12px', height: 'auto', cursor: 'pointer' }}>Forgot password?</span>
-            </div>
+            <label>Password</label>
             <input
               type="password"
               required
