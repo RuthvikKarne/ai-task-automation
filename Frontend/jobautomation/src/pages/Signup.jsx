@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { signupUser } from "../api/api";
 
 export default function Signup() {
@@ -123,12 +123,9 @@ export default function Signup() {
         <div style={{ marginTop: '32px', borderTop: '1px solid #e0e0e0', paddingTop: '16px' }}>
           <p style={{ fontSize: '14px', color: '#525252' }}>
             Already registered?{" "}
-            <span 
-              onClick={() => navigate("/login")}
-              style={{ color: '#0f62fe', cursor: 'pointer', textDecoration: 'underline' }}
-            >
+            <Link to="/login" style={{ color: '#0f62fe', textDecoration: 'underline' }}>
               Log in
-            </span>
+            </Link>
           </p>
         </div>
       </div>
