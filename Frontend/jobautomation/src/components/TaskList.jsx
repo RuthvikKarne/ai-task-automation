@@ -41,6 +41,15 @@ export default function TaskList({ refresh, onTasksUpdated }) {
     });
   }, [tasks, currentTab, query, priorityFilter, sortBy]);
 
+  const removeTask = async (taskId) => {
+    try {
+      await deleteTask(taskId);
+      onTasksUpdated();
+    } catch (error) {
+      setLoadError(error.message);
+    }
+  };
+
   const loadRecommendations = async (taskId) => {
     setLoadingRecommendation(taskId);
     setRecommendationErrors(current => ({ ...current, [taskId]: "" }));
@@ -100,7 +109,7 @@ export default function TaskList({ refresh, onTasksUpdated }) {
         {!loadError && filteredTasks.length === 0 && <div className="empty-state"><span aria-hidden="true">✦</span><strong>{tasks.length ? "No tasks match these filters" : "No tasks here yet"}</strong><p>{tasks.length ? "Try changing your search or priority filter." : "Create a task to start building your team workflow."}</p></div>}
         {filteredTasks.map(task => (
           <TaskCard key={task.id} task={task}
-            onDelete={() => deleteTask(task.id).then(onTasksUpdated)}
+            onDelete={() => removeTask(task.id)}
             onRecommend={() => loadRecommendations(task.id)}
             onAssign={(userId) => approveAssignment(task.id, userId)}
             onReject={(userId, reason) => rejectSuggestion(task.id, userId, reason)}
