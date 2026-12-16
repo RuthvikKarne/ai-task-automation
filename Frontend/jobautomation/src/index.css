@@ -329,3 +329,24 @@ label { font-size: 11px; font-weight: 700; color: var(--text-secondary); display
 .auth-demo-link a { color:var(--primary-strong); font-weight:700; text-decoration:none; }
 .auth-demo-link a:hover { text-decoration:underline; }
 @media(max-width:700px){.demo-hero{align-items:flex-start;flex-direction:column}.demo-cta{width:100%;justify-content:space-between}.demo-banner small{max-width:230px}.demo-page{padding:14px}}
+
+
+.analytics-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.analytics-panel { padding:19px; border:1px solid var(--border); border-radius:14px; background:#fff; box-shadow:var(--shadow-card); }
+.analytics-panel-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px; }
+.analytics-panel-heading h2 { font:700 14px Manrope,sans-serif; }
+.analytics-panel-heading p { color:var(--text-secondary); font-size:10px; margin-top:3px; }
+.analytics-panel-heading > span { border-radius:99px; background:#eaf4ee; color:var(--primary-strong); padding:4px 8px; font-size:8px; font-weight:800; }
+.priority-chart-row { display:grid; grid-template-columns:28px 1fr 22px; gap:8px; align-items:center; padding:7px 0; font-size:10px; color:var(--text-secondary); }
+.priority-chart-row strong { text-align:right; color:var(--text-primary); }
+.priority-chart-track { height:8px; border-radius:99px; background:#edf2ee; overflow:hidden; }
+.priority-chart-track i { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#77b59a,#26745e); }
+.due-soon-list { list-style:none; }
+.due-soon-list li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid #edf1ed; }
+.due-soon-list li span { display:flex; flex-direction:column; min-width:0; }
+.due-soon-list strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; }
+.due-soon-list small { color:var(--text-tertiary); font-size:9px; margin-top:2px; }
+.due-soon-list time { flex:0 0 auto; color:var(--primary-strong); font-size:10px; font-weight:700; }
+.analytics-empty { min-height:100px; display:grid; place-items:center; color:var(--text-tertiary); font-size:11px; text-align:center; }
+.analytics-disclaimer { color:var(--text-tertiary); font-size:10px; margin:12px 2px; }
+@media(max-width:750px){.analytics-grid{grid-template-columns:1fr}}
