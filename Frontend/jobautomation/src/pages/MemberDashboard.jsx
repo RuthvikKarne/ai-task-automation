@@ -67,7 +67,7 @@ export default function MemberDashboard() {
         <header className="member-hero">
           <div>
             <span className="welcome-kicker">MY WORKSPACE</span>
-            <h1>My tasks</h1>
+            <h1>Active Responsibilities</h1>
             <p>A focused view of what needs your attention.</p>
           </div>
           <div className="member-hero-mark" aria-hidden="true">✳</div>
@@ -94,7 +94,7 @@ export default function MemberDashboard() {
           </div>
 
           {loading ? <div className="member-loading"><span className="loading-pulse" />Loading your tasks…</div>
-            : visibleTasks.length === 0 ? <div className="member-empty"><span aria-hidden="true">{tasks.length ? "⌕" : "✓"}</span><strong>{tasks.length ? "No tasks match your search" : "You’re all caught up"}</strong><p>{tasks.length ? "Try another keyword or switch the status filter." : "When a task is assigned to you, it will show up here."}</p>{query && <button type="button" className="btn-ghost" onClick={() => setQuery("")}>Clear search</button>}</div>
+            : visibleTasks.length === 0 ? <div className="member-empty"><span aria-hidden="true">{tasks.length ? "⌕" : "✓"}</span><strong>{tasks.length ? "No tasks match your search" : "All caught up!"}</strong><p>{tasks.length ? "Try another keyword or switch the status filter." : "When a task is assigned to you, it will show up here."}</p>{query && <button type="button" className="btn-ghost" onClick={() => setQuery("")}>Clear search</button>}</div>
             : <div className="member-task-list">{visibleTasks.map(task => {
               const status = task.status || "ACTIVE";
               const isOverdue = task.dueDate && new Date(`${task.dueDate}T23:59:59`) < new Date() && status === "ACTIVE";
@@ -112,7 +112,7 @@ export default function MemberDashboard() {
                     {task.estimatedHours && <span className="meta-item">{task.estimatedHours}h</span>}
                   </div>
                 </div>
-                {status === "ACTIVE" && <button className="btn-primary complete-task-button" disabled={completingId === task.id} onClick={() => markComplete(task.id)}>{completingId === task.id ? "Saving…" : "Mark complete"}<span aria-hidden="true">✓</span></button>}
+                {status === "ACTIVE" && <button className="btn-primary complete-task-button" disabled={completingId === task.id} onClick={() => markComplete(task.id)}>{completingId === task.id ? "Saving…" : "Mark as complete"}<span aria-hidden="true">✓</span></button>}
               </article>;
             })}</div>}
           <div className="member-list-footer">Showing {visibleTasks.length} of {tasks.length} assigned task(s)</div>
