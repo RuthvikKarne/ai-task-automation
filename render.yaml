@@ -1,0 +1,43 @@
+databases:
+  - name: workwise-db
+    databaseName: taskflow_db
+    user: taskflow
+    plan: free
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: workwise-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: workwise-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: workwise-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: workwise-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: workwise-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: workwise-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: MANAGER_INVITE_TOKEN
+        sync: false
