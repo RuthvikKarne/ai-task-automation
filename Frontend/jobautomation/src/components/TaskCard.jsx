@@ -52,8 +52,9 @@ export default function TaskCard({ task, onDelete, onRecommend, onAssign, onReje
 
       <div className="flex gap-03 justify-end">
         {!task.assignedUser && <button className="btn-primary" onClick={onRecommend} disabled={loadingRecommendation}>{loadingRecommendation ? "Ranking…" : "Recommendations"}</button>}
-        <button className="btn-ghost" onClick={() => { setShowHistory(current => !current); if (!showHistory) onHistory(); }}>History</button>
-        <button className="btn-ghost" title="Delete" onClick={onDelete} style={{ padding: 0 }}>🗑️</button>
+        <button className="btn-ghost" type="button" aria-expanded={showDetails} onClick={() => setShowDetails(current => !current)}>{showDetails ? "Hide details" : "Details"}</button>
+        <button className="btn-ghost" type="button" aria-expanded={showHistory} onClick={() => { setShowHistory(current => !current); if (!showHistory) onHistory(); }}>History</button>
+        <button className="btn-ghost" type="button" aria-label={`Delete task ${task.title}`} onClick={() => setConfirmDelete(true)}>Delete</button>
       </div>
 
       {showDetails && <section className="task-detail-panel" aria-label={`Details for ${task.title}`} style={{ gridColumn: '1 / -1', borderTop: '1px solid var(--border)', paddingTop: '14px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: '12px' }}>
