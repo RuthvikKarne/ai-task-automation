@@ -4,7 +4,7 @@ export default function TaskCard({ task, onDelete, onRecommend, onAssign, onReje
   const status = task.status || "ACTIVE";
   const [rejectingUserId, setRejectingUserId] = useState(null);
   const [rejectionReason, setRejectionReason] = useState("");
-  const [showHistory, setShowHistory] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);\n  const [showDetails, setShowDetails] = useState(false);\n  const [confirmDelete, setConfirmDelete] = useState(false);
   
   const getIcon = () => {
     if (task.title.toLowerCase().includes('sync')) return "⚡";
@@ -54,6 +54,17 @@ export default function TaskCard({ task, onDelete, onRecommend, onAssign, onReje
         <button className="btn-ghost" title="Delete" onClick={onDelete} style={{ padding: 0 }}>🗑️</button>
       </div>
 
+      {showDetails && <section className="task-detail-panel" aria-label={`Details for ${task.title}`} style={{ gridColumn: '1 / -1', borderTop: '1px solid var(--border)', paddingTop: '14px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: '12px' }}>
+        <div><small>DESCRIPTION</small><p>{task.description || "No description provided."}</p></div>
+        <div><small>REQUIRED SKILLS</small><p>{task.requiredSkills || "Not specified"}</p></div>
+        <div><small>PRIORITY & EFFORT</small><p>Priority {task.priority ?? "—"} · {task.estimatedHours || 1} estimated hour(s)</p></div>
+        <div><small>DUE DATE</small><p>{task.dueDate || "No due date"}</p></div>
+        <div><small>ASSIGNMENT</small><p>{task.assignedUser?.username || "Awaiting assignment"}</p></div>
+      </section>}
+      {confirmDelete && <section role="alertdialog" aria-label={`Confirm deletion of ${task.title}`} className="delete-confirm-panel" style={{ gridColumn: '1 / -1', borderTop: '1px solid var(--border)', paddingTop: '12px' }}>
+        <strong>Delete “{task.title}”?</strong><p>This removes the task from the workspace.</p>
+        <div className="flex gap-03"><button type="button" className="btn-ghost" onClick={() => setConfirmDelete(false)}>Cancel</button><button type="button" className="btn-primary" onClick={onDelete}>Delete task</button></div>
+      </section>}
       {showHistory && <section aria-label={`Decision history for ${task.title}`} style={{ gridColumn: '1 / -1', borderTop: '1px solid #e0e0e0', paddingTop: '12px' }}>
         <h5>Assignment decision history</h5>
         {history.length === 0 ? <p>No decisions have been recorded.</p> : history.map(event => (
