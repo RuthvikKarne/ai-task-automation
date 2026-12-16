@@ -14,6 +14,11 @@ export default function MainLayout({ children }) {
     if (user?.role === "TEAM_LEAD") getTaskStats().then(setStats).catch(() => setStats(null));
   }, [user?.role]);
 
+  useEffect(() => {
+    document.body.dataset.density = profile?.highDensityMode ? "compact" : "comfortable";
+    return () => { delete document.body.dataset.density; };
+  }, [profile?.highDensityMode]);
+
   const navItems = user?.role === "TEAM_LEAD"
     ? [
       { label: "Dashboard", path: "/", icon: "▦" },
