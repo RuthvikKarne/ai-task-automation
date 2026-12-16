@@ -77,7 +77,7 @@ test('team lead can inspect, create, search, and safely delete a task', async ({
   await expect(page.getByRole('heading', { name: 'Task Management' })).toBeVisible()
   await page.getByRole('button', { name: 'Details' }).click()
   await expect(page.getByText('REQUIRED SKILLS')).toBeVisible()
-  await expect(page.getByText('Operations')).toBeVisible()
+  await expect(page.getByText('Operations', { exact: true })).toBeVisible()
 
   await page.getByLabel('Task Name').fill('Prepare launch checklist')
   await page.getByLabel('Automation Stack (Required)').fill('QA, Documentation')
