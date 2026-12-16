@@ -114,11 +114,26 @@ export const completeTask = async (id) => {
 };
 
 export const getTasks = async () => {
-  const res = await fetch(`${BASE_URL}/api/tasks`, {
-    headers: getHeaders(),
-  });
-  if (!res.ok) throw new Error(`Failed to fetch tasks: ${res.status}`);
-  return res.json();
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 65000);
+  try {
+    const res = await fetch(`${BASE_URL}/api/tasks`, {
+      headers: getHeaders(),
+      signal: controller.signal,
+    });
+    if (!res.ok) throw new Error(`Failed to fetch tasks: ${res.status}`);
+    return await res.json();
+  } catch (error) {
+    if (error.name === "AbortError" || error.name === "TimeoutError") {
+      throw new Error("The task service is taking too long to respond. Please retry in a moment.");
+    }
+    if (error instanceof TypeError) {
+      throw new Error("Could not reach the task service. Check your connection and retry.");
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+  }
 };
 
 export const deleteTask = async (id) => {
