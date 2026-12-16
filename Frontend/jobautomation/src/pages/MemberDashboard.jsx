@@ -79,7 +79,7 @@ export default function MemberDashboard() {
           <article className="member-summary-card"><span className="summary-icon summary-icon-late">!</span><div><small>Overdue</small><strong>{counts.overdue}</strong></div></article>
         </section>
 
-        {error && <p className="member-error" role="alert">{error}</p>}
+        {error && <div className="member-error" role="alert"><span>{error}</span><button type="button" className="btn-ghost" onClick={() => { setLoading(true); loadTasks(); }}>Retry</button></div>}
 
         <section className="member-work-panel">
           <div className="member-work-heading">
