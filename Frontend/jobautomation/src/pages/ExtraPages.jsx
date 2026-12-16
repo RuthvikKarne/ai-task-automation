@@ -82,19 +82,45 @@ export function TeamPage() {
 
 export function AnalyticsPage() {
   const [stats, setStats] = useState(null);
+  const [tasks, setTasks] = useState([]);
   const [error, setError] = useState("");
-  useEffect(() => { getTaskStats().then(setStats).catch(err => setError(err.message)); }, []);
+  useEffect(() => {
+    Promise.all([getTaskStats(), getTasks()]).then(([summary, taskList]) => { setStats(summary); setTasks(taskList); }).catch(err => setError(err.message));
+  }, []);
+  const activeTasks = tasks.filter(task => (task.status || "ACTIVE") === "ACTIVE");
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const weekAhead = new Date(today);
+  weekAhead.setDate(today.getDate() + 7);
+  const dueSoon = activeTasks.filter(task => {
+    if (!task.dueDate) return false;
+    const due = new Date(`${task.dueDate}T00:00:00`);
+    return due >= today && due <= weekAhead;
+  }).sort((a,b) => String(a.dueDate).localeCompare(String(b.dueDate)));
+  const priorityCounts = [1,2,3,4,5].map(priority => ({ priority, count: activeTasks.filter(task => Number(task.priority || 1) === priority).length }));
+  const maxPriorityCount = Math.max(1, ...priorityCounts.map(item => item.count));
+
   return <MainLayout><div className="dashboard-container">
-    <h1 style={{ fontSize: 32, marginBottom: 8 }}>Workforce metrics</h1>
-    <p style={{ color: '#525252', marginBottom: 24 }}>Live task counts from the current database. No performance or adoption estimates are shown.</p>
-    {error && <p role="alert" style={{ color: '#da1e28' }}>{error}</p>}
-    {!stats && !error && <p>Loading metrics…</p>}
-    {stats && <div className="stats-grid">
-      <article className="stat-card"><h2>Active tasks</h2><div className="value">{stats.active}</div></article>
-      <article className="stat-card"><h2>Completed tasks</h2><div className="value">{stats.completed}</div></article>
-      <article className="stat-card"><h2>Overdue tasks</h2><div className="value">{stats.overdue}</div></article>
-      <article className="stat-card"><h2>Completion rate</h2><div className="value">{stats.completionRate}%</div><p>Completed tasks divided by all tasks</p></article>
-    </div>}
+    <header className="team-page-header"><div><span className="welcome-kicker">LIVE WORKLOAD</span><h1>Workforce metrics</h1><p>Task counts and near-term delivery signals from your workspace.</p></div></header>
+    {error && <p className="member-error" role="alert">{error}<button type="button" className="btn-ghost" onClick={() => { setError(""); Promise.all([getTaskStats(), getTasks()]).then(([summary, taskList]) => { setStats(summary); setTasks(taskList); }).catch(err => setError(err.message)); }}>Retry</button></p>}
+    {!stats && !error && <p className="team-loading">Loading live metrics…</p>}
+    {stats && <>
+      <div className="stats-grid">
+        <article className="stat-card"><h2>Active tasks</h2><div className="value">{stats.active}</div></article>
+        <article className="stat-card"><h2>Completed tasks</h2><div className="value">{stats.completed}</div></article>
+        <article className="stat-card"><h2>Overdue tasks</h2><div className="value">{stats.overdue}</div></article>
+        <article className="stat-card"><h2>Completion rate</h2><div className="value">{stats.completionRate}%</div><p>Completed tasks divided by all tasks</p></article>
+      </div>
+      <div className="analytics-grid">
+        <section className="analytics-panel"><div className="analytics-panel-heading"><div><h2>Active priority mix</h2><p>Current task count by assigned priority</p></div><span>LIVE</span></div>
+          {priorityCounts.map(item => <div className="priority-chart-row" key={item.priority}><span>P{item.priority}</span><div className="priority-chart-track"><i style={{ width: `${item.count / maxPriorityCount * 100}%` }} /></div><strong>{item.count}</strong></div>)}
+        </section>
+        <section className="analytics-panel"><div className="analytics-panel-heading"><div><h2>Due in the next 7 days</h2><p>Active tasks with an upcoming due date</p></div><span>{dueSoon.length}</span></div>
+          {dueSoon.length === 0 ? <div className="analytics-empty">No active tasks due in the next week.</div> : <ul className="due-soon-list">{dueSoon.slice(0,6).map(task => <li key={task.id}><span><strong>{task.title}</strong><small>{task.assignedUser?.username || "Unassigned"} · Priority {task.priority}</small></span><time dateTime={task.dueDate}>{new Date(`${task.dueDate}T00:00:00`).toLocaleDateString(undefined,{month:"short",day:"numeric"})}</time></li>)}</ul>}
+        </section>
+      </div>
+      <p className="analytics-disclaimer">These are live task records and planning estimates. No adoption, productivity, or performance score is inferred.</p>
+    </>}
   </div></MainLayout>;
 }
 
