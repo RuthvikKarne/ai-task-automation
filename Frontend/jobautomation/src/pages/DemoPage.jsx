@@ -22,7 +22,7 @@ export default function DemoPage() {
   const completed = sampleTasks.filter(task => task.status === "COMPLETED").length;
   const overdue = sampleTasks.filter(task => task.status === "ACTIVE" && task.dueDate < new Date().toISOString().slice(0, 10)).length;
 
-  return <MainLayout><div className="dashboard-container demo-page">
+  return <main className="demo-shell"><header className="demo-topbar"><Link to="/login" className="demo-brand"><span className="brand-mark">w</span><span><strong>workwise</strong><small>TEAM OPERATIONS</small></span></Link><Link to="/login" className="demo-login">Sign in</Link></header><div className="dashboard-container demo-page">
     <div className="demo-banner"><span><strong>INTERACTIVE SAMPLE WORKSPACE</strong><small>These example tasks are static and separate from your account.</small></span><span className="demo-readonly">READ ONLY</span></div>
     <header className="demo-hero"><div><span className="welcome-kicker">WORKWISE AI · SAMPLE</span><h1>Team operations, at a glance.</h1><p>Explore how task planning, capacity signals, and completion status fit together.</p></div><Link to="/signup" className="demo-cta">Create your workspace <span aria-hidden="true">→</span></Link></header>
     <section className="member-summary" aria-label="Sample task summary">
@@ -36,5 +36,5 @@ export default function DemoPage() {
       {tasks.length === 0 ? <div className="member-empty"><strong>No sample tasks match</strong><p>Try another search or status filter.</p></div> : <div className="member-task-list">{tasks.map(task => <article className={`member-task-card polished-task ${task.status === "COMPLETED" ? "is-completed" : ""}`} key={task.id}><span className={`task-priority-rail ${task.priority >= 5 ? "priority-urgent" : task.priority >= 3 ? "priority-medium" : "priority-low"}`} /><div className="task-priority-icon" aria-hidden="true">{task.status === "COMPLETED" ? "✓" : "✳"}</div><div className="task-content"><div className="member-task-title"><h3>{task.title}</h3><span className={`task-status-pill ${task.status === "COMPLETED" ? "status-complete" : "status-active"}`}>{task.status === "COMPLETED" ? "Completed" : "Active"}</span></div><p>{task.description}</p><div className="task-meta"><span className="meta-item"><b>Owner</b> {task.assignee}</span><span className="meta-item">◷ Due {new Date(`${task.dueDate}T00:00:00`).toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span><span className="meta-item">Priority {task.priority}/5</span><span className="meta-item">{task.hours}h</span></div></div></article>)}</div>}
       <div className="member-list-footer">Sample data only · {tasks.length} example task(s)</div>
     </section>
-  </div></MainLayout>;
+  </div></main>;
 }
