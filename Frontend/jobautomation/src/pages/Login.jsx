@@ -37,7 +37,8 @@ export default function Login() {
         <button type="submit" className="btn-primary auth-submit" disabled={loading}>{loading ? "Signing in…" : "Continue"} <span aria-hidden="true">→</span></button>
       </form>
       {error && <p className="auth-error" role="alert">{error}</p>}
-      <p className="auth-switch">New to WorkWise? <Link to="/signup">Create an account</Link></p>\n      <p className="auth-demo-link"><Link to="/demo">Explore the sample workspace</Link></p>
+      <p className="auth-switch">New to WorkWise? <Link to="/signup">Create an account</Link></p>
+      <p className="auth-demo-link"><Link to="/demo">Explore the sample workspace</Link></p>
       <div className="auth-footer"><span>Thoughtful tools for focused teams</span><span>WORKWISE AI</span></div>
     </section>
     <aside className="auth-aside"><span className="auth-aside-label">A CLEARER WAY TO WORK</span><h2>Less chasing.<br />More meaningful work.</h2><p>Bring tasks, team capacity, and the next best action into one calm workspace.</p><div className="auth-aside-note"><span>✳</span><span><strong>Built around your team</strong><small>Plan with context. Keep people in control.</small></span></div></aside>
