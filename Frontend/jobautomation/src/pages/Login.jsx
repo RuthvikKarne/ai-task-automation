@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "../api/api";
 import { useAuth } from "../context/AuthContext";
 
@@ -73,12 +73,9 @@ export default function Login() {
         <div style={{ marginTop: '32px', borderTop: '1px solid #e0e0e0', paddingTop: '16px' }}>
           <p style={{ fontSize: '14px', color: '#525252' }}>
             Don't have an account?{" "}
-            <span 
-              onClick={() => navigate("/signup")}
-              style={{ color: '#0f62fe', cursor: 'pointer', textDecoration: 'underline' }}
-            >
+            <Link to="/signup" style={{ color: '#0f62fe', textDecoration: 'underline' }}>
               Register now
-            </span>
+            </Link>
           </p>
         </div>
       </div>
