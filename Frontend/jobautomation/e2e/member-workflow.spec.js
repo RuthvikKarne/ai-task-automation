@@ -94,3 +94,13 @@ test('team lead can inspect, create, search, and safely delete a task', async ({
   await confirmation.getByRole('button', { name: 'Delete task' }).click()
   await expect(page.getByText('Prepare launch checklist')).toHaveCount(0)
 })
+
+test('visitor can explore the isolated read-only demo', async ({ page }) => {
+  await page.goto('/demo')
+  await expect(page.getByText('INTERACTIVE SAMPLE WORKSPACE')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Team operations, at a glance.' })).toBeVisible()
+  await expect(page.getByText('Prepare quarterly service review')).toBeVisible()
+  await page.getByRole('searchbox', { name: 'Search example tasks' }).fill('does not exist')
+  await expect(page.getByText('No sample tasks match')).toBeVisible()
+  await expect(page.getByText('READ ONLY')).toBeVisible()
+})
