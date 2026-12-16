@@ -4,7 +4,9 @@ export default function TaskCard({ task, onDelete, onRecommend, onAssign, onReje
   const status = task.status || "ACTIVE";
   const [rejectingUserId, setRejectingUserId] = useState(null);
   const [rejectionReason, setRejectionReason] = useState("");
-  const [showHistory, setShowHistory] = useState(false);\n  const [showDetails, setShowDetails] = useState(false);\n  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   
   const getIcon = () => {
     if (task.title.toLowerCase().includes('sync')) return "⚡";
