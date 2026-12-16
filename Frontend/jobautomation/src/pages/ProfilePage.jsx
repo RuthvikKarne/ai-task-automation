@@ -104,6 +104,19 @@ export default function ProfilePage() {
     }
   };
 
+  const handlePreferenceChange = async (key, value) => {
+    const updated = { ...profile, [key]: value };
+    setProfile(updated);
+    setMessage({ text: "", type: "" });
+    try {
+      await updateProfile(updated);
+      setMessage({ text: "Preference saved.", type: "success" });
+    } catch (err) {
+      setProfile(current => ({ ...current, [key]: profile[key] }));
+      setMessage({ text: err.message, type: "error" });
+    }
+  };
+
   const tabs = ['Overview', 'Security', 'Preferences'];
 
   return (
@@ -244,27 +257,19 @@ export default function ProfilePage() {
                 <input 
                    type="checkbox" 
                    checked={profile.highDensityMode}
-                   onChange={e => {
-                     const updated = { ...profile, highDensityMode: e.target.checked };
-                     setProfile(updated);
-                     updateProfile(updated);
-                   }}
+                   onChange={e => handlePreferenceChange("highDensityMode", e.target.checked)}
                    style={{ width: '40px', height: '20px', appearance: 'checkbox', margin: 0 }} 
                 />
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
                   <div style={{ fontWeight: '600' }}>Email Notifications</div>
-                  <div style={{ fontSize: '12px', color: '#525252' }}>Receive automated task assignment alerts.</div>
+                  <div style={{ fontSize: '12px', color: '#525252' }}>Save your preference. Email delivery needs a workspace provider setup.</div>
                 </div>
                 <input 
                   type="checkbox" 
                   checked={profile.emailNotifications}
-                  onChange={e => {
-                    const updated = { ...profile, emailNotifications: e.target.checked };
-                    setProfile(updated);
-                    updateProfile(updated);
-                  }}
+                  onChange={e => handlePreferenceChange("emailNotifications", e.target.checked)}
                   style={{ width: '40px', height: '20px', appearance: 'checkbox', margin: 0 }} 
                 />
               </div>
