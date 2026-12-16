@@ -9,126 +9,40 @@ export default function Signup() {
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async event => {
+    event.preventDefault();
     setLoading(true);
     setError("");
     try {
       await signupUser(formData);
       setSuccess(true);
-      setTimeout(() => navigate("/login"), 2000);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
+      setTimeout(() => navigate("/login"), 1800);
+    } catch (err) { setError(err.message); }
+    finally { setLoading(false); }
   };
 
-  return (
-    <div className="flex items-center justify-center" style={{ minHeight: '100vh', background: '#f4f4f4' }}>
-      <div style={{ background: '#ffffff', padding: '32px', width: '100%', maxWidth: '400px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}>
-        <h1 style={{ fontSize: '28px', marginBottom: '8px' }}>Register</h1>
-        <p style={{ color: '#525252', marginBottom: '32px' }}>Create a team member profile. Manager access requires an invitation.</p>
-        
-        <form onSubmit={handleSubmit} className="flex flex-col">
-          <div style={{ marginBottom: '24px' }}>
-            <label>Operator ID</label>
-            <input
-              type="text"
-              required
-              value={formData.username}
-              onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-              placeholder="new_operator_id"
-            />
-          </div>
+  const update = key => event => setFormData(current => ({ ...current, [key]: event.target.value }));
 
-          <div style={{ marginBottom: '24px' }}>
-            <label>Full name</label>
-            <input
-              type="text"
-              value={formData.fullName}
-              onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-              placeholder="Your name"
-              maxLength={120}
-            />
-          </div>
-
-          <div style={{ marginBottom: '24px' }}>
-            <label>Skills (comma separated)</label>
-            <input
-              type="text"
-              value={formData.skills}
-              onChange={(e) => setFormData({ ...formData, skills: e.target.value })}
-              placeholder="Java, Spring Boot, PostgreSQL"
-              maxLength={1000}
-            />
-          </div>
-
-          <div style={{ marginBottom: '24px' }}>
-            <label>Designation</label>
-            <input
-              type="text"
-              value={formData.designation}
-              onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
-              placeholder="Software Engineer"
-              maxLength={120}
-            />
-          </div>
-
-          <div style={{ marginBottom: '24px' }}>
-            <label>Security Key</label>
-            <input
-              type="password"
-              required
-              value={formData.password}
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              placeholder="At least 8 characters"
-              minLength={8}
-              maxLength={72}
-            />
-          </div>
-
-          <div style={{ marginBottom: '32px' }}>
-            <label>Manager invitation (optional)</label>
-            <input
-              type="password"
-              autoComplete="off"
-              value={formData.managerInviteToken}
-              onChange={(e) => setFormData({ ...formData, managerInviteToken: e.target.value })}
-              placeholder="Invitation token"
-            />
-          </div>
-
-          <button 
-            type="submit"
-            className="btn btn-primary"
-            disabled={loading || success}
-          >
-            <span>{loading ? "Processing..." : success ? "Unit Registered" : "Register Unit"}</span>
-            <span>→</span>
-          </button>
-        </form>
-
-        {error && (
-          <div style={{ marginTop: '16px', background: '#fff1f1', borderLeft: '4px solid #da1e28', padding: '12px', color: '#da1e28', fontSize: '12px' }}>
-            {error}
-          </div>
-        )}
-        {success && (
-          <div style={{ marginTop: '16px', background: '#e5f6ed', borderLeft: '4px solid #198038', padding: '12px', color: '#198038', fontSize: '12px' }}>
-            Registration successful. Redirecting to access terminal...
-          </div>
-        )}
-
-        <div style={{ marginTop: '32px', borderTop: '1px solid #e0e0e0', paddingTop: '16px' }}>
-          <p style={{ fontSize: '14px', color: '#525252' }}>
-            Already registered?{" "}
-            <Link to="/login" style={{ color: '#0f62fe', textDecoration: 'underline' }}>
-              Log in
-            </Link>
-          </p>
-        </div>
-      </div>
-    </div>
-  );
+  return <main className="auth-page auth-page-signup">
+    <div className="auth-orb auth-orb-one" aria-hidden="true" /><div className="auth-orb auth-orb-two" aria-hidden="true" />
+    <section className="auth-card auth-card-wide">
+      <Link to="/login" className="auth-brand"><span className="brand-mark">w</span><span><strong>workwise</strong><small>TEAM OPERATIONS</small></span></Link>
+      <p className="auth-kicker">GET STARTED</p>
+      <h1>Make room for good work.</h1>
+      <p className="auth-description">Create your team member profile. Manager access requires an invitation.</p>
+      <form onSubmit={handleSubmit} className="signup-grid">
+        <div><label htmlFor="signup-username">Operator ID</label><input id="signup-username" type="text" autoComplete="username" required maxLength={80} value={formData.username} onChange={update("username")} placeholder="Choose a username" /></div>
+        <div><label htmlFor="signup-name">Full name</label><input id="signup-name" type="text" autoComplete="name" maxLength={120} value={formData.fullName} onChange={update("fullName")} placeholder="Your name" /></div>
+        <div><label htmlFor="signup-skills">Skills</label><input id="signup-skills" type="text" maxLength={1000} value={formData.skills} onChange={update("skills")} placeholder="Java, Spring Boot, PostgreSQL" /></div>
+        <div><label htmlFor="signup-role">Designation</label><input id="signup-role" type="text" maxLength={120} value={formData.designation} onChange={update("designation")} placeholder="Software Engineer" /></div>
+        <div><label htmlFor="signup-password">Security key</label><input id="signup-password" type="password" autoComplete="new-password" required minLength={8} maxLength={72} value={formData.password} onChange={update("password")} placeholder="At least 8 characters" /></div>
+        <div><label htmlFor="signup-invite">Manager invitation <span className="label-optional">OPTIONAL</span></label><input id="signup-invite" type="password" autoComplete="off" value={formData.managerInviteToken} onChange={update("managerInviteToken")} placeholder="Invitation token" /></div>
+        <button type="submit" className="btn-primary auth-submit signup-submit" disabled={loading || success}>{loading ? "Creating profile…" : success ? "Profile created" : "Create profile"} <span aria-hidden="true">→</span></button>
+      </form>
+      {error && <p className="auth-error" role="alert">{error}</p>}
+      {success && <p className="auth-success" role="status">Your profile is ready. Taking you to sign in…</p>}
+      <p className="auth-switch">Already part of WorkWise? <Link to="/login">Sign in</Link></p>
+      <div className="auth-footer"><span>Thoughtful tools for focused teams</span><span>WORKWISE AI</span></div>
+    </section>
+  </main>;
 }
