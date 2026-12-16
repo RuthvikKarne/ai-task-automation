@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import MainLayout from "../components/MainLayout";
 
 const sampleTasks = [
   { id: "WW-104", title: "Prepare quarterly service review", description: "Consolidate service health notes and highlight open follow-ups for the team review.", skills: "Operations, Reporting", priority: 5, status: "ACTIVE", dueDate: "2026-12-19", hours: 5, assignee: "Maya Chen" },
