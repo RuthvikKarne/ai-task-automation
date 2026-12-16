@@ -80,4 +80,4 @@ jobs:
         run: pip install -r requirements-test.txt
       - name: Test semantic fallback and constrained optimizer
         working-directory: ai-service
-        run: pytest -q
+        run: python -m pytest -q
