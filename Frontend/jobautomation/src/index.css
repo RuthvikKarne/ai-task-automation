@@ -262,3 +262,6 @@ label { font-size: 11px; font-weight: 700; color: var(--text-secondary); display
 .loading-pulse { width:22px; height:22px; border:2px solid #dce9e0; border-top-color:var(--primary); border-radius:50%; animation:spin .7s linear infinite; margin-bottom:8px; }
 @keyframes spin { to { transform:rotate(360deg); } }
 @media(max-width:700px) { .member-hero { padding:20px; } .member-hero h1 { font-size:25px; } .member-summary { gap:8px; } .member-summary-card { padding:11px 9px; gap:7px; } .summary-icon { width:29px; height:29px; } .member-summary-card strong { font-size:17px; } .member-work-panel { padding:14px; } .member-work-heading { align-items:flex-start; flex-direction:column; } .member-sort { width:100%; } .member-controls { align-items:stretch; flex-direction:column; } .member-search { width:100%; min-height:38px; } .member-tabs { justify-content:space-between; } .polished-task { align-items:flex-start; flex-wrap:wrap; } .polished-task .task-content { flex-basis:calc(100% - 58px); } .complete-task-button { margin-left:49px; } .polished-task .task-meta { gap:7px 10px; } }
+
+.dashboard-container { padding: 10px 8px; }
+.member-dashboard { padding: 0; width: 100%; }
