@@ -10,75 +10,36 @@ export default function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setLoading(true);
     setError("");
     try {
       const token = await loginUser(formData);
       login(token);
       navigate("/");
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
+    } catch (err) { setError(err.message); }
+    finally { setLoading(false); }
   };
 
-  return (
-    <div className="flex items-center justify-center" style={{ minHeight: '100vh', background: '#f4f4f4' }}>
-      <div style={{ background: '#ffffff', padding: '32px', width: '100%', maxWidth: '400px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}>
-        <h1 style={{ fontSize: '28px', marginBottom: '8px' }}>Log in</h1>
-        <p style={{ color: '#525252', marginBottom: '32px' }}>WorkWise AI task automation</p>
-        
-        <form onSubmit={handleSubmit} className="flex flex-col">
-          <div style={{ marginBottom: '24px' }}>
-            <label>Username</label>
-            <input
-              type="text"
-              required
-              value={formData.username}
-              onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-              placeholder="operator_id"
-            />
-          </div>
-
-          <div style={{ marginBottom: '32px' }}>
-            <label>Password</label>
-            <input
-              type="password"
-              required
-              value={formData.password}
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              placeholder="••••••••"
-            />
-          </div>
-
-          <button 
-            type="submit"
-            className="btn btn-primary"
-            disabled={loading}
-          >
-            <span>{loading ? "Logging in..." : "Continue"}</span>
-            <span>→</span>
-          </button>
-        </form>
-
-        {error && (
-          <div style={{ marginTop: '16px', background: '#fff1f1', borderLeft: '4px solid #da1e28', padding: '12px', color: '#da1e28', fontSize: '12px' }}>
-            {error}
-          </div>
-        )}
-
-        <div style={{ marginTop: '32px', borderTop: '1px solid #e0e0e0', paddingTop: '16px' }}>
-          <p style={{ fontSize: '14px', color: '#525252' }}>
-            Don't have an account?{" "}
-            <Link to="/signup" style={{ color: '#0f62fe', textDecoration: 'underline' }}>
-              Register now
-            </Link>
-          </p>
-        </div>
-      </div>
-    </div>
-  );
+  return <main className="auth-page">
+    <div className="auth-orb auth-orb-one" aria-hidden="true" /><div className="auth-orb auth-orb-two" aria-hidden="true" />
+    <section className="auth-card">
+      <Link to="/login" className="auth-brand"><span className="brand-mark">w</span><span><strong>workwise</strong><small>TEAM OPERATIONS</small></span></Link>
+      <p className="auth-kicker">WELCOME BACK</p>
+      <h1>Good to see you.</h1>
+      <p className="auth-description">Sign in to pick up where your team left off.</p>
+      <form onSubmit={handleSubmit}>
+        <label htmlFor="login-username">Username</label>
+        <input id="login-username" type="text" autoComplete="username" required value={formData.username} onChange={event => setFormData({ ...formData, username: event.target.value })} placeholder="operator_id" />
+        <label htmlFor="login-password">Password</label>
+        <input id="login-password" type="password" autoComplete="current-password" required value={formData.password} onChange={event => setFormData({ ...formData, password: event.target.value })} placeholder="Your password" />
+        <button type="submit" className="btn-primary auth-submit" disabled={loading}>{loading ? "Signing in…" : "Sign in"} <span aria-hidden="true">→</span></button>
+      </form>
+      {error && <p className="auth-error" role="alert">{error}</p>}
+      <p className="auth-switch">New to WorkWise? <Link to="/signup">Create an account</Link></p>
+      <div className="auth-footer"><span>Thoughtful tools for focused teams</span><span>WORKWISE AI</span></div>
+    </section>
+    <aside className="auth-aside"><span className="auth-aside-label">A CLEARER WAY TO WORK</span><h2>Less chasing.<br />More meaningful work.</h2><p>Bring tasks, team capacity, and the next best action into one calm workspace.</p><div className="auth-aside-note"><span>✳</span><span><strong>Built around your team</strong><small>Plan with context. Keep people in control.</small></span></div></aside>
+  </main>;
 }
