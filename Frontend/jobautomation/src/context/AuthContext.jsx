@@ -4,7 +4,16 @@ const AuthContext = createContext();
 
 const decodeUser = (token) => {
   if (!token) return null;
-  const payload = JSON.parse(atob(token.split(".")[1]));
+
+  const payloadSegment = token.split(".")[1];
+  if (!payloadSegment) throw new Error("Invalid authentication token");
+
+  const base64 = payloadSegment.replace(/-/g, "+").replace(/_/g, "/");
+  const paddedBase64 = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "=");
+  const binaryPayload = atob(paddedBase64);
+  const payloadBytes = Uint8Array.from(binaryPayload, (character) => character.charCodeAt(0));
+  const payload = JSON.parse(new TextDecoder().decode(payloadBytes));
+
   return { username: payload.sub, role: payload.role };
 };
 
