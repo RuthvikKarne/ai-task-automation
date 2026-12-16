@@ -107,12 +107,14 @@ export default function ProfilePage() {
   const handlePreferenceChange = async (key, value) => {
     const updated = { ...profile, [key]: value };
     setProfile(updated);
+    if (key === "highDensityMode") document.body.dataset.density = value ? "compact" : "comfortable";
     setMessage({ text: "", type: "" });
     try {
       await updateProfile(updated);
       setMessage({ text: "Preference saved.", type: "success" });
     } catch (err) {
       setProfile(current => ({ ...current, [key]: profile[key] }));
+      if (key === "highDensityMode") document.body.dataset.density = profile[key] ? "compact" : "comfortable";
       setMessage({ text: err.message, type: "error" });
     }
   };
