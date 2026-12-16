@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import Login from "./pages/Login";
-import Signup from "./pages/Signup";
+import Signup from "./pages/Signup";\nimport DemoPage from "./pages/DemoPage";
 import LeadDashboard from "./pages/LeadDashboard";
 import MemberDashboard from "./pages/MemberDashboard";
 import ProfilePage from "./pages/ProfilePage";
@@ -25,7 +25,7 @@ function App() {
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
+          <Route path="/signup" element={<Signup />} />\n          <Route path="/demo" element={<DemoPage />} />
           
           <Route path="/" element={<ProtectedRoute><DashboardSelector /></ProtectedRoute>} />
           <Route path="/automations" element={<ProtectedRoute><AutomationsPage /></ProtectedRoute>} />
