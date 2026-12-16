@@ -33,8 +33,8 @@ export default function Login() {
         <label htmlFor="login-username">Username</label>
         <input id="login-username" type="text" autoComplete="username" required value={formData.username} onChange={event => setFormData({ ...formData, username: event.target.value })} placeholder="operator_id" />
         <label htmlFor="login-password">Password</label>
-        <input id="login-password" type="password" autoComplete="current-password" required value={formData.password} onChange={event => setFormData({ ...formData, password: event.target.value })} placeholder="Your password" />
-        <button type="submit" className="btn-primary auth-submit" disabled={loading}>{loading ? "Signing in…" : "Sign in"} <span aria-hidden="true">→</span></button>
+        <input id="login-password" type="password" autoComplete="current-password" required value={formData.password} onChange={event => setFormData({ ...formData, password: event.target.value })} placeholder="••••••••" />
+        <button type="submit" className="btn-primary auth-submit" disabled={loading}>{loading ? "Signing in…" : "Continue"} <span aria-hidden="true">→</span></button>
       </form>
       {error && <p className="auth-error" role="alert">{error}</p>}
       <p className="auth-switch">New to WorkWise? <Link to="/signup">Create an account</Link></p>
