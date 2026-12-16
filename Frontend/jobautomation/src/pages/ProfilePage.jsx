@@ -255,7 +255,7 @@ export default function ProfilePage() {
                   <div style={{ fontSize: '12px', color: '#525252' }}>Optimize UI for 100vh viewport alignment.</div>
                 </div>
                 <input 
-                   type="checkbox" 
+                   type="checkbox" aria-label="Email Notifications" aria-label="High-Density Workspace" 
                    checked={profile.highDensityMode}
                    onChange={e => handlePreferenceChange("highDensityMode", e.target.checked)}
                    style={{ width: '40px', height: '20px', appearance: 'checkbox', margin: 0 }} 
