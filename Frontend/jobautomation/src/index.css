@@ -350,3 +350,11 @@ label { font-size: 11px; font-weight: 700; color: var(--text-secondary); display
 .analytics-empty { min-height:100px; display:grid; place-items:center; color:var(--text-tertiary); font-size:11px; text-align:center; }
 .analytics-disclaimer { color:var(--text-tertiary); font-size:10px; margin:12px 2px; }
 @media(max-width:750px){.analytics-grid{grid-template-columns:1fr}}
+
+
+body[data-density="compact"] .page-content { padding-top:16px; padding-bottom:16px; }
+body[data-density="compact"] .dashboard-container { padding-top:4px; padding-bottom:4px; }
+body[data-density="compact"] .stat-card, body[data-density="compact"] .member-work-panel { padding:15px; }
+body[data-density="compact"] .member-task-card, body[data-density="compact"] .team-workload-card { padding-top:11px; padding-bottom:11px; }
+body[data-density="compact"] .member-summary { gap:9px; margin-bottom:12px; }
+body[data-density="compact"] .task-item { padding:13px; margin-bottom:8px; }
