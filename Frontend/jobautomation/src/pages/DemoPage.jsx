@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
-const sampleTasks = [
-  { id: "WW-104", title: "Prepare quarterly service review", description: "Consolidate service health notes and highlight open follow-ups for the team review.", skills: "Operations, Reporting", priority: 5, status: "ACTIVE", dueDate: "2026-12-19", hours: 5, assignee: "Maya Chen" },
-  { id: "WW-103", title: "Refresh onboarding checklist", description: "Review the first-week checklist and update the links to current internal tools.", skills: "Documentation", priority: 3, status: "ACTIVE", dueDate: "2026-12-21", hours: 3, assignee: "Noah Williams" },
-  { id: "WW-102", title: "Audit access request flow", description: "Map the current approval steps and document where requests are waiting.", skills: "Security, Process design", priority: 4, status: "ACTIVE", dueDate: "2026-12-18", hours: 4, assignee: "Aarav Patel" },
-  { id: "WW-101", title: "Publish release notes", description: "Summarize the completed changes and share the release notes with stakeholders.", skills: "Writing", priority: 2, status: "COMPLETED", dueDate: "2026-12-15", hours: 2, assignee: "Maya Chen" },
+const demoDateOffset = days => {\n  const date = new Date();\n  date.setHours(12, 0, 0, 0);\n  date.setDate(date.getDate() + days);\n  return date.toISOString().slice(0, 10);\n};\n\nconst sampleTasks = [
+  { id: "WW-104", title: "Prepare quarterly service review", description: "Consolidate service health notes and highlight open follow-ups for the team review.", skills: "Operations, Reporting", priority: 5, status: "ACTIVE", dueDate: demoDateOffset(3), hours: 5, assignee: "Maya Chen" },
+  { id: "WW-103", title: "Refresh onboarding checklist", description: "Review the first-week checklist and update the links to current internal tools.", skills: "Documentation", priority: 3, status: "ACTIVE", dueDate: demoDateOffset(5), hours: 3, assignee: "Noah Williams" },
+  { id: "WW-102", title: "Audit access request flow", description: "Map the current approval steps and document where requests are waiting.", skills: "Security, Process design", priority: 4, status: "ACTIVE", dueDate: demoDateOffset(2), hours: 4, assignee: "Aarav Patel" },
+  { id: "WW-101", title: "Publish release notes", description: "Summarize the completed changes and share the release notes with stakeholders.", skills: "Writing", priority: 2, status: "COMPLETED", dueDate: demoDateOffset(-1), hours: 2, assignee: "Maya Chen" },
 ];
 
 export default function DemoPage() {
